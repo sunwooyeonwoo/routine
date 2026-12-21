@@ -906,8 +906,9 @@
   .ca-key b{color:var(--seal);font-weight:700;font-family:Jua, Pretendard, sans-serif;font-size:11px;margin-right:2px}
 
   .ca-row{display:flex;gap:6px;margin-top:10px;align-items:stretch}
-  .ca-btn{flex:1 1 0;min-width:0;min-height:44px;appearance:none;border:1px solid var(--wood);background:var(--wood-soft);color:var(--wood-deep);font-family:Jua, Pretendard, sans-serif;font-size:13px;border-radius:11px;cursor:pointer;padding:0 4px;white-space:nowrap;letter-spacing:-.2px}
+  .ca-btn{flex:1 1 0;min-width:0;min-height:44px;appearance:none;border:1px solid var(--wood);background:var(--wood-soft);color:var(--wood-deep);font-family:Jua, Pretendard, sans-serif;font-size:13px;border-radius:11px;cursor:pointer;padding:0 4px;white-space:normal;word-break:keep-all;line-height:1.15;letter-spacing:-.2px}
   .ca-btn:active{transform:scale(.97)}
+  .ca-btn .ca-bsub{display:block;font-size:11px;line-height:1.05;letter-spacing:-.15px;opacity:.95}
   .ca-btn.solid{background:var(--wood-deep);color:#fff;border-color:var(--wood-deep)}
   .ca-btn.playing{background:var(--seal);border-color:var(--seal);color:#fff}
   .ca-btn.rec{background:var(--seal);border-color:var(--seal);color:#fff;animation:caPulse 1s ease-in-out infinite}
@@ -1857,7 +1858,8 @@
   #kidView .ca-key{font-size:12.5px;gap:5px 12px;margin-top:10px}
   #kidView .ca-key b{font-size:13px}
   #kidView .ca-row{gap:8px;margin-top:12px}
-  #kidView .ca-btn{font-size:16px;min-height:50px;padding:0 8px;border-radius:13px}
+  #kidView .ca-btn{font-size:16px;min-height:50px;padding:0 6px;border-radius:13px}
+  #kidView .ca-btn .ca-bsub{font-size:12.5px}
   #kidView .ca-chk{flex:0 0 54px;min-height:50px;border-radius:13px;font-size:20px}
   #kidView .ca-lr{font-size:16.5px;min-height:52px;border-radius:13px;margin-top:8px;padding:0 10px}
   #kidView .ca-note{font-size:13px;gap:9px;margin-top:8px}
@@ -1872,6 +1874,12 @@
   #kidView .ca-today{font-size:14.5px;padding:8px 11px;border-radius:11px;line-height:1.5}
   #kidView .ca-today b{font-size:18px}
   #kidView .ca-tr{font-size:13px;padding:7px 9px;gap:5px}
+  @media (max-width:380px){
+    #kidView .ca-row{gap:6px}
+    #kidView .ca-btn{font-size:15px;padding:0 4px}
+    #kidView .ca-btn .ca-bsub{font-size:12px}
+    #kidView .ca-chk{flex:0 0 46px}
+  }
   @media (max-width:350px){
     #kidView .ca-lr{font-size:14px;padding:0 4px}
     #kidView .ca-btn{font-size:14px}
@@ -9549,8 +9557,8 @@ const YEONGJAK = {
       +   '<button type="button" class="ca-btn solid" data-ca="play" data-c="'+c+'" data-n="'+s.n+'">🔊 발음 듣기</button>'
       +   (noRec ? ''
             : recing
-              ? '<button type="button" class="ca-btn rec" data-ca="rec" data-c="'+c+'" data-n="'+s.n+'">● 녹음 중… 누르면 끝</button>'
-              : '<button type="button" class="ca-btn" data-ca="rec" data-c="'+c+'" data-n="'+s.n+'">'+(rt?'🔄 다시 녹음':'🎤 내 목소리 녹음')+'</button>')
+              ? '<button type="button" class="ca-btn rec" data-ca="rec" data-c="'+c+'" data-n="'+s.n+'">● 녹음 중…<span class="ca-bsub">누르면 끝</span></button>'
+              : '<button type="button" class="ca-btn" data-ca="rec" data-c="'+c+'" data-n="'+s.n+'">'+(rt?'🔄 다시 녹음':'🎤 녹음')+'</button>')
       +   (redo ? '' : '<button type="button" class="ca-chk'+(on?' on':'')+'" data-ca="chk" data-c="'+c+'" data-n="'+s.n+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+(s.n)+'번 체크">✓</button>')
       + '</div>'
       + (rt ? '<div class="ca-note"><span>내 녹음 · '+caHm(rt)+'</span><button type="button" class="ca-btn" data-ca="myrec" data-c="'+c+'" data-n="'+s.n+'">🔊 들어보기</button></div>' : '')
@@ -9701,8 +9709,8 @@ const YEONGJAK = {
         + '<div class="ca-row">'
         +   '<button type="button" class="ca-btn solid" data-ca="shplay" data-c="'+c+'" data-k="'+k+'">🔊 이어 듣기</button>'
         +   (recing
-              ? '<button type="button" class="ca-btn rec" data-ca="shrec" data-c="'+c+'" data-k="'+k+'">● 녹음 중… （누르면 끝）</button>'
-              : '<button type="button" class="ca-btn" data-ca="shrec" data-c="'+c+'" data-k="'+k+'">'+(st?'🔄 다시 녹음':'🎤 내 목소리 녹음')+'</button>')
+              ? '<button type="button" class="ca-btn rec" data-ca="shrec" data-c="'+c+'" data-k="'+k+'">● 녹음 중…<span class="ca-bsub">누르면 끝</span></button>'
+              : '<button type="button" class="ca-btn" data-ca="shrec" data-c="'+c+'" data-k="'+k+'">'+(st?'🔄 다시 녹음':'🎤 녹음')+'</button>')
         + '</div>'
         + (st ? '<div class="ca-note"><span>녹음 · '+caHm(st)+'</span><button type="button" class="ca-btn" data-ca="shmy" data-c="'+c+'" data-k="'+k+'">🔊 들어보기</button></div>' : '')
         + '</div>';
@@ -9961,7 +9969,7 @@ const YEONGJAK = {
   }
   function caStartRec(c, n, opt){
     opt = opt || {};
-    var sec = (opt.sec > 0) ? opt.sec : 3000;   /* 듣고 바로 녹음은 5초, 🎤 따라 말하기는 3초 */
+    var sec = (opt.sec > 0) ? opt.sec : 15000;   /* 🎤 따라 말하기 기본 15초 · 듣고 바로 녹음도 15초(CA_LR_SEC) — 그 전에 버튼을 다시 누르면 바로 끝난다 */
     if(!caMicSupported()){ caRecFail(); return; }
     stopAudio(); caStopPlayer();
     CA_REC_DISP = { c:c, n:n };                 /* 마이크를 여는 동안에도 바로 ● 녹음 중… 으로 보이게 */
@@ -10030,11 +10038,11 @@ const YEONGJAK = {
 
   /* ---------- 🎧 듣고 바로 녹음 (2026-12-18) ----------
      누르면 ① 그 문장 MP3 를 재생(🔊 듣는 중…) → ② 끝나면(ended, 또는 duration 타이머 폴백) 바로 녹음 시작(● 녹음 중…)
-     → ③ 5초 뒤 자동 정지(CA_LR_SEC) 또는 다시 눌러 정지 → 기존 ca:rec 저장·내 소리 재생 그대로.
+     → ③ 15초 뒤 자동 정지(CA_LR_SEC) 또는 다시 눌러 정지 → 기존 ca:rec 저장·내 소리 재생 그대로.
      마이크가 막힌 화면(피클 앱 웹뷰)이면 재생이 끝난 뒤 기존 안내(caMicHintHTML)만 띄우고 멈추지 않는다. */
   var CA_LR = { c:null, n:0, phase:null, timer:null };   /* phase:'play' = 듣는 중 (끝나면 녹음 시작) */
   var CA_LR_SEQ = 0, CA_LR_AUDIO = null;
-  var CA_LR_SEC = 5;   /* 듣고 바로 녹음 자동 정지(초) — 그 전에 다시 누르면 그 자리에서 끝낸다 */
+  var CA_LR_SEC = 15;   /* 듣고 바로 녹음 자동 정지(초) — 그 전에 다시 누르면 그 자리에서 끝낸다 */
 
   function caLrBtnHTML(c, s){
     var lrPlay = !!(CA_LR.phase === 'play' && CA_LR.c === c && CA_LR.n === s.n);
@@ -14879,7 +14887,7 @@ const YEONGJAK = {
       };
       try{ mr.start(); }catch(e){ caStopTracks(stream); NWS.recing = false; NWS.micBlocked = true; nwsSync(); return; }
       NWS.rec = mr;
-      timer = setTimeout(function(){ try{ if(mr.state !== 'inactive') mr.stop(); }catch(e){} }, 12000);
+      timer = setTimeout(function(){ try{ if(mr.state !== 'inactive') mr.stop(); }catch(e){} }, 20000);   /* 글짓기 한 문장 녹음 자동 정지 20초 — 그 전에 버튼을 누르면 바로 끝난다 */
       nwsSync();
     }, function(){ NWS.recing = false; NWS.micBlocked = true; nwsSync(); });
   }
@@ -18482,7 +18490,7 @@ const YEONGJAK = {
     var rec; try{ rec = new (tkSpeechCtor())(); }catch(e){ TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); return; }
     tkRecLive = rec;
     rec.lang = 'en-US'; rec.maxAlternatives = 5; rec.interimResults = true; rec.continuous = false;
-    var timeout = setTimeout(function(){ try{ rec.stop(); }catch(e){} }, 15000);
+    var timeout = setTimeout(function(){ try{ rec.stop(); }catch(e){} }, 20000);
     function alive(){ return session === tkRecSession && !done; }
     function cue(){ if(alive() && TALK && TALK.recPhase === 'readying'){ TALK.recPhase = 'speaking'; render(); } }
     rec.onstart = cue; rec.onaudiostart = cue;
@@ -18566,7 +18574,7 @@ const YEONGJAK = {
           var rms = 0;
           if(analyser){ analyser.getFloatTimeDomainData(buf); var s = 0, i; for(i = 0; i < buf.length; i++) s += buf[i] * buf[i]; rms = Math.sqrt(s / buf.length); }
           if(rms >= 0.028){ voiceMs += dt; lastVoice = now; }
-          if((voiceMs >= needMs && now - lastVoice >= 1300) || now - t0 >= 16000) finish(false);
+          if((voiceMs >= needMs && now - lastVoice >= 1300) || now - t0 >= 20000) finish(false);
         }, 100);
       })
       .catch(function(){
@@ -19084,9 +19092,11 @@ const YEONGJAK = {
   function tkSpGet(key){
     return tkDb().then(function(db){ return new Promise(function(res){ try{ var tx = db.transaction('sp', 'readonly'); var rq = tx.objectStore('sp').get(key); rq.onsuccess = function(){ res(rq.result || TK_SP_MEM[key] || null); }; rq.onerror = function(){ res(TK_SP_MEM[key] || null); }; }catch(e){ res(TK_SP_MEM[key] || null); } }); }).catch(function(){ return TK_SP_MEM[key] || null; });
   }
-  var tkSpRec = null, tkSpStream = null, tkSpChunks = [], tkSpTimer = null, tkSpStart = 0, tkSpC = '', tkSpWk = '';
+  var tkSpRec = null, tkSpStream = null, tkSpChunks = [], tkSpTimer = null, tkSpStopTimer = null, tkSpStart = 0, tkSpC = '', tkSpWk = '';
+  var TK_SP_MAX_MS = 180000;   /* 일요일 발표 자동 정지 3분 — 발표 목표(최대 90초)의 두 배, 그 전에 ⏹ 로 끝낸다 */
   function tkSpRecStop(){
     if(tkSpTimer){ clearInterval(tkSpTimer); tkSpTimer = null; }
+    if(tkSpStopTimer){ clearTimeout(tkSpStopTimer); tkSpStopTimer = null; }
     if(tkSpRec && tkSpRec.state !== 'inactive'){ try{ tkSpRec.stop(); }catch(e){} }
   }
   function tkSpRead3(c){
@@ -19111,6 +19121,8 @@ const YEONGJAK = {
       tkSpRec.ondataavailable = function(e){ if(e.data && e.data.size) tkSpChunks.push(e.data); };
       tkSpRec.onstop = function(){
         var ms = Date.now() - tkSpStart; tkSpStart = 0;
+        if(tkSpTimer){ clearInterval(tkSpTimer); tkSpTimer = null; }
+        if(tkSpStopTimer){ clearTimeout(tkSpStopTimer); tkSpStopTimer = null; }
         if(tkSpStream){ try{ tkSpStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} tkSpStream = null; }
         var blob = null;
         if(tkSpChunks.length){ try{ blob = new Blob(tkSpChunks, {type: tkSpChunks[0].type || 'audio/webm'}); }catch(e){} }
@@ -19124,6 +19136,7 @@ const YEONGJAK = {
         if(TALK.screen === 'speech') render();
       };
       tkSpRec.start(); tkSpStart = Date.now();
+      tkSpStopTimer = setTimeout(tkSpRecStop, TK_SP_MAX_MS);
       TALK.spRec = true; TALK.spMsg = ''; render();
       tkSpTimer = setInterval(function(){
         var el = document.getElementById('tkSpTimer');
