@@ -675,6 +675,57 @@
   .hquiz{flex:0 0 auto;min-height:44px;appearance:none;border:1px solid var(--seal);background:var(--seal-soft);color:var(--seal);font-family:Jua, Pretendard, sans-serif;font-size:14px;padding:0 18px;border-radius:11px;cursor:pointer}
   .hquiz:active{transform:scale(.97)}
 
+  /* 📝 한국사 읽은 장 퀴즈 (2026-12-21) */
+  .hqz{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .hqz-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 15px 11px;border-bottom:1px dashed var(--line)}
+  .hqz-h .k{font-family:Jua, Pretendard, sans-serif;font-size:15px;letter-spacing:-.2px}
+  .hqz-h .n{font-size:11px;color:var(--muted);white-space:nowrap}
+  .hqz-h .n b{color:var(--seal);font-family:JetBrains Mono, monospace;font-size:12px}
+  .hqz-i + .hqz-i{border-top:1px dashed var(--line)}
+  .hqz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:10px 15px;appearance:none;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .hqz-head:active{background:var(--wood-soft)}
+  .hqz-tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .hqz-t{font-family:Jua, Pretendard, sans-serif;font-size:14.5px;line-height:1.35;letter-spacing:-.2px;word-break:keep-all}
+  .hqz-s{font-size:11.5px;color:var(--muted);line-height:1.4}
+  .hqz-i.done .hqz-s{color:var(--seal);font-weight:600}
+  .hqz-b{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;appearance:none;border:1px solid var(--seal);background:var(--seal-soft);color:var(--seal);font-family:Jua, Pretendard, sans-serif;font-size:14px;padding:0 16px;border-radius:12px;white-space:nowrap}
+  .hqz-p{padding:2px 15px 15px;border-top:1px dashed var(--line);background:var(--paper)}
+  .hqz-pn{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .hqz-q{padding:13px 0;border-top:1px dashed var(--line);margin-top:11px}
+  .hqz-q + .hqz-q{border-top:1px dashed var(--line)}
+  .hqz-qq{margin:0;font-size:14px;line-height:1.6;font-weight:700;color:var(--ink);word-break:keep-all}
+  .hqz-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--wood-deep);color:#fff;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:13px;margin-right:6px;vertical-align:2px}
+  .hqz-oxtag{font-style:normal;font-weight:600;font-size:11px;color:var(--seal);border:1px solid var(--seal);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+  .hqz-opts{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+  .hqz-opt{min-height:48px;appearance:none;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;text-align:left;padding:9px 13px;cursor:pointer;line-height:1.4;display:flex;align-items:center}
+  .hqz-opt:active{transform:scale(.99)}
+  .hqz-opt:disabled{cursor:default;opacity:1}
+  .hqz-opt.ok{border-color:#4f8a5b;background:#eef7ef;color:#245c33;font-weight:700}
+  .hqz-opt.bad{border-color:#c4594a;background:#fbeeee;color:#8e2f22;font-weight:700}
+  .hqz-fb{margin:9px 0 0;font-size:13.5px;font-weight:700;line-height:1.5}
+  .hqz-fb.ok{color:#2f7d4f}
+  .hqz-fb.bad{color:#b2483a}
+  .hqz-exp{margin:5px 0 0;padding:8px 10px;border-radius:10px;background:var(--wood-soft);font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+  .hqz-exp b{font-family:JetBrains Mono, monospace;font-size:11px;color:var(--seal);font-weight:600;margin-left:4px;white-space:nowrap}
+  .hqz-res{margin-top:12px;padding:11px 12px 12px;border-radius:12px;background:var(--wood-soft);border:1px dashed var(--wood);display:flex;flex-direction:column;gap:4px}
+  .hqz-res b{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:15px;color:var(--wood-deep)}
+  .hqz-res span{font-size:12px;color:var(--muted);line-height:1.5}
+  .hqz-retry{align-self:flex-start;min-height:44px;margin-top:4px;appearance:none;border:1px solid var(--seal);background:var(--card);color:var(--seal);font-family:Jua, Pretendard, sans-serif;font-size:14px;padding:0 16px;border-radius:11px;cursor:pointer}
+  .hqz-retry:active{transform:scale(.97)}
+  .hqz-lk{display:flex;flex-direction:column;gap:4px;padding:12px 15px 13px;border-top:1px dashed var(--line);background:var(--paper)}
+  .hqz-lt{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .hqz-lt b{font-family:Jua, Pretendard, sans-serif;font-weight:400;margin-right:2px}
+  .hqz-lt em{font-style:normal;font-size:11px}
+  .hqz-ls{margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  @media (prefers-color-scheme: dark){
+    .hqz-opt.ok{background:rgba(79,138,91,.22);color:#cfe9cf;border-color:#6fae7c}
+    .hqz-opt.bad{background:rgba(196,89,74,.22);color:#f3bdb5;border-color:#d07a6d}
+    .hqz-fb.ok{color:#8fd09e}
+    .hqz-fb.bad{color:#f0a196}
+    .hqz-n{color:#191b1e}
+    .hqz-res b{color:#d8b48a}
+  }
+
   .hlist{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
   .hli{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:9px;width:100%;padding:10px 13px;background:none;border:0;border-top:1px dashed var(--line);font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
   .hli:first-child{border-top:0}
@@ -10229,6 +10280,36 @@ const YEONGJAK = {
     {n:19, t:'19권'},            // 제목 미확인
     {n:20, t:'20권'}             // 제목 미확인
   ];
+  /* 장 제목 — 1권은 책 차례에서 확인한 것만 넣었다(2~20권은 아직 사진으로 확인 전). */
+  var HIST_CH_TITLES = {
+    1: ['단군의 아버지, 환웅?', '처음 나라 고조선', '고조선, 강해지다', '고조선을 지켜라!']
+  };
+  /* 📝 읽은 장 퀴즈 — 2026-12-18 상희님이 보내준 1권 1장 사진(21~31쪽)에서 뽑은 5문항.
+     원칙: 책 본문에 나온 것만 출제한다(일반 상식·다른 책 지식으로 문제를 만들지 않는다).
+     정답: 1① 2② 3① 4O 5① · 저장은 그 아이의 한국사 진도(hist:first / hist:second) 안 quiz 칸에 함께 남긴다. */
+  var HIST_QUIZ = {
+    '1:1': {
+      vol: 1, ch: 1, title: '1권 1장 · 단군의 아버지, 환웅? (21~31쪽)',
+      qs: [
+        { t: 'choice', q: '부족이 살 곳을 찾은 곳은 어느 산 근처였나요?',
+          opts: ['태백산', '소백산', '한라산'], ans: 0, page: '21쪽',
+          exp: '환웅의 부족은 높은 산으로 둘러싸인 너른 들판, 태백산 근처에 살 곳을 찾았어요.' },
+        { t: 'choice', q: '새 땅에서 환웅이 “무엇보다 가장 중요하다”고 한 일은?',
+          opts: ['사냥', '농사', '장사'], ans: 1, page: '25쪽쯤',
+          exp: '새 땅에서 가장 중요한 건 농사였어요. 환웅은 바람·비·구름을 살펴 날씨를 다스렸어요.' },
+        { t: 'choice', q: '환웅이 하늘에서 받은 세 가지 천부인은 청동 거울, 청동 방울 그리고?',
+          opts: ['청동 칼', '청동 북', '청동 항아리'], ans: 0, page: '28쪽',
+          exp: '하늘에서 받은 세 가지 천부인은 청동 거울, 청동 방울, 청동 칼이에요.' },
+        { t: 'ox', q: '인간이 되는 비법은 쑥과 마늘을 먹고 동굴에서 백 일을 버티는 것이었어요.',
+          ans: 0, page: '29쪽',
+          exp: '쑥 한 자와 마늘 스무 쪽만 먹고 동굴에서 백 일을 버티는 것이 사람이 되는 비법이었어요.' },
+        { t: 'choice', q: '호랑이가 포기하고 곰만 남은 것은 며칠째였나요?',
+          opts: ['7일째', '10일째', '21일째'], ans: 0, page: '31쪽',
+          exp: '7일째에 호랑이가 “난 포기할래요” 하고 말했어요. 10일째에 동굴을 빠져나갔고, 곰은 21일째 사람이 되었어요.' }
+      ]
+    }
+  };
+  var HIST_QUIZ_OPEN = { first:'', second:'' };   /* 지금 펼쳐 둔 퀴즈 — 화면 안에서만 기억 */
   var HIST = null, HIST_FLASH = '', HIST_OWNER = '';   /* HIST 에 담긴 아이 ('first' | 'second') */
 
   function histKeyFor(own){ return own === 'second' ? HIST_KEYS.second : HIST_KEYS.first; }
@@ -10251,6 +10332,7 @@ const YEONGJAK = {
     if(!o.tot || typeof o.tot !== 'object') o.tot = {};
     if(!o.days || typeof o.days !== 'object') o.days = {};
     if(!o.skip || typeof o.skip !== 'object') o.skip = {};
+    if(!o.quiz || typeof o.quiz !== 'object' || Object.prototype.toString.call(o.quiz) === '[object Array]') o.quiz = {};
     var g = Number(o.goal);
     o.goal = (g === 10 || g === 14 || g === 20) ? g : HIST_GOAL;
     HIST = o; HIST_OWNER = own;
@@ -10368,10 +10450,18 @@ const YEONGJAK = {
       var nx2 = histVolNow();
       if(histDone(n) && nx2 > n){ HIST_FLASH = n + '권 끝! ' + (nx2 > 20 ? '20권을 다 읽었어요.' : '이제 ' + nx2 + '권이에요.'); }
       try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
-    } else if(a === 'quiz'){
-      var qk = (n > 20) ? 1 : histChNow(n);
-      var qd = (n > 20) ? 1 : n;
-      HIST_FLASH = qd + '권 ' + qk + '장 문제는 아직 없어요. 이 자리에 문제가 들어옵니다.';
+    } else if(a === 'qopen'){
+      var hqOwn = HIST_OWNER || histOwnerNow();
+      var hqKey = el.getAttribute('data-q') || '';
+      if(HIST_QUIZ[hqKey]){
+        HIST_QUIZ_OPEN[hqOwn] = (HIST_QUIZ_OPEN[hqOwn] === hqKey) ? '' : hqKey;
+        HIST_FLASH = '';
+      }
+    } else if(a === 'qpick'){
+      histQuizPick(HIST_OWNER || histOwnerNow(), el.getAttribute('data-q') || '',
+                   Number(el.getAttribute('data-i')), Number(el.getAttribute('data-o')));
+    } else if(a === 'qretry'){
+      histQuizRetry(HIST_OWNER || histOwnerNow(), el.getAttribute('data-q') || '');
     } else if(a === 'undo'){
       histUndo();
     } else if(a === 'sel'){
@@ -10404,6 +10494,146 @@ const YEONGJAK = {
     var per = Math.round(histTotal(1) / g);              // 한 권에 걸리는 날
     var months = Math.round(20 * per / 30);              // 20권에 걸리는 개월
     return '하루 ' + g + '쪽이면 한 권 약 ' + per + '일 · 20권이면 ' + histMonthWord(months) + ' 남짓';
+  }
+
+  /* ----- 📝 한국사 읽은 장 퀴즈 (기록은 hist:first / hist:second 안 quiz 칸) ----- */
+  function histQuizKeys(){
+    var ks = Object.keys(HIST_QUIZ);
+    ks.sort(function(a, b){
+      var pa = String(a).split(':'), pb = String(b).split(':');
+      var d = (Number(pa[0]) || 0) - (Number(pb[0]) || 0);
+      return d || ((Number(pa[1]) || 0) - (Number(pb[1]) || 0));
+    });
+    return ks;
+  }
+  function histQuizOpts(q){ return (q.t === 'ox') ? ['O', 'X'] : (q.opts || []); }
+  function histQuizScore(qz, picks){
+    var s = 0, i;
+    for(i = 0; i < qz.qs.length; i++){
+      if(picks && picks[i] != null && Number(picks[i]) === qz.qs[i].ans) s++;
+    }
+    return s;
+  }
+  function histQuizAnsText(q){
+    if(q.t === 'ox') return (q.ans === 0 ? 'O' : 'X');
+    var o = histQuizOpts(q);
+    return ['①','②','③','④'][q.ans] + ' ' + o[q.ans];
+  }
+  function histQuizRec(own, key){
+    var H = histLoad(own), r = H.quiz ? H.quiz[key] : null;
+    return (r && typeof r === 'object') ? r : null;
+  }
+  function histQuizDoneCnt(own){
+    var q = histLoad(own).quiz || {}, ks = Object.keys(q), n = 0, i;
+    for(i = 0; i < ks.length; i++){ if(q[ks[i]] && q[ks[i]].done) n++; }
+    return n;
+  }
+  /* 답 고르기 — 한 문제는 한 번만 고른다(바로 채점). 다 고르면 완료 기록(score·best·tries·ds)을 남긴다. */
+  function histQuizPick(own, key, i, o){
+    var qz = HIST_QUIZ[key]; if(!qz) return;
+    if(!(i >= 0 && i < qz.qs.length)) return;
+    if(!(o >= 0 && o < histQuizOpts(qz.qs[i]).length)) return;
+    var H = histLoad(own);
+    if(!H.quiz || typeof H.quiz !== 'object' || Object.prototype.toString.call(H.quiz) === '[object Array]') H.quiz = {};
+    var r = H.quiz[key];
+    if(!r || typeof r !== 'object') r = H.quiz[key] = { picks:{} };
+    if(!r.picks || typeof r.picks !== 'object') r.picks = {};
+    if(r.picks[i] != null) return;
+    r.picks[i] = o;
+    var answered = 0, k;
+    for(k = 0; k < qz.qs.length; k++){ if(r.picks[k] != null) answered++; }
+    if(answered === qz.qs.length){
+      var sc = histQuizScore(qz, r.picks);
+      r.done = 1; r.total = qz.qs.length; r.score = sc;
+      r.best = Math.max(Number(r.best) || 0, sc);
+      r.tries = (Number(r.tries) || 0) + 1;
+      r.ds = TODAY; r.at = Date.now();
+    }
+    histSave(own);
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  }
+  function histQuizRetry(own, key){
+    var r = histQuizRec(own, key); if(!r) return;
+    r.picks = {};                                   /* 완료·최고 점수 기록은 남기고 답만 지운다 */
+    histSave(own);
+  }
+  function histQuizItemHTML(own, key, qz){
+    var r = histQuizRec(own, key), picks = (r && r.picks) || {};
+    var open = HIST_QUIZ_OPEN[own] === key;
+    var N = qz.qs.length, answered = 0, i;
+    for(i = 0; i < N; i++){ if(picks[i] != null) answered++; }
+    var done = !!(r && r.done), best = r ? (Number(r.best) || 0) : 0;
+    var allAns = (answered === N);
+    var stat = done ? '✓ ' + best + '/' + N + ' 맞혔어요'
+             : (answered ? answered + '/' + N + ' 푸는 중' : N + '문항 · 보기 고르기와 O/X');
+    var h = '<div class="hqz-i' + (done ? ' done' : '') + (open ? ' open' : '') + '">'
+      + '<button type="button" class="hqz-head" data-hist="qopen" data-q="' + key + '" aria-expanded="' + open + '">'
+      +   '<span class="hqz-tt"><span class="hqz-t">' + esc(qz.title) + '</span><span class="hqz-s">' + esc(stat) + '</span></span>'
+      +   '<span class="hqz-b">' + (open ? '접기' : (done ? '다시 보기' : '풀기')) + '</span>'
+      + '</button>';
+    if(!open) return h + '</div>';
+
+    h += '<div class="hqz-p">'
+      + '<p class="hqz-pn">책에서 나온 것만 물어요. 답을 고르면 바로 채점돼요.</p>';
+    for(i = 0; i < N; i++){
+      var q = qz.qs[i], opts = histQuizOpts(q);
+      var pick = (picks[i] != null) ? Number(picks[i]) : -1;
+      var right = (pick >= 0 && pick === q.ans);
+      h += '<div class="hqz-q' + (pick >= 0 ? (right ? ' ok' : ' bad') : '') + '" data-i="' + i + '">'
+        +   '<p class="hqz-qq"><span class="hqz-n">' + (i + 1) + '</span>' + esc(q.q)
+        +     (q.t === 'ox' ? ' <em class="hqz-oxtag">O/X</em>' : '') + '</p>'
+        +   '<div class="hqz-opts">';
+      for(var o = 0; o < opts.length; o++){
+        var oc = 'hqz-opt', lead = '';
+        if(pick >= 0){
+          if(o === q.ans){ oc += ' ok'; lead = '✓ '; }
+          if(o === pick && o !== q.ans){ oc += ' bad'; lead = '✗ '; }
+        }
+        var txt = (q.t === 'ox') ? (o === 0 ? '⭕ O' : '❌ X') : (['①','②','③','④'][o] + ' ' + opts[o]);
+        h += '<button type="button" class="' + oc + '" data-hist="qpick" data-q="' + key + '" data-i="' + i + '" data-o="' + o + '"'
+          +   (pick >= 0 ? ' disabled' : '') + '>' + lead + esc(txt) + '</button>';
+      }
+      h += '</div>';
+      if(pick >= 0){
+        h += '<p class="hqz-fb ' + (right ? 'ok' : 'bad') + '">'
+          +   (right ? '⭕ 정답이에요!' : '❌ 아쉬워요. 정답은 「' + esc(histQuizAnsText(q)) + '」')
+          + '</p>'
+          + '<p class="hqz-exp">💡 ' + esc(q.exp) + ' <b>' + esc(q.page) + '</b></p>';
+      }
+      h += '</div>';
+    }
+    if(allAns){
+      var sc = histQuizScore(qz, picks);
+      h += '<div class="hqz-res">'
+        +   '<b>' + (sc === N ? '🎉 ' : '') + N + '문항 중 ' + sc + '개 맞혔어요!</b>'
+        +   '<span>' + (sc === N ? '전부 맞혔어요. 책을 꼼꼼히 읽었네요!' : '틀린 문제의 해설을 한 번 더 읽어 봐요.') + '</span>'
+        +   '<button type="button" class="hqz-retry" data-hist="qretry" data-q="' + key + '">다시 풀기</button>'
+        + '</div>';
+    }
+    return h + '</div></div>';
+  }
+  /* 읽은 장 퀴즈 칸 — 열린 퀴즈(사진으로 확인한 장) + 지금 읽는 권에서 아직 사진이 없는 장 안내 */
+  function histQuizHTML(own, n){
+    var keys = histQuizKeys(), doneCnt = histQuizDoneCnt(own), h = '', i;
+    h += '<div class="hqz" id="histQuiz">'
+      + '<div class="hqz-h"><span class="k">📝 읽은 장 퀴즈 풀기</span>'
+      +   '<span class="n">' + (doneCnt ? '푼 퀴즈 <b>' + doneCnt + '</b>개' : '') + '</span></div>';
+    for(i = 0; i < keys.length; i++) h += histQuizItemHTML(own, keys[i], HIST_QUIZ[keys[i]]);
+    if(n >= 1 && n <= 20){
+      var chN = histChCnt(n), locked = [], k;
+      for(k = 1; k <= chN; k++){ if(!HIST_QUIZ[n + ':' + k]) locked.push(k); }
+      if(locked.length){
+        h += '<div class="hqz-lk">';
+        for(i = 0; i < locked.length; i++){
+          var kk = locked[i];
+          var ct = (HIST_CH_TITLES[n] && HIST_CH_TITLES[n][kk - 1]) || '';
+          h += '<span class="hqz-lt"><b>' + n + '권 ' + kk + '장</b>' + (ct ? ' · ' + esc(ct) : '')
+            +  ' <em>(' + histChStart(n, kk) + '~' + histChEnd(n, kk) + '쪽)</em></span>';
+        }
+        h += '<span class="hqz-ls">이 장은 책을 읽고 엄마가 사진을 보내 주면 퀴즈가 열려요.</span></div>';
+      }
+    }
+    return h + '</div>';
   }
 
   /* ---------- 영작 한 줄 (기적의 영어문장 만들기 1) — 2026-12-18 ----------
@@ -11556,11 +11786,6 @@ const YEONGJAK = {
         ? '오늘 목표 ' + goal + '쪽 · <span class="ok">다 했어요 (' + today + '쪽)</span>'
         : '오늘 목표 ' + goal + '쪽 · ' + today + '쪽 했어요';
 
-      var quiz = (read > HIST_FIRST - 1)
-        ? '<div class="hquizrow"><span class="qk">📝 ' + chNow + '장 문제</span>'
-        +   '<button type="button" class="hquiz" data-hist="quiz">풀기</button></div>'
-        : '';
-
       out += '<div class="hc"><div class="hc-in">'
         + '<div class="hc-top"><span class="hc-k">지금 읽는 권</span>'
         +   '<span class="hc-vol"><b>' + n + '</b>/20</span></div>'
@@ -11572,7 +11797,6 @@ const YEONGJAK = {
         + '<div class="hc-goal">' + goalLine + '</div>'
         + (HIST_FLASH ? '<p class="hc-flash">' + esc(HIST_FLASH) + '</p>' : '')
         + '<button type="button" class="hmain" data-hist="add">오늘 여기까지<span>' + step + '쪽</span></button>'
-        + quiz
         + '<div class="hc-sub">'
         +   '<label class="hc-inp">지금 <input type="number" inputmode="numeric" min="0" max="' + total + '" step="1" value="' + read + '" data-hist="page" aria-label="지금 몇 쪽까지 읽었는지">쪽</label>'
         +   '<span class="sep">·</span>'
@@ -11581,6 +11805,8 @@ const YEONGJAK = {
         + '</div>'
         + '</div></div>';
     }
+
+    out += histQuizHTML(own, all ? 0 : n);
 
     out += '<div class="hlist">';
     for(var i=0;i<HIST_VOLS.length;i++){
@@ -11623,7 +11849,8 @@ const YEONGJAK = {
       out += '<div class="hist-kid">'
         + '<p class="hist-sum"><b class="nm">' + esc(nameOf(c)) + '</b> <span class="st">' + (all ? '완주' : n + '권째') + '</span>'
         +   ' · 오늘 <b>' + histToday(own) + '</b>쪽 · 다 읽은 권 <b>' + s.doneCnt + '</b>권'
-        +   (all ? '' : ' · ' + histRead(n, own) + '/' + histTotal(n, own) + '쪽') + '</p>'
+        +   (all ? '' : ' · ' + histRead(n, own) + '/' + histTotal(n, own) + '쪽')
+        +   (histQuizDoneCnt(own) ? ' · 퀴즈 <b>' + histQuizDoneCnt(own) + '</b>개 맞힘' : '') + '</p>'
         + '<div class="hist-whole"><i style="width:' + (s.all ? Math.round(s.read / s.all * 100) : 0) + '%"></i></div>'
         + '</div>';
     }
