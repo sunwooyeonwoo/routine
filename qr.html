@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f0">
+<title>10분 루틴 · 듣기</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#fbf7f0;color:#2a2c2f}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Pretendard,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+  .qr{max-width:720px;margin:0 auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+  .qr-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px;font-size:13px;font-weight:700;color:#8a8074;letter-spacing:.2px}
+  .qr-brand b{font-weight:700;color:#a9835a}
+  .qr-body{display:block}
+  .card{background:#fff;border:1px solid rgba(40,45,50,.12);border-radius:22px;padding:18px 18px 20px;box-shadow:0 10px 26px -22px rgba(40,40,40,.55)}
+  .k{display:inline-block;margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.2px;border-radius:999px;padding:4px 12px;background:rgba(194,161,121,.18);color:#7c5a33}
+  .k.pat{background:rgba(227,149,47,.18);color:#7a4a08}
+  .k.vid{background:rgba(95,151,214,.18);color:#1d4a7e}
+
+  /* ---- 패턴 소리 ---- */
+  .pat-en{margin:2px 0 4px;font-size:clamp(30px,8.2vw,46px);line-height:1.18;font-weight:800;letter-spacing:-.3px;word-break:keep-all;color:#1e2226}
+  .pat-ko{margin:0;font-size:clamp(20px,4.6vw,26px);font-weight:700;color:#4b5560;word-break:keep-all}
+  .pat-tag{margin:10px 0 0;font-size:15px;font-weight:600;color:#8a8074}
+  .pat-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .pat-play{appearance:none;border:0;width:100%;min-height:76px;border-radius:20px;background:#c2603c;color:#fff;font:inherit;font-size:28px;font-weight:800;letter-spacing:-.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+  .pat-play:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.14)}
+  .pat-play[disabled]{opacity:.55;cursor:default}
+  .pat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pat-row button{appearance:none;min-height:58px;border-radius:16px;border:2px solid rgba(40,45,50,.14);background:#fff;color:#2a2c2f;font:inherit;font-size:18px;font-weight:800;cursor:pointer;padding:6px 8px}
+  .pat-row button:active{transform:scale(.98)}
+  .pat-row button[aria-pressed="true"]{border-color:#c2603c;background:rgba(194,96,60,.14);color:#9a3f20}
+  .pat-row button[disabled]{opacity:.45;cursor:default}
+  .pat-st{margin:12px 2px 0;min-height:22px;font-size:14px;font-weight:600;color:#8a8074}
+  .pat-st.ok{color:#2f8f5b}
+  .pat-st.no{color:#c2603c}
+
+  /* ---- 원리 영상 ---- */
+  .vid-t{margin:2px 0 12px;font-size:clamp(22px,5.6vw,30px);font-weight:800;letter-spacing:-.3px;word-break:keep-all;line-height:1.25}
+  .vid-t em{display:inline-block;margin-left:6px;font-style:normal;font-size:15px;font-weight:700;color:#7a828a;vertical-align:2px}
+  .vid-box{position:relative;border-radius:18px;overflow:hidden;background:#0d0f11;border:1px solid rgba(40,45,50,.14)}
+  .vid-box video{display:block;width:100%;height:auto;max-height:70vh;background:#0d0f11}
+  .vid-st{margin:10px 2px 0;min-height:22px;font-size:14px;font-weight:600;color:#8a8074}
+  .vid-st.no{color:#c2603c}
+  .vid-wr{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(40,45,50,.16)}
+  .vid-wr p{margin:0}
+  .vid-wr .en{font-size:clamp(20px,4.4vw,25px);font-weight:800;letter-spacing:-.2px;color:#1e2226;word-break:keep-all}
+  .vid-wr .ko{margin:0 0 12px;font-size:17px;font-weight:600;color:#5a6470}
+  .vid-wr .ko:last-child{margin-bottom:0}
+
+  /* ---- 안내 ---- */
+  .msg{margin:0 0 10px;font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.2px}
+  .msg+p{margin:0;font-size:17px;color:#5a6470;word-break:keep-all}
+  .msg.no{color:#c2603c}
+  .hint{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(40,45,50,.16);font-size:14px;color:#8a8074;line-height:1.6;word-break:keep-all}
+  .hint code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(40,45,50,.07);border-radius:6px;padding:1px 5px;word-break:break-all}
+  @media (min-width:600px){ .qr{padding-top:26px} }
+</style>
+</head>
+<body>
+<main class="qr" id="app">
+  <header class="qr-brand"><span>10분 루틴</span><b id="qrKind"></b></header>
+  <section id="qrBody" class="qr-body" aria-live="polite"></section>
+</main>
+<noscript><p style="padding:20px">이 페이지를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+/* 2026-12-26 — QR 전용 재생 페이지 (종이 QR을 찍으면 그날 필요한 소리·영상 하나만 크게 뜬다)
+   주소 규칙:  qr.html?t=pat&id=A8   (말하기 패턴 소리 · A1~M21 73개)
+              qr.html?t=vid&id=1    (우리 원리 영상 1~5편)
+   자산은 기존 저장소 파일을 그대로 불러 쓴다: audio/PAT.js · videos/v0*.js (중복 업로드 없음) */
+var QR_PAT = {"A1":{"en":"Hello, I'm Jinu.","ko":"안녕, 나는 지누야.","tag":"be동사 현재(1인칭) · 자기소개"},"A2":{"en":"What's this? It's a ball.","ko":"이게 뭐야? 공이야.","tag":"What's / It's (be동사 의문·대답)"},"A3":{"en":"Sit down, please.","ko":"앉으세요.","tag":"명령문 + please"},"A4":{"en":"How many apples? Two.","ko":"사과가 몇 개야? 두 개.","tag":"How many + 복수명사"},"A5":{"en":"I like apples. Do you like pizza?","ko":"나는 사과를 좋아해. 피자 좋아해?","tag":"일반동사 like · Do 의문문"},"A6":{"en":"I have a pencil. Do you have a ruler?","ko":"나는 연필이 있어. 자 있어?","tag":"have 소유 · Do you have"},"A7":{"en":"What color is it? It's blue.","ko":"무슨 색이야? 파란색이야.","tag":"의문사 what + be동사"},"A8":{"en":"Wow, it's very tall.","ko":"와, 정말 크다.","tag":"It's + 형용사(묘사)"},"A9":{"en":"Can you swim? Yes, I can.","ko":"수영할 수 있어? 응.","tag":"조동사 can(능력)"},"A10":{"en":"Who is she? She's my mom.","ko":"그녀는 누구야? 우리 엄마야.","tag":"Who is · 소유격 my"},"A11":{"en":"I'm happy. Are you happy?","ko":"나는 행복해. 너는 행복해?","tag":"be동사 + 감정 형용사"},"A12":{"en":"How old are you? I'm ten years old.","ko":"몇 살이야? 열 살이야.","tag":"How old + be동사"},"A13":{"en":"How's the weather? It's sunny.","ko":"날씨 어때? 화창해.","tag":"How's + 날씨 it"},"A14":{"en":"Don't run, please.","ko":"뛰지 마세요.","tag":"부정 명령문 Don't"},"A15":{"en":"Let's play soccer.","ko":"축구하자.","tag":"Let's + 동사원형(제안)"},"A16":{"en":"This is my sister.","ko":"이쪽은 내 여동생이야.","tag":"This is + 소개"},"A17":{"en":"What time is it? It's seven.","ko":"몇 시야? 일곱 시야.","tag":"시간 묻기 · 비인칭 it"},"A18":{"en":"He is a firefighter.","ko":"그는 소방관이야.","tag":"be동사 + 직업(a/an)"},"A19":{"en":"Is this your bag? Yes, it's mine.","ko":"이거 네 가방이야? 응, 내 거야.","tag":"소유대명사 mine · Is this"},"A20":{"en":"What day is it? It's Wednesday.","ko":"무슨 요일이야? 수요일이야.","tag":"요일 · It's + 명사"},"A21":{"en":"It's on the desk.","ko":"책상 위에 있어.","tag":"전치사 on/under/in(위치)"},"A22":{"en":"What are you doing? I'm cooking.","ko":"뭐 하고 있어? 요리하고 있어.","tag":"현재진행 be + -ing"},"A23":{"en":"What do you want? I want a T-shirt.","ko":"뭐 원해? 티셔츠 원해.","tag":"want + 명사 · What do you want"},"A24":{"en":"Can I come in? Sure.","ko":"들어가도 돼? 그래.","tag":"조동사 can(허락) Can I ~"},"B1":{"en":"Where are you from? I'm from Korea.","ko":"어디 출신이야? 한국이야.","tag":"의문사 where + be동사"},"B2":{"en":"Where are you? I'm in the living room.","ko":"어디야? 거실에 있어.","tag":"장소 전치사 in + 방 이름"},"B3":{"en":"What do you do on Saturdays? I play soccer.","ko":"토요일마다 뭐 해? 축구해.","tag":"습관 현재시제 · on + 요일s"},"B4":{"en":"Can I feed the parrot? Sure, you can.","ko":"앵무새에게 먹이 줘도 돼? 그래.","tag":"허락 요청 Can I ~"},"B5":{"en":"Whose sock is this? It's mine.","ko":"이거 누구 양말이야? 내 거야.","tag":"소유격 의문사 whose"},"B6":{"en":"What's your favorite subject? Music.","ko":"가장 좋아하는 과목이 뭐야? 음악.","tag":"favorite + 명사"},"B7":{"en":"What time do you get up? I get up at seven.","ko":"몇 시에 일어나? 일곱 시에 일어나.","tag":"What time do you + at + 시각"},"B8":{"en":"What will you do this summer? I'll go to Jeju.","ko":"이번 여름에 뭐 할 거야? 제주에 갈 거야.","tag":"조동사 will(미래)"},"B9":{"en":"What are you going to do tomorrow? I'm going to exercise.","ko":"내일 뭐 할 거야? 운동할 거야.","tag":"be going to(계획)"},"B10":{"en":"How much are these shoes? They're 30 dollars.","ko":"이 신발 얼마야? 30달러야.","tag":"How much + be동사 · 복수대명사"},"B11":{"en":"What would you like? I'd like a steak, please.","ko":"뭐 드시겠어요? 스테이크로 주세요.","tag":"I'd like(주문)"},"B12":{"en":"Where is the library? It's next to the bank.","ko":"도서관이 어디야? 은행 옆이야.","tag":"장소 묻기 · next to/behind"},"B13":{"en":"What does he look like? He has short hair.","ko":"그는 어떻게 생겼어? 짧은 머리야.","tag":"What does ~ look like · have + 외모"},"B14":{"en":"He's listening to music.","ko":"그는 음악을 듣고 있어.","tag":"현재진행형(3인칭)"},"B15":{"en":"What did you do yesterday? I went to the museum.","ko":"어제 뭐 했어? 박물관에 갔어.","tag":"과거시제(불규칙 went)"},"B16":{"en":"How was your vacation? It was great.","ko":"방학 어땠어? 좋았어.","tag":"과거 be동사 was/were"},"B17":{"en":"What's wrong? I have a cold.","ko":"왜 그래? 감기에 걸렸어.","tag":"What's wrong · have + 병명"},"B18":{"en":"How often do you exercise? Three times a week.","ko":"운동 얼마나 자주 해? 일주일에 세 번.","tag":"How often + 빈도 표현"},"B19":{"en":"I'm taller than you.","ko":"나는 너보다 키가 커.","tag":"비교급 -er + than"},"B20":{"en":"Your ice cream is bigger than mine.","ko":"네 아이스크림이 내 것보다 커.","tag":"비교급 + 소유대명사"},"B21":{"en":"What do you think? I think it's fun.","ko":"어떻게 생각해? 재미있을 것 같아.","tag":"의견 묻기 · I think (that)"},"B22":{"en":"Who painted the picture?","ko":"누가 이 그림을 그렸어?","tag":"Who + 과거동사"},"B23":{"en":"We should save the Earth.","ko":"우리는 지구를 지켜야 해.","tag":"조동사 should(의무·당위)"},"B24":{"en":"You should wear a helmet.","ko":"헬멧을 써야 해.","tag":"should + 동사원형(조언)"},"B25":{"en":"When is the school festival? It's on May 5.","ko":"학교 축제가 언제야? 5월 5일이야.","tag":"When is + 날짜 · 전치사 on"},"B26":{"en":"What do you want to be? I want to be a painter.","ko":"장래 뭐가 되고 싶어? 화가가 되고 싶어.","tag":"want to be(희망)"},"B27":{"en":"How can I get to the museum? Go straight and turn left.","ko":"박물관에 어떻게 가? 곧장 가서 왼쪽으로 돌아.","tag":"길 안내 · 명령문 연결"},"B28":{"en":"Why are you happy? Because it's my birthday.","ko":"왜 행복해? 내 생일이니까.","tag":"Why 의문문 · because"},"M1":{"en":"I'm a middle school student.","ko":"나는 중학생이야.","tag":"be동사 현재(긍정)"},"M2":{"en":"I'm not good at math.","ko":"나는 수학을 잘하지 못해.","tag":"be동사 부정문"},"M3":{"en":"I have two brothers.","ko":"나는 형제가 둘 있어.","tag":"일반동사 현재(긍정)"},"M4":{"en":"She goes to school by bus.","ko":"그녀는 버스로 학교에 가.","tag":"3인칭 단수 현재 -s"},"M5":{"en":"Do you have any questions?","ko":"질문 있니?","tag":"일반동사 의문문 Do ~"},"M6":{"en":"Are you ready? Yes, I am.","ko":"준비됐니? 응.","tag":"be동사 의문문 · 대답"},"M7":{"en":"Open your books, please.","ko":"책을 펴세요.","tag":"명령문"},"M8":{"en":"Don't be late.","ko":"늦지 마.","tag":"부정 명령문 Don't + 동사원형"},"M9":{"en":"Can you help me? Sure.","ko":"나 좀 도와줄 수 있어? 그래.","tag":"조동사 can(요청)"},"M10":{"en":"I will visit my grandmother this weekend.","ko":"이번 주말에 할머니를 방문할 거야.","tag":"조동사 will(미래)"},"M11":{"en":"He is sleeping now.","ko":"그는 지금 자고 있어.","tag":"현재진행 be + -ing"},"M12":{"en":"I visited my uncle last week.","ko":"지난주에 삼촌 댁에 갔어.","tag":"과거시제(규칙 -ed)"},"M13":{"en":"There are two books on the desk.","ko":"책상 위에 책이 두 권 있어.","tag":"There is/are"},"M14":{"en":"I want to be a soccer player.","ko":"나는 축구 선수가 되고 싶어.","tag":"to부정사 명사적 용법"},"M15":{"en":"It's cold outside.","ko":"밖이 추워.","tag":"비인칭 주어 it"},"M16":{"en":"You look happy today.","ko":"오늘 행복해 보여.","tag":"감각동사 look + 형용사"},"M17":{"en":"I enjoy swimming in the pool.","ko":"나는 수영장에서 수영하는 걸 즐겨.","tag":"동명사(~ing)를 목적어로"},"M18":{"en":"I'm taller than my brother.","ko":"나는 형보다 키가 커.","tag":"비교급 -er than"},"M19":{"en":"When I get home, I do my homework.","ko":"집에 오면 숙제를 해.","tag":"접속사 when(시간)"},"M20":{"en":"He gave me a present.","ko":"그가 나에게 선물을 줬어.","tag":"수여동사(4형식)"},"M21":{"en":"I think (that) he is kind.","ko":"나는 그가 친절하다고 생각해.","tag":"접속사 that(생략 가능)"}};
+var QR_VID = [{"n":1,"title":"this / that 차이","dur":"55초","poster":"videos/01-this-that.jpg","parts":["videos/v01.js"],"wr":[["This is an apple.","이것은 사과예요."],["That is an apple.","저것은 사과예요."]]},{"n":2,"title":"he goes에 왜 s가 붙을까?","dur":"75초","poster":"videos/02-verb-s.jpg","parts":["videos/v02a.js","videos/v02b.js"],"wr":[["She goes.","그녀는 가요."],["I go.","나는 가요."]]},{"n":3,"title":"am / are / is 구분","dur":"79초","poster":"videos/03-am-are-is.jpg","parts":["videos/v03.js"],"wr":[["I am happy.","나는 행복해요."],["We are friends.","우리는 친구예요."],["She is happy.","그녀는 행복해요."]]},{"n":4,"title":"do / does 묻는 말","dur":"81초","poster":"videos/04-do-does.jpg","parts":["videos/v04.js"],"wr":[["Do you like pizza?","피자 좋아해?"],["Does she like pizza?","그녀는 피자를 좋아해?"]]},{"n":5,"title":"a / the 붙이기","dur":"86초","poster":"videos/05-a-the.jpg","parts":["videos/v05.js"],"wr":[["I have a dog.","나는 강아지 한 마리가 있어."],["The dog is cute.","그 강아지는 귀여워."]]}];
+
+(function(){
+  var qs;
+  try{ qs = new URLSearchParams(window.location.search || ''); }catch(e){ qs = null; }
+  var T = qs ? String(qs.get('t') || '').trim().toLowerCase() : '';
+  var RAWID = qs ? String(qs.get('id') || '').trim() : '';
+  var body = document.getElementById('qrBody');
+  var kind = document.getElementById('qrKind');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];
+    });
+  }
+  function loadScript(src, cb){
+    try{
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function(){ cb(true); };
+      s.onerror = function(){ cb(false); };
+      document.head.appendChild(s);
+    }catch(e){ cb(false); }
+  }
+  function guide(title, text, extra){
+    kind.textContent = '';
+    body.innerHTML = '<div class="card">'
+      + '<p class="msg' + (extra ? ' no' : '') + '">' + esc(title) + '</p>'
+      + '<p>' + esc(text) + '</p>'
+      + '<p class="hint">종이에 있는 QR을 다시 찍어 주세요.<br>'
+      +   '말하기 패턴 소리 · <code>qr.html?t=pat&amp;id=A8</code> (A1~M21, 73개)<br>'
+      +   '우리 원리 영상 · <code>qr.html?t=vid&amp;id=1</code> (1~5편)</p>'
+      + '</div>';
+  }
+
+  /* ---------------- 말하기 패턴 소리 ---------------- */
+  function renderPat(id){
+    var p = QR_PAT[id];
+    kind.textContent = '말하기 패턴';
+    document.title = p.en + ' · 10분 루틴 듣기';
+    body.innerHTML = '<section class="card" id="qrPat" data-id="' + esc(id) + '">'
+      + '<span class="k pat">🎤 말하기 패턴 · ' + esc(id) + '</span>'
+      + '<p class="pat-en" lang="en">' + esc(p.en) + '</p>'
+      + '<p class="pat-ko">' + esc(p.ko) + '</p>'
+      + (p.tag ? '<p class="pat-tag">' + esc(p.tag) + '</p>' : '')
+      + '<div class="pat-btns">'
+      +   '<button type="button" class="pat-play" id="patPlay" data-act="play" disabled>▶ 듣기</button>'
+      +   '<div class="pat-row">'
+      +     '<button type="button" id="patSlow" data-act="slow" disabled>🐢 느리게</button>'
+      +     '<button type="button" id="patRep" data-act="rep" aria-pressed="false" disabled>🔁 반복 듣기</button>'
+      +   '</div>'
+      + '</div>'
+      + '<p class="pat-st" id="patSt" role="status">소리를 불러오는 중…</p>'
+      + '<audio id="patAudio" preload="auto" hidden></audio>'
+      + '</section>';
+
+    var st = document.getElementById('patSt');
+    var bPlay = document.getElementById('patPlay'), bSlow = document.getElementById('patSlow'), bRep = document.getElementById('patRep');
+    var au = document.getElementById('patAudio'), REP = false;
+
+    function say(t, cls){ st.textContent = t; st.className = 'pat-st' + (cls ? ' ' + cls : ''); }
+    function stopSay(msg){ say(msg || '', ''); }
+    function play(rate){
+      if(!au) return;
+      try{
+        au.pause();
+        au.currentTime = 0;
+      }catch(e){}
+      au.defaultPlaybackRate = rate;
+      au.playbackRate = rate;
+      var pr = au.play();
+      if(pr && pr.then){
+        pr.then(function(){ say(rate < 1 ? '느리게 듣는 중… (' + rate + '×)' : '듣는 중…', 'ok'); })
+          .catch(function(){ say('▶ 듣기를 한 번 더 눌러 주세요.', 'no'); });
+      } else {
+        say(rate < 1 ? '느리게 듣는 중… (' + rate + '×)' : '듣는 중…', 'ok');
+      }
+    }
+    bPlay.addEventListener('click', function(){ play(1); });
+    bSlow.addEventListener('click', function(){ play(0.75); });
+    bRep.addEventListener('click', function(){
+      REP = !REP;
+      bRep.setAttribute('aria-pressed', REP ? 'true' : 'false');
+      bRep.textContent = REP ? '🔁 반복 켜짐' : '🔁 반복 듣기';
+      if(au){ try{ au.loop = REP; }catch(e){} }
+      say(REP ? '반복 듣기 켜짐 — 끝나면 다시 재생해요.' : '반복 듣기 꺼짐.', '');
+    });
+
+    loadScript('audio/PAT.js', function(ok){
+      var uri = ok && window.__AUDIO__ ? window.__AUDIO__[id] : '';
+      if(!uri){ say('소리를 불러오지 못했어요. 잠깐 뒤 다시 열어 주세요.', 'no'); return; }
+      au.loop = REP;
+      au.src = uri;
+      au.addEventListener('ended', function(){ if(!REP) say('다 들었어요. 다시 들으려면 ▶ 를 눌러요.', 'ok'); });
+      au.addEventListener('error', function(){ say('소리를 재생하지 못했어요. 다시 눌러 주세요.', 'no'); });
+      bPlay.disabled = false; bSlow.disabled = false; bRep.disabled = false;
+      say('▶ 듣기를 누르면 크게 들려요.', '');
+    });
+  }
+
+  /* ---------------- 우리 원리 영상 ---------------- */
+  function renderVid(v){
+    kind.textContent = '원리 영상';
+    document.title = v.n + '편 ' + v.title + ' · 10분 루틴';
+    var wr = '', i, lim = Math.min(2, (v.wr || []).length);
+    for(i = 0; i < lim; i++){
+      wr += '<p class="en" lang="en">' + esc(v.wr[i][0]) + '</p><p class="ko">' + esc(v.wr[i][1]) + '</p>';
+    }
+    body.innerHTML = '<section class="card" id="qrVid">'
+      + '<span class="k vid">🎬 우리 원리 영상 · ' + esc(String(v.n)) + '편</span>'
+      + '<h1 class="vid-t">' + esc(v.title) + ' <em>' + esc(v.dur) + '</em></h1>'
+      + '<div class="vid-box">'
+      +   '<video id="qrVideo" controls playsinline preload="metadata" poster="' + esc(v.poster) + '" '
+      +     'aria-label="' + esc(v.n + '편 ' + v.title + ' ' + v.dur) + '"></video>'
+      + '</div>'
+      + '<p class="vid-st" id="vidSt" role="status">영상을 불러오는 중…</p>'
+      + (wr ? '<div class="vid-wr">' + wr + '</div>' : '')
+      + '</section>';
+
+    var st = document.getElementById('vidSt'), vd = document.getElementById('qrVideo');
+    var parts = v.parts || [], idx = 0;
+    function next(){
+      if(idx >= parts.length){
+        var uri = window.__VID__ ? window.__VID__[String(v.n)] : '';
+        if(!uri){ st.textContent = '영상을 불러오지 못했어요. 잠깐 뒤 다시 열어 주세요.'; st.className = 'vid-st no'; return; }
+        try{ vd.setAttribute('src', uri); vd.load(); }catch(e){}
+        st.textContent = '▶ 를 누르면 영상이 재생돼요.';
+        st.className = 'vid-st';
+        return;
+      }
+      loadScript(parts[idx], function(ok){
+        if(!ok){ st.textContent = '영상을 불러오지 못했어요. 잠깐 뒤 다시 열어 주세요.'; st.className = 'vid-st no'; return; }
+        idx++; next();
+      });
+    }
+    vd.addEventListener('error', function(){
+      if(vd.getAttribute('src') && vd.error){ st.textContent = '영상을 재생하지 못했어요. 다시 열어 주세요.'; st.className = 'vid-st no'; }
+    });
+    next();
+  }
+
+  /* ---------------- 주소 해석 ---------------- */
+  if(!T && !RAWID){ guide('어떤 걸 열까요?', 'QR 주소에 재생할 것이 빠져 있어요.'); return; }
+  if(T === 'pat'){
+    var pid = RAWID.toUpperCase();
+    if(!QR_PAT[pid]){ guide('이 QR의 패턴을 찾지 못했어요', (RAWID ? 'id=' + RAWID + ' 는 없는 패턴이에요. ' : '') + '종이 QR을 다시 찍어 주세요.', true); return; }
+    renderPat(pid);
+    return;
+  }
+  if(T === 'vid'){
+    var v = null;
+    for(var i = 0; i < QR_VID.length; i++){ if(String(QR_VID[i].n) === RAWID) v = QR_VID[i]; }
+    if(!v){ guide('이 QR의 영상을 찾지 못했어요', (RAWID ? 'id=' + RAWID + ' 는 없는 영상이에요. ' : '') + '종이 QR을 다시 찍어 주세요.', true); return; }
+    renderVid(v);
+    return;
+  }
+  guide('이 QR은 열 수 없어요', '주소의 종류(t)를 알아보지 못했어요.', true);
+})();
+</script>
+</body>
+</html>
