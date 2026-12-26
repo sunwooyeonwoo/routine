@@ -16587,21 +16587,18 @@ const YEONGJAK = {
   function stepDoneId(c, id, ds){ return dayDone(c, (ds || TODAY), id); }
 
 
-  /* 날짜별 완료 과목 — 오늘/어제 요약과 엄마 탭 달력이 같이 읽는다 */
+  /* 날짜별 완료 과목 — 오늘/어제 요약과 엄마 탭 달력이 같이 읽는다 (2026-12-26 대개편: 다섯 칸) */
   function doneSubjectList(c, ds){
     ds = ds || TODAY;
-    var out = [], spNo = koSpellWeekNo(parseD(ds)), kw = koWeekKey(parseD(ds));
-    out.push({k:'eng',   n:'영어',   on: !!(isDone(c, ds, 'eng') || wbDone(c,'voc',ds) || wbDone(c,'yj',ds) || wbDone(c,'ca',ds))});
-    if(c === 'first') out.push({k:'korean', n:'국어', on: !!(isDone('first', ds, 'korean') || get('ko:pass:' + (koWorkForDate(parseD(ds)) || {}).id) === ds)});
-    out.push({k:'econ',  n:'경제',   on: !!wbDone(c,'seed',ds)});
-    out.push({k:'read',  n:'책읽기', on: !!wbDone(c,'rl',ds)});
-    out.push({k:'hist',  n:'한국사', on: !!wbDone(c,'hist',ds)});
-    if(c === 'second') out.push({k:'write', n:'글쓰기', on: !!isDone('second', ds, 'write')});
-    out.push({k:'pic',   n:'그림낱말', on: nwpIsDone(c, ds) || (c === 'second' && get('nw:second:' + ds) === '1')});
-    out.push({k:'spell', n:'맞춤법', on: (c === 'first' ? get('ko:sp:done:' + spNo) : get('ko:sp2:done:' + spNo)) === ds});
-    out.push({k:'talk',  n:'말하기', on: tkLogsOn(c, ds).length > 0});
-    return out;
+    return [
+      {k:'talk', n:'말하기', on: dayDone(c, ds, 'talk')},
+      {k:'voc',  n:'영단어', on: dayDone(c, ds, 'voc')},
+      {k:'ca',   n:'까이유', on: dayDone(c, ds, 'ca')},
+      {k:'econ', n:'경제',   on: (parseD(ds).getDay() === 1) && dayDone(c, ds, 'econ')},
+      {k:'hist', n:'한국사', on: dayDone(c, ds, 'hist')}
+    ];
   }
+
   function doneSubjectNames(c, ds){
     var L = doneSubjectList(c, ds), out = [], i;
     for(i = 0; i < L.length; i++) if(L[i].on) out.push(L[i].n);
