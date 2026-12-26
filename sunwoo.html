@@ -3017,6 +3017,122 @@
     .exp-amt{padding:0 10px;font-size:12.5px}
     .exm{padding:14px 11px 12px}
   }
+  /* =====================================================================
+     2026-12-26 대개편 — 아이 첫 화면 「그날 할 것」 (dh-*)
+     큰 글씨 · 캐릭터 · 카드마다 다른 색. 그날(또는 고른 날) 할 것만.
+     ===================================================================== */
+  :root{
+    --dh-talk-bg1:#fff3d6; --dh-talk-bg2:#ffd28a; --dh-talk-ln:#f0a64a; --dh-talk-ink:#5f3505;
+    --dh-voc-bg1:#e9f3ff;  --dh-voc-bg2:#c6e0ff;  --dh-voc-ln:#8ebdf3;  --dh-voc-ink:#143a72;
+    --dh-ca-bg1:#e6f8ec;   --dh-ca-bg2:#c2ecd1;   --dh-ca-ln:#82d0a2;   --dh-ca-ink:#114d2c;
+    --dh-econ-bg1:#f1fadf; --dh-econ-bg2:#d5f0af; --dh-econ-ln:#9cd36a; --dh-econ-ink:#2f4d10;
+    --dh-hist-bg1:#f5ede3; --dh-hist-bg2:#e4d2be; --dh-hist-ln:#c4a583; --dh-hist-ink:#54391d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --dh-talk-bg1:#3b2a12; --dh-talk-bg2:#4a3314; --dh-talk-ln:#7d5a26; --dh-talk-ink:#ffe0b0;
+      --dh-voc-bg1:#14263d;  --dh-voc-bg2:#1a314f;  --dh-voc-ln:#33598a;  --dh-voc-ink:#cfe4ff;
+      --dh-ca-bg1:#12301f;   --dh-ca-bg2:#173d28;   --dh-ca-ln:#2e6e48;   --dh-ca-ink:#c9f4d8;
+      --dh-econ-bg1:#213314; --dh-econ-bg2:#2b421a; --dh-econ-ln:#4f7a2b; --dh-econ-ink:#dcf3c0;
+      --dh-hist-bg1:#32281c; --dh-hist-bg2:#3e3324; --dh-hist-ln:#6c553b; --dh-hist-ink:#f1e0c9;
+    }
+  }
+  .dh{display:flex;flex-direction:column;gap:10px;padding-top:2px}
+  .dh-top{display:flex;align-items:center;gap:8px}
+  .dh-arr{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:Jua,Pretendard,sans-serif;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 5px}
+  .dh-arr:active{transform:scale(.94)}
+  .dh-arr[disabled]{opacity:.25;cursor:default}
+  .dh-date{flex:1 1 auto;min-width:0;text-align:center;font-family:Jua,Pretendard,sans-serif;font-size:24px;letter-spacing:-.3px;line-height:1.2}
+  .dh-date b{font-weight:400}
+  .dh-date span{font-size:18px;color:var(--muted)}
+  .dh-date em{display:inline-block;font-style:normal;font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:5px;vertical-align:3px;background:var(--seal);color:#fff;line-height:1.5}
+  .dh-date em.past{background:var(--wood-soft);color:var(--wood-deep)}
+  .dh-date .dh-note{display:block;font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .dh-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .dh-wd{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:15px;min-height:60px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:Jua,Pretendard,sans-serif;color:var(--ink);line-height:1.05}
+  .dh-wd b{font-weight:400;font-size:15px}
+  .dh-wd span{font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted)}
+  .dh-wd i{font-style:normal;font-size:12px;height:14px;line-height:14px;font-weight:800;color:var(--seal)}
+  .dh-wd.today{border-color:var(--seal);border-width:2px}
+  .dh-wd.sel{background:var(--seal);border-color:var(--seal);color:#fff}
+  .dh-wd.sel span,.dh-wd.sel i{color:#fff}
+  .dh-wd.dis{opacity:.3;cursor:default}
+  .dh-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+  .dh-list{display:flex;flex-direction:column;gap:12px}
+  .dh-card{position:relative;display:block;width:100%;text-align:left;font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  .dh-card:active{transform:scale(.99)}
+  /* 말하기 레슨 — 맨 위 · 가장 큼 */
+  .dh-talk{display:flex;flex-direction:column;gap:8px;padding:15px 18px 16px;border-radius:28px;border:2.5px solid var(--dh-talk-ln);background:linear-gradient(150deg,var(--dh-talk-bg1),var(--dh-talk-bg2));color:var(--dh-talk-ink);box-shadow:0 14px 28px -20px rgba(170,95,20,.9)}
+  .dh-talk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .dh-k{font-family:Jua,Pretendard,sans-serif;font-size:24px;letter-spacing:-.3px}
+  .dh-pctb{font-family:Barlow Condensed,JetBrains Mono,monospace;font-size:28px;font-weight:700;line-height:1}
+  .dh-doneb{font-family:Jua,Pretendard,sans-serif;font-size:15px;background:rgba(255,255,255,.55);border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
+  .dh-talk-mid{display:flex;align-items:center;gap:12px}
+  .dh-masc{flex:0 0 auto;width:120px;height:120px;display:block}
+  .dh-talk-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .dh-talk-big{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:22px;letter-spacing:-.2px;line-height:1.2;word-break:keep-all}
+  .dh-talk-sub{font-size:13.5px;font-weight:600;opacity:.85;line-height:1.4}
+  .dh-bar{height:12px;border-radius:7px;background:rgba(255,255,255,.55);overflow:hidden}
+  .dh-bar i{display:block;height:100%;border-radius:7px;background:var(--seal)}
+  .dh-talk .dh-bar i{background:var(--dh-talk-ink);opacity:.75}
+  .dh-talk-btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:19px;background:var(--seal);color:#fff;font-family:Jua,Pretendard,sans-serif;font-size:22px;letter-spacing:-.2px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+  .dh-talk.done .dh-talk-btn{background:rgba(255,255,255,.52);color:var(--dh-talk-ink);box-shadow:none}
+  /* 작은 카드 — 영단어 · 까이유 · 경제 */
+  .dh-row{position:relative;display:flex;align-items:stretch;border-radius:22px;border:2px solid;overflow:hidden}
+  .dh-voc{--b1:var(--dh-voc-bg1);--b2:var(--dh-voc-bg2);--ln:var(--dh-voc-ln);--ik:var(--dh-voc-ink)}
+  .dh-ca{--b1:var(--dh-ca-bg1);--b2:var(--dh-ca-bg2);--ln:var(--dh-ca-ln);--ik:var(--dh-ca-ink)}
+  .dh-econ{--b1:var(--dh-econ-bg1);--b2:var(--dh-econ-bg2);--ln:var(--dh-econ-ln);--ik:var(--dh-econ-ink)}
+  .dh-hist{--b1:var(--dh-hist-bg1);--b2:var(--dh-hist-bg2);--ln:var(--dh-hist-ln);--ik:var(--dh-hist-ink)}
+  .dh-voc,.dh-ca,.dh-econ,.dh-hist{background:linear-gradient(150deg,var(--b1),var(--b2));border-color:var(--ln);color:var(--ik);box-shadow:0 10px 22px -20px rgba(40,40,40,.8)}
+  .dh-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .dh-main:active{transform:scale(.985)}
+  .dh-ico{flex:0 0 auto;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;font-size:34px;line-height:1;background:rgba(255,255,255,.6);box-shadow:inset 0 -3px 0 rgba(0,0,0,.07)}
+  .dh-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .dh-tx b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:23px;letter-spacing:-.3px;line-height:1.2}
+  .dh-tx small{font-size:13px;font-weight:600;opacity:.82;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dh-go{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.65);font-size:19px;font-weight:800;line-height:1}
+  .dh-row.done .dh-go{background:var(--seal);color:#fff;font-size:22px}
+  .dh-chk{flex:0 0 auto;width:66px;border:0;border-left:2px dashed rgba(0,0,0,.13);background:rgba(255,255,255,.38);display:grid;place-items:center;font-size:26px;font-weight:800;cursor:pointer;color:inherit;padding:0;font-family:inherit}
+  .dh-chk.on{background:var(--seal);color:#fff}
+  .dh-chk.auto{cursor:default;font-size:28px}
+  .dh-chk:active{filter:brightness(.96)}
+  /* 한국사 — 큰 읽음 체크 하나 */
+  .dh-hist{display:block}
+  .dh-hist-in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+  .dh-hist-hd{display:flex;align-items:center;gap:12px}
+  .dh-histb{appearance:none;width:100%;min-height:62px;border-radius:18px;border:0;background:var(--seal);color:#fff;font-family:Jua,Pretendard,sans-serif;font-size:21px;letter-spacing:-.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.16);padding:6px 10px}
+  .dh-histb em{font-style:normal;font-size:16px;opacity:.92}
+  .dh-histb.on{background:#2f8f5b}
+  .dh-histb:active{transform:scale(.985)}
+  .dh-histundo{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:0;align-self:center}
+  .dh-histdone{font-family:Jua,Pretendard,sans-serif;font-size:19px;text-align:center;padding:8px 0 2px}
+  .dh-foot{text-align:center;font-family:Jua,Pretendard,sans-serif;font-size:16px;color:var(--muted);padding:4px 0 2px}
+  .dh-foot.ok{color:var(--seal)}
+  /* 말하기 화면 — 간단 홈 */
+  .tk-kid .tk-hero{border-color:var(--seal)}
+  .tk-row2{display:flex;gap:8px;margin-top:10px}
+  .tk-row2 .tk-btn{flex:1 1 0;min-height:50px}
+  .tk-more{margin-top:12px}
+  .tk-more>summary{font-family:Jua,Pretendard,sans-serif;font-size:14px;color:var(--muted);cursor:pointer;padding:8px 4px;text-align:center}
+  .tk-more .tk-card{margin-top:8px}
+  .dh-pastrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .dh-todaybtn{appearance:none;border:1.5px solid var(--seal);background:var(--card);color:var(--seal);font-family:Jua,Pretendard,sans-serif;font-size:13px;border-radius:999px;padding:4px 11px;cursor:pointer}
+  .dh-talk-open{display:flex;flex-direction:column;gap:8px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .dh-chkp{flex:0 0 auto;width:52px;height:52px;border:2px solid currentColor;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:22px;font-weight:800;cursor:pointer;padding:0;color:inherit;line-height:1;font-family:inherit}
+  .dh-chkp.on{background:var(--seal);border-color:var(--seal);color:#fff}
+  .dh-chkp.auto{cursor:default}
+  @media (max-width:380px){
+    .dh-date{font-size:21px}
+    .dh-date span{font-size:15px}
+    .dh-k{font-size:21px}
+    .dh-talk-big{font-size:19px}
+    .dh-masc{width:96px;height:96px}
+    .dh-ico{width:52px;height:52px;font-size:29px}
+    .dh-tx b{font-size:20px}
+    .dh-chk{width:56px}
+    .dh-wd{min-height:56px}
+    .dh-wd b{font-size:13px}
+  }
 </style>
 <script src="data/caillou-2-1.js"></script>
 <script src="word-panels/panels.js"></script>
@@ -3032,7 +3148,7 @@
   <header>
     <div>
       <h1>10분 루틴</h1>
-      <p class="sub">하루 두 칸, 넘지 않게</p>
+      <p class="sub"></p>
     </div>
     <div class="today"><b id="dLabel">오늘</b><span id="dSub"></span></div>
   </header>
@@ -3478,6 +3594,8 @@ const YEONGJAK = {
      · 단독 파일(work/10분-루틴-선우.html · 연우.html)은 window.__LOCK_CHILD__ 로 그 아이에게 잠긴다(바꿀 때 확인). */
   var MODE_LEGACY = false;
   try{ MODE_LEGACY = sessionStorage.getItem('routine.legacy') === '1'; }catch(e){}
+  /* 2026-12-26 대개편 — 아이 활동 화면은 이 다섯 가지만 (talk · voc · ca · econ · hist) */
+  var DAY_STEP_OK = { talk:1, voc:1, ca:1, econ:1, hist:1 };
   var LOCK_CHILD = (window.__LOCK_CHILD__ === 'first' || window.__LOCK_CHILD__ === 'second') ? window.__LOCK_CHILD__ : '';
   var LOCK_OK = false;
   var CHILD = null;
@@ -3488,6 +3606,7 @@ const YEONGJAK = {
     if(_ck === 'first' || _ck === 'second' || _ck === 'mom') CHILD = _ck;
     for(var _sc in STEP){ var _sv = sessionStorage.getItem('routine.step.' + _sc); if(_sv) STEP[_sc] = _sv; }
   }catch(e){}
+  for(var _sk0 in STEP){ if(STEP[_sk0] && !DAY_STEP_OK[STEP[_sk0]]) STEP[_sk0] = null; }
   if(LOCK_CHILD) CHILD = LOCK_CHILD;
   if(CHILD === 'first' || CHILD === 'second' || CHILD === 'mom') view = CHILD;
   if(MODE_LEGACY) document.documentElement.classList.add('legacy');
@@ -3497,7 +3616,7 @@ const YEONGJAK = {
   function openStep(c, id){ STEP[c] = id || null; saveStep(c, STEP[c]); }
   function enterChild(ch){
     setChild(ch);
-    if(ch !== 'mom'){ openStep(ch, null); try{ secSet(ch, null); }catch(e){} histSetOpen(''); }
+    if(ch !== 'mom'){ openStep(ch, null); try{ secSet(ch, null); }catch(e){} histSetOpen(''); DAY_UI.sel = ''; }
     stopAudio(); if(typeof tkCancelRec === 'function') tkCancelRec();
     histPush();
     render(); try{ window.scrollTo(0,0); }catch(e){}
@@ -3542,9 +3661,7 @@ const YEONGJAK = {
   function navStep(id){
     if(!CHILD || CHILD === 'mom') return;
     if(id === 'money') id = 'econ';
-    if(id === 'econ') id = 'read';
-    if(id && id !== 'all' && !SUBJ_BY[id] && !stepMetaById(CHILD, id)) id = null;
-    if(SUBJ_UI.k && id !== SUBJ_UI.k) { SUBJ_UI.k = ''; SUBJ_UI.wd = 0; }   /* 다른 과목을 열면 기본 요일부터 */
+    if(id && !DAY_STEP_OK[id]) id = null;
     openStep(CHILD, id); histSetOpen('');
     stopAudio(); if(typeof tkCancelRec === 'function') tkCancelRec();
     histPush();
@@ -3609,7 +3726,7 @@ const YEONGJAK = {
     }
     if(v === 'mom'){ setChild('mom'); view = 'mom'; render(); try{ window.scrollTo(0,0); }catch(e){} return; }
     if(CHILD !== v){ setChild(v); try{ secSet(v, null); }catch(e){} }
-    if(step === 'all' || (step && !SUBJ_BY[step] && !stepMetaById(v, step))) step = null;
+    if(step && !DAY_STEP_OK[step]) step = null;
     openStep(v, step);
     render(); try{ window.scrollTo(0,0); }catch(e){}
   }
@@ -3668,8 +3785,13 @@ const YEONGJAK = {
     return n;
   }
   function weekDaysDone(c, from, len){
-    var n=0;
-    for(var i=0;i<len;i++){ if(dayCount(c, addDays(from,i))>0) n++; }
+    var n = 0, i, j;
+    for(i = 0; i < len; i++){
+      var d = addDays(from, i), ds = dstr(d);
+      if(ds > TODAY) break;
+      var ks = dayKeys(c, ds);
+      for(j = 0; j < ks.length; j++){ if(dayDone(c, ds, ks[j])){ n++; break; } }
+    }
     return n;
   }
 
@@ -9794,7 +9916,7 @@ const YEONGJAK = {
       var more = canNext && caCatchUpAllowed(c);
       var nextLbl = nxt <= CA.shadowDay ? (nxt === CA.shadowDay ? '쉐도잉 날' : nxt + '일차') : '';
       return '<div class="ca" id="caCard"><div class="ca-in">'
-        + '<div class="ca-top"><span class="ca-k">📖 까이유 2-1 · 한글로 영어</span><span class="ca-day">' + dv.day + '일차</span></div>'
+        + '<div class="ca-top"><span class="ca-k">🎧 까이유 녹음</span><span class="ca-day">' + dv.day + '일차</span></div>'
         + '<div class="ca-ttl">Caillou and Gilbert</div>'
         + '<div class="ca-done"><b>' + (canNext ? '다 했어요!' : '오늘 몫 끝!') + '</b><span>' + dv.day + '일차 문장을 다 봤어요.'
         +   (more ? ' ' + nextLbl + '는 하고 싶으면 이어서 해도 돼요. 오늘은 여기까지 해도 충분해요.'
@@ -9812,7 +9934,7 @@ const YEONGJAK = {
     if(info.notStarted){
       var pv = !!CA_PREV[c], pl = caSentOfDay(1);
       var h = '<div class="ca" id="caCard"><div class="ca-in">'
-        + '<div class="ca-top"><span class="ca-k">📖 까이유 2-1 · 한글로 영어</span><span class="ca-day">12월 21일 시작</span></div>'
+        + '<div class="ca-top"><span class="ca-k">🎧 까이유 녹음</span><span class="ca-day">12월 21일 시작</span></div>'
         + '<div class="ca-ttl">Caillou and Gilbert</div>'
         + '<p class="ca-meta"><b>12월 21일(월) 1일차부터 시작해요.</b> 오늘은 쉬는 날!<br>'
         +   '매일 4문장씩 11일, 마지막 12일차에는 쉐도잉을 해요. 모두 45문장.</p>'
@@ -9832,7 +9954,7 @@ const YEONGJAK = {
       var tot = caTotalDone(c);
       var fre = (CA_REDO[c] === TODAY), fl = caSentOfDay(CA.days);
       var hf = '<div class="ca" id="caCard"><div class="ca-in">'
-        + '<div class="ca-top"><span class="ca-k">📖 까이유 2-1 · 한글로 영어</span><span class="ca-day">끝</span></div>'
+        + '<div class="ca-top"><span class="ca-k">🎧 까이유 녹음</span><span class="ca-day">끝</span></div>'
         + '<div class="ca-ttl">Caillou and Gilbert</div>'
         + '<div class="ca-done"><b>2-1 끝!</b><span>45문장 중 ' + tot + '문장 체크했어요. 정말 수고했어요.</span></div>';
       if(fre){
@@ -9855,7 +9977,7 @@ const YEONGJAK = {
       var nextLbl2 = info.day <= CA.shadowDay ? (info.day === CA.shadowDay ? '쉐도잉 날' : info.day + '일차') : '';
       var rc = (CA_REDO[c] === TODAY), rl = caSentOfDay(lastDone);
       var hc = '<div class="ca" id="caCard"><div class="ca-in">'
-        + '<div class="ca-top"><span class="ca-k">📖 까이유 2-1 · 한글로 영어</span><span class="ca-day">' + doneDays + ' / ' + CA.shadowDay + '일차</span></div>'
+        + '<div class="ca-top"><span class="ca-k">🎧 까이유 녹음</span><span class="ca-day">' + doneDays + ' / ' + CA.shadowDay + '일차</span></div>'
         + '<div class="ca-ttl">Caillou and Gilbert</div>'
         + '<div class="ca-done"><b>오늘 몫 끝!</b><span>' + doneDays + '일차까지 다 했어요.'
         +   (nextLbl2 ? ' 다음 ' + nextLbl2 + '는 다음 평일에 열려요.' : '') + '</span></div>';
@@ -9878,12 +10000,12 @@ const YEONGJAK = {
     for(i = 0; i < list.length; i++) if(caChk(c, list[i].n)) done++;
     var all = (done === list.length);
     var h2 = '<div class="ca" id="caCard"><div class="ca-in">'
-      + '<div class="ca-top"><span class="ca-k">📖 까이유 2-1 · 한글로 영어</span><span class="ca-day">' + d + '일차</span></div>'
+      + '<div class="ca-top"><span class="ca-k">🎧 까이유 녹음</span><span class="ca-day">' + d + '일차</span></div>'
       + '<div class="ca-ttl">Caillou and Gilbert</div>'
       + '<div class="ca-meta">' + (info.behind ? '밀린 ' : '') + d + '일차 · 오늘 ' + list.length + '문장 (' + done + '/' + list.length + ')</div>'
       + '<div class="ca-bar"><i style="width:' + Math.round(done / list.length * 100) + '%"></i></div>';
     if(info.behind){
-      h2 += '<div class="ca-late"><b>밀린 ' + d + '일차 · 오늘은 이 일차 하나만</b><span>하루 빠져도 두 배로 하지 않아요. 이 일차 ' + list.length + '문장만 하고, 남은 건 다음 평일이나 주말에 하나씩 이어서 해요.</span></div>';
+      h2 += '<div class="ca-late"><b>밀린 ' + d + '일차</b></div>';
     }
     h2 += caSpeedHTML();
     if(all && CA_REDO[c] !== TODAY && !CA_DONE_VIEW[c]){
@@ -12051,10 +12173,10 @@ const YEONGJAK = {
   function seedCfg(c, n){ var d = seedDayObj(n); return d ? d.g[seedGrade(c)] : null; }
   function seedSvg(key){ return SEED_SVG[key] || ''; }
 
-  /* 날짜 기준 하루 1챕터 — 2026-12-21 = 1일차, 26편을 돌고 다시 1편 */
+  /* 2026-12-26 대개편 — 한 주에 한 편(월요일만). 2026-12-21 주 = 1편, 26주를 돌고 다시 1편 */
   function seedTodayNo(ds){
-    var d = parseD(ds || TODAY);
-    var n = Math.round((d - parseD(SEED_START)) / 86400000);
+    var m = mondayOf(parseD(ds || TODAY)).getTime(), b = mondayOf(parseD(SEED_START)).getTime();
+    var n = Math.round((m - b) / (7 * 86400000));
     var L = SEED_DAYS.length;
     return (((n % L) + L) % L) + 1;
   }
@@ -12205,20 +12327,20 @@ const YEONGJAK = {
     var dateDone = (logNo === n);
 
     var h = '<div class="sd" id="seedCard">'
-      + '<div class="sd-hd"><h3>📘 ' + (byDate && ds !== TODAY ? dLbl + ' 경제 이야기' : '오늘의 경제 이야기') + (dateDone ? '<span class="sd-done">완료</span>' : '') + '</h3>'
-      +   '<span class="sd-gr">' + g + '학년</span></div>'
-      + '<p class="sd-src">한국은행 『알기 쉬운 경제이야기』 · ' + esc(['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째'][d.md - 1]) + ' 마당 「' + esc(d.mdName) + '」</p>'
+      + '<div class="sd-hd"><h3>🌱 경제 생각' + (byDate && ds !== TODAY ? ' · ' + dLbl : '') + (dateDone ? '<span class="sd-done">완료</span>' : '') + '</h3>'
+      +   (byDate ? '' : '<span class="sd-gr">' + g + '학년</span>') + '</div>'
+      + (byDate ? '' : '<p class="sd-src">한국은행 『알기 쉬운 경제이야기』 · ' + esc(['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째'][d.md - 1]) + ' 마당 「' + esc(d.mdName) + '」</p>')
       + '<p class="sd-tit">' + esc(d.emoji) + ' ' + esc(d.title) + '</p>'
       + '<p class="sd-subt">' + esc(d.sub) + '</p>'
-      + '<div class="sd-nav">'
+      + (byDate ? '' : '<div class="sd-nav">')
       +   (byDate ? ''
                 : '<button type="button" class="sd-arrow" data-seed="prev" data-c="' + c + '"' + (n <= 1 ? ' disabled' : '') + '>‹ 이전</button>'
                   + '<span class="sd-dayn">' + n + '일차 <em>/ ' + SEED_DAYS.length + '</em></span>'
                   + '<button type="button" class="sd-arrow" data-seed="next" data-c="' + c + '"' + (n >= SEED_DAYS.length ? ' disabled' : '') + '>다음 ›</button>')
       +   (byDate && !isTodayCh ? '' : (byDate ? '' : (isTodayCh ? '' : '<button type="button" class="sd-today" data-seed="go" data-c="' + c + '" data-n="' + seedTodayNo(TODAY) + '">오늘 이야기로 →</button>')))
-      + '</div>'
+      + (byDate ? '' : '</div>')
       + (byDate ? '' : '<div class="sd-bar"><i style="width:' + pct + '%"></i></div>'
-        + '<p class="sd-prog">' + SEED_DAYS.length + '편 중 <b>' + list.length + '</b>편 완료 · 매일 새 경제 이야기 하나</p>')
+        + '<p class="sd-prog">' + SEED_DAYS.length + '편 중 <b>' + list.length + '</b>편 완료 · 한 주에 한 편</p>')
       + '<div class="sd-art" data-svg="' + esc(d.svg) + '">' + seedSvg(d.svg) + '</div>'
       + '<div class="sd-story">';
     var paras = Array.isArray(cfg.story) ? cfg.story : String(cfg.story || '').split('\n');
@@ -13968,50 +14090,41 @@ const YEONGJAK = {
     var active = (ui.mode && ui.c === c && ui.day === TODAY && ui.sid === sid);
 
     var h = '<div class="voc" id="vocCard">';
-    h += '<div class="voc-hd"><h3>📕 오늘의 영단어</h3>'
-       +   '<span class="voc-goal">철자 통과 <b>' + passedAll + '</b> / ' + VOC_GOAL + '</span></div>';
-    h += '<div class="voc-sets">';
-    for(var i = 0; i < VOC_SETS.length; i++){
-      var s = VOC_SETS[i], sp = vocPassed(o, c, s.id), empty = !s.words.length;
-      var cls = 'voc-set' + (s.id === sid ? ' on' : '') + (empty ? ' soon' : '');
-      h += '<button type="button" class="' + cls + '" data-voc="set" data-id="' + s.id + '"'
-         +   (empty ? ' disabled' : '') + ' aria-pressed="' + (s.id === sid ? 'true' : 'false') + '">'
-         +   esc(s.name) + ' <b>' + sp + '/' + s.slots + '</b>' + (empty ? ' · 준비 중' : '') + '</button>';
-    }
-    h += '</div>';
+    h += '<div class="voc-hd"><h3>📕 영단어 게임</h3>'
+       +   '<span class="voc-goal">통과 <b>' + passedAll + '</b>개</span></div>';
     var pct = Math.min(100, Math.round(passedAll / VOC_GOAL * 1000) / 10);
-    h += '<div class="voc-bar" role="img" aria-label="초등 800 중 ' + passedAll + '개 통과"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="voc-bar" role="img" aria-label="통과 ' + passedAll + '개"><i style="width:' + pct + '%"></i></div>';
 
     if(active && ui.mode === 'day') h += vocDayUI(c, o, sid, set, bkt, info);
-    else if(active && ui.mode === 'pv') h += vocPvUI(c, o, sid, set, bkt, info);
-    else if(active && ui.mode === 'wk') h += vocWkUI(c, o, sid, set, bkt);
     else h += vocOverview(c, o, sid, set, bkt, info, passedAll);
     h += '</div>';
     return h;
   }
 
   function vocOverview(c, o, sid, set, bkt, info, passed){
-    var d = parseD(TODAY);
-    var dateLbl = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일';
     if(!set.words.length){
-      return '<p class="voc-empty">「' + esc(set.name) + '」 세트는 아직 단어가 없어요. 단어가 들어오면 여기에 나와요. 지금은 ' + esc(vocSet('e34').name) + ' 세트로 공부해요.</p>' + vocWkBoxHTML(c, o, sid, bkt);
+      return '<p class="voc-empty">오늘 배울 단어가 없어요.</p>';
     }
-    var dayTxt;
-    if(!info.started) dayTxt = '12월 21일(월)부터 시작해요';
-    else if(info.finished) dayTxt = info.maxIdx + '일 과정 끝 · 복습만 해요';
-    else dayTxt = 'Day ' + info.dayNo + ' / ' + info.maxIdx + (info.behind ? ' · 밀린 일차' : '');
-    var h = '<p class="voc-meta">' + dateLbl + ' · ' + dayTxt
-      + (info.canStudy ? ' · 새 단어 <b>' + info.newList.length + '</b>개 · 오늘 복습 <b>' + info.revList.length + '</b>개' : '')
-      + (info.doneToday ? '<span class="voc-ok-chip">오늘 몫 끝 ✓</span>' : '') + '</p>';
-    if(info.started){
-      var rotv = vocRotSet(info.dayNo || info.nextDay || 1);
-      h += '<p class="voc-meta voc-rot">오늘 2·3단계 게임: <b>' + esc(VOC_STEPS[rotv[0] - 1].t) + '</b> → <b>' + esc(VOC_STEPS[rotv[1] - 1].t) + '</b> <span>· 날마다 바뀌어요</span></p>';
+    var h = '';
+    var pending = info.newList.length + info.revList.length;
+    if(pending > 0){
+      var lbl;
+      if(info.behind) lbl = '밀린 ' + info.dayNo + '일차 이어 하기';
+      else if(info.doneToday || info.newDone > 0) lbl = '이어서 하기';
+      else lbl = '오늘 단어 시작';
+      h += '<div class="voc-acts" style="margin-top:10px"><button type="button" class="voc-btn solid" data-voc="start">▶ ' + lbl + ' <span>' + pending + '개</span></button></div>';
+    } else if(info.doneToday || info.caughtUp){
+      h += '<div class="voc-done-box"><p class="voc-done-msg">오늘 몫 끝! 🎉</p></div>';
+    } else if(info.finished){
+      h += '<p class="voc-done-msg">다 끝났어요! 복습만 해요. 🎉</p>';
+    } else if(!info.started){
+      h += '<p class="voc-empty">곧 시작해요.</p>';
     }
-    h += vocPvBoxHTML();
 
-    if(info.behind){
-      h += '<div class="voc-late"><b>밀린 Day ' + info.dayNo + ' · 오늘은 이 일차 하나만</b>'
-         +   '<span>하루 빠져도 두 배로 하지 않아요. Day ' + info.dayNo + '의 5단어만 5단계 게임으로 끝내고, 남은 일차는 다음 평일이나 주말에 하나씩 가볍게 이어서 해요.</span></div>';
+    if(info.started && !info.finished){
+      h += '<p class="voc-meta">Day ' + info.dayNo + ' / ' + info.maxIdx
+        + (info.canStudy ? ' · 새 단어 <b>' + info.newList.length + '</b>개' + (info.revList.length ? ' · 복습 <b>' + info.revList.length + '</b>개' : '') : '')
+        + (info.doneToday ? ' <span class="voc-ok-chip">오늘 몫 끝 ✓</span>' : '') + '</p>';
     }
 
     if(info.chunk.length){
@@ -14024,23 +14137,14 @@ const YEONGJAK = {
            +   '<span class="voc-li-n">' + (i + 1) + '</span>'
            +   '<span class="voc-li-em" aria-hidden="true">' + (w.em || '') + '</span>'
            +   '<span class="voc-li-mn">' + esc(w.m) + '<em>' + esc(w.p) + '</em></span>'
-           +   '<span class="voc-li-st">' + (ok ? '통과 ✓' : '5단계 게임') + '</span>'
+           +   '<span class="voc-li-st">' + (ok ? '통과 ✓' : '') + '</span>'
            + '</li>';
       }
       h += '</ul></div>';
-    } else if(!info.started){
-      h += '<p class="voc-empty">오늘은 준비일이에요. 12월 21일(월) Day 1부터 매일 5단어씩 5단계 게임으로 시작해요.</p>';
-    } else if(info.caughtUp){
-      h += '<div class="voc-done-box"><p class="voc-done-msg">오늘 열린 일차까지 다 했어요! 🎉</p>'
-         + '<p class="voc-empty">' + (info.nextDay <= info.maxIdx ? '다음 ' + info.nextDay + '일차는 다음 평일에 열려요. 주말에는 밀린 일차가 있으면 1일차만 가볍게 보충해도 돼요.' : '') + '</p></div>';
-    } else if(info.finished){
-      h += '<p class="voc-done-msg">' + info.maxIdx + '일 과정을 다 끝냈어요! 복습만 하면 돼요. 🎉</p>';
     }
 
-    h += '<div class="voc-sec"><div class="voc-sec-hd"><span>오늘 복습</span><em>' + info.revList.length + '개</em></div>';
-    if(!info.revList.length) h += '<p class="voc-empty">오늘 복습할 단어는 없어요. 날짜가 지나면 저절로 다시 나와요.</p>';
-    else {
-      h += '<ul class="voc-list voc-list-rev">';
+    if(info.revList.length){
+      h += '<div class="voc-sec"><div class="voc-sec-hd"><span>오늘 복습</span><em>' + info.revList.length + '개</em></div><ul class="voc-list voc-list-rev">';
       for(var j = 0; j < info.revList.length; j++){
         var rw = info.revList[j], rst = bkt.w[rw.w];
         h += '<li class="voc-li"><span class="voc-li-n">' + (j + 1) + '</span>'
@@ -14048,21 +14152,11 @@ const YEONGJAK = {
            +   '<span class="voc-li-mn">' + esc(rw.m) + '<em>' + esc(rw.p) + '</em></span>'
            +   '<span class="voc-li-st">' + (rst && rst.next < TODAY ? '밀린 복습' : '복습') + '</span></li>';
       }
-      h += '</ul>';
+      h += '</ul></div>';
     }
-    h += '</div>';
-
-    var pending = info.newList.length + info.revList.length;
-    if(pending > 0){
-      var lbl;
-      if(info.behind) lbl = '밀린 ' + info.dayNo + '일차 이어서 하기';
-      else if(info.doneToday || info.newDone > 0) lbl = '이어서 하기';
-      else lbl = '오늘 단어 시작';
-      h += '<div class="voc-acts"><button type="button" class="voc-btn solid" data-voc="start">▶ ' + lbl + ' <span>' + pending + '개</span></button></div>';
-    }
-    h += vocWkBoxHTML(c, o, sid, bkt);
     return h;
   }
+
 
   function vocWkBoxHTML(c, o, sid, bkt){
     var info = vocWkInfo(bkt, TODAY);
@@ -16259,60 +16353,240 @@ const YEONGJAK = {
   /* ================================================================
      2026-12-21 — 「오늘 할 것」 1→2→3→4 · 활동 화면(뒤로가기) · 날짜별 완료 요약
      ================================================================ */
+  /* =====================================================================
+     2026-12-26 대개편 — 아이 첫 화면 「그날 할 것」 (dayHome)
+     · 그날 할 것만: 말하기 레슨(맨 위·가장 큼) · 영단어 게임 · 까이유 녹음 · [월요일만] 경제 생각 · 한국사 읽음 체크
+     · ◀ ▶ · 요일 막대로 지난 날도 열리고, 지난 날은 항목마다 따로 체크(tick:<아이>:<날짜>:<항목>)한다.
+     · 기존 기록 키는 그대로 읽는다 — talk:log · voc(days) · ca:chk 시각 · seed:log · hist:days · tick:
+     ===================================================================== */
+  var DAY_UI = { sel:'' };
+  var DAY_MIN = '2026-12-21';
+  function daySelDs(){ return (DAY_UI.sel && DAY_UI.sel >= DAY_MIN && DAY_UI.sel <= TODAY) ? DAY_UI.sel : TODAY; }
+  function dayShift(n){
+    var d = addDays(parseD(daySelDs()), n), ds = dstr(d);
+    if(ds > TODAY) ds = TODAY;
+    if(ds < DAY_MIN) ds = DAY_MIN;
+    DAY_UI.sel = (ds === TODAY) ? '' : ds;
+    render(); try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function dayJump(ds){
+    ds = String(ds || '');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds < DAY_MIN || ds > TODAY) return;
+    DAY_UI.sel = (ds === TODAY) ? '' : ds;
+    render(); try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function dayAutoDone(c, ds, k){
+    if(k === 'talk') return tkLogsOn(c, ds).length > 0;
+    if(k === 'voc')  return vocWB_Done(c, ds);
+    if(k === 'ca')   return wbCaDone(c, ds);
+    if(k === 'econ') return wbSeedDone(c, ds);
+    if(k === 'hist') return wbHistDone(c, ds);
+    return false;
+  }
+  function dayDone(c, ds, k){ return dayAutoDone(c, ds, k) || isDone(c, ds, k); }
+  function dayKeys(c, ds){
+    var wd = parseD(ds).getDay(), out = ['talk', 'voc', 'ca'];
+    if(wd === 1) out.push('econ');   /* 경제 생각은 월요일 한 편만 */
+    out.push('hist');
+    return out;
+  }
+  function dayTick(c, ds, k){
+    var key = tickKey(c, ds, k);
+    if(isOn(key)) del(key);
+    else { set(key, String(Date.now())); try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
+    render(); try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  var DAY_MASCOT = '<svg class="dh-masc" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
+    + '<ellipse cx="72" cy="128" rx="38" ry="6" fill="rgba(80,50,10,.18)"/>'
+    + '<circle cx="80" cy="66" r="44" fill="#ffd45e" stroke="#e39a33" stroke-width="5"/>'
+    + '<circle cx="64" cy="60" r="7.5" fill="#4a3316"/><circle cx="98" cy="60" r="7.5" fill="#4a3316"/>'
+    + '<circle cx="66.5" cy="56.5" r="2.6" fill="#fff"/><circle cx="100.5" cy="56.5" r="2.6" fill="#fff"/>'
+    + '<ellipse cx="50" cy="79" rx="8" ry="5" fill="#ff9a7c" opacity=".85"/><ellipse cx="112" cy="79" rx="8" ry="5" fill="#ff9a7c" opacity=".85"/>'
+    + '<path d="M68 82 q13 13 26 0" fill="none" stroke="#4a3316" stroke-width="5.5" stroke-linecap="round"/>'
+    + '<path d="M22 48 q-9 18 0 36" fill="none" stroke="#e39a33" stroke-width="5.5" stroke-linecap="round"/>'
+    + '<path d="M8 40 q-12 26 0 52" fill="none" stroke="#e39a33" stroke-width="5.5" stroke-linecap="round" opacity=".55"/>'
+    + '<path d="M126 30 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#ffb23e"/>'
+    + '</svg>';
+
+  function dayWeekStripHTML(c, ds){
+    var mon = mondayOf(parseD(ds)), h = '<div class="dh-week" id="dayWeek" role="tablist" aria-label="이번 주">', i;
+    for(i = 0; i < 7; i++){
+      var d = addDays(mon, i), dd = dstr(d), wd = d.getDay();
+      var dis = (dd > TODAY || dd < DAY_MIN), sel = (dd === ds);
+      var ks = dayKeys(c, dd), all = (dd <= TODAY), any = false, j;
+      if(dd <= TODAY){
+        for(j = 0; j < ks.length; j++){ if(dayDone(c, dd, ks[j])) any = true; else all = false; }
+      }
+      h += '<button type="button" class="dh-wd' + (sel ? ' sel' : '') + (dd === TODAY ? ' today' : '') + (dis ? ' dis' : '') + '" data-daygo="' + dd + '"'
+         + (dis ? ' disabled' : '') + ' role="tab" aria-selected="' + (sel ? 'true' : 'false') + '" aria-label="' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[wd] + '요일' + (all ? ' 완료' : '') + '">'
+         + '<b>' + DAYS[wd] + '</b><span>' + d.getDate() + '</span><i aria-hidden="true">' + (all ? '✓' : ((any && dd <= TODAY) ? '·' : '')) + '</i></button>';
+    }
+    return h + '</div>';
+  }
+
+  /* 맨 위 · 가장 큰 카드 — 말하기 레슨 */
+  function dayTalkCardHTML(c, ds){
+    var done = dayDone(c, ds, 'talk'), today = (ds === TODAY);
+    var t = today ? subjTalkToday(c) : null;
+    var pct = t ? (t.done ? 100 : t.pct) : (done ? 100 : 0);
+    var sub;
+    if(t) sub = t.done ? '오늘 다 했어요!' : ('녹음 ' + Math.min(t.rec, 15) + '/15 · 단어 ' + Math.min(t.wd, 10) + '/10 · 대화 ' + t.rev + '/' + t.revN);
+    else sub = done ? '이 날 했어요' : '아직 안 했어요';
+    var nm = (t && t.L) ? esc(t.L.name) : '말하기';
+    var mid = '<div class="dh-talk-mid">' + DAY_MASCOT
+      + '<div class="dh-talk-side"><b class="dh-talk-big">' + nm + '</b><span class="dh-talk-sub">' + esc(sub) + '</span></div></div>'
+      + '<div class="dh-bar"><i style="width:' + pct + '%"></i></div>';
+    if(!today){
+      return '<div class="dh-card dh-talk' + (done ? ' done' : '') + '" id="dayTalk">'
+        + '<div class="dh-talk-hd"><span class="dh-k">🎤 말하기 레슨</span>'
+        +   (dayAutoDone(c, ds, 'talk') ? '<span class="dh-chkp auto on" aria-label="말하기 레슨 완료">✓</span>'
+            : '<button type="button" class="dh-chkp' + (done ? ' on' : '') + '" data-daychk="1" data-c="' + c + '" data-d="' + ds + '" data-k="talk" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="말하기 레슨' + (done ? ' 체크 풀기' : ' 했어요') + '">' + (done ? '✓' : '○') + '</button>') + '</div>'
+        + '<button type="button" class="dh-talk-open" data-gostep="talk" aria-label="말하기 레슨 열기">' + mid
+        +   '<div class="dh-talk-btn">' + (done ? '다시 보기' : '열기') + '</div></button>'
+        + '</div>';
+    }
+    var btn = done ? '다시 보기' : ((t && (t.rec + t.wd + t.rev) > 0) ? '이어서 하기 ▶' : '시작하기 ▶');
+    return '<button type="button" class="dh-card dh-talk' + (done ? ' done' : '') + '" id="dayTalk" data-gostep="talk" aria-label="말하기 레슨' + (done ? ' · 완료' : ' · 오늘 ' + pct + '%') + '">'
+      + '<div class="dh-talk-hd"><span class="dh-k">🎤 말하기 레슨</span>'
+      +   (done ? '<span class="dh-doneb">✓ 완료</span>' : '<span class="dh-pctb">' + pct + '%</span>') + '</div>'
+      + mid
+      + '<div class="dh-talk-btn">' + btn + '</div>'
+      + '</button>';
+  }
+
+  /* 작은 카드 — 영단어 게임 · 까이유 녹음 · 경제 생각 */
+  function daySmallCardHTML(c, ds, k){
+    var done = dayDone(c, ds, k), auto = dayAutoDone(c, ds, k), past = ds < TODAY;
+    var ico = '', tt = '', sub = '';
+    if(k === 'voc'){
+      ico = '📕'; tt = '영단어 게임';
+      if(past) sub = done ? '했어요' : '아직';
+      else {
+        var o = vocLoad(), sid = vocSelCur(c), info = vocTodayInfo(o, c, sid, TODAY);
+        if(done) sub = '오늘 몫 끝!';
+        else if(!info.started) sub = '시작 전';
+        else if(info.finished) sub = '다 끝났어요';
+        else if(info.caughtUp) sub = '오늘 열린 것까지 다 했어요';
+        else sub = (info.behind ? '밀린 ' : '') + info.dayNo + '일차 · 새 단어 ' + info.newList.length + '개' + (info.revList.length ? ' · 복습 ' + info.revList.length : '');
+      }
+    } else if(k === 'ca'){
+      ico = '🎧'; tt = '까이유 녹음';
+      if(past) sub = done ? '했어요' : '아직';
+      else {
+        var ci = caTodayInfo(c, TODAY);
+        if(done) sub = '오늘 몫 끝!';
+        else if(ci.finished) sub = '다 들었어요';
+        else if(ci.caughtUp) sub = '오늘 몫 끝!';
+        else {
+          var l = caSentOfDay(ci.day), nt = 0, j;
+          for(j = 0; j < l.length; j++){ if(caChk(c, l[j].n)) nt++; }
+          sub = (ci.behind ? '밀린 ' : '') + ci.day + '일차 · ' + nt + '/' + l.length + '문장';
+        }
+      }
+    } else if(k === 'econ'){
+      ico = '🌱'; tt = '경제 생각';
+      var sd = seedDayObj(seedTodayNo(ds));
+      sub = sd ? (sd.emoji + ' ' + sd.title) : '';
+      if(past && !done) sub = '아직 · ' + sub;
+    }
+    var tail = '';
+    if(past){
+      if(auto) tail = '<span class="dh-chk auto on" aria-label="' + esc(tt) + ' 완료">✓</span>';
+      else tail = '<button type="button" class="dh-chk' + (done ? ' on' : '') + '" data-daychk="1" data-c="' + c + '" data-d="' + ds + '" data-k="' + k + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(tt) + (done ? ' 체크 풀기' : ' 했어요') + '">' + (done ? '✓' : '○') + '</button>';
+    } else {
+      tail = '<span class="dh-go" aria-hidden="true">' + (done ? '✓' : '▶') + '</span>';
+    }
+    return '<div class="dh-row dh-' + k + (done ? ' done' : '') + '">'
+      + '<button type="button" class="dh-main" data-gostep="' + k + '" aria-label="' + esc(tt) + (done ? ' · 완료' : '') + '">'
+      +   '<span class="dh-ico" aria-hidden="true">' + ico + '</span>'
+      +   '<span class="dh-tx"><b>' + esc(tt) + '</b><small>' + esc(sub) + '</small></span>'
+      +   (past ? '' : tail)
+      + '</button>'
+      + (past ? tail : '')
+      + '</div>';
+  }
+
+  /* 한국사 — 큰 읽음 체크 하나 (쪽수 입력·장·권 선택·진도 그래프는 숨김) */
+  function dayHistCardHTML(c, ds){
+    var own = (c === 'second') ? 'second' : 'first';
+    var past = ds < TODAY, auto = wbHistDone(c, ds), done = auto || isDone(c, ds, 'hist');
+    var H = histLoad(own), n = histVolNow(own), all = histAllDone(own), goal = histGoal(own);
+    var total = (n <= 20) ? histTotal(n, own) : 0, read = (n <= 20) ? histRead(n, own) : 0;
+    var step = Math.max(1, Math.min(goal, total - read));
+    var tag = all ? '20권 완주!' : (n + '권 · ' + (past ? goal : step) + '쪽');
+    var btn, undo = '';
+    if(all && !past){
+      btn = '<div class="dh-histdone">🎉 20권 다 읽었어요!</div>';
+    } else if(past){
+      if(auto) btn = '<div class="dh-histdone">✓ 이 날 분량 읽었어요!</div>';
+      else btn = '<button type="button" class="dh-histb' + (done ? ' on' : '') + '" data-daychk="1" data-c="' + c + '" data-d="' + ds + '" data-k="hist" aria-pressed="' + (done ? 'true' : 'false') + '">' + (done ? '✓ 이 날 분량 읽었어요!' : '이 날 분량 읽었어요! <em>' + goal + '쪽</em>') + '</button>';
+    } else if(done){
+      btn = '<button type="button" class="dh-histb on" data-dayhist="1" data-c="' + c + '" aria-pressed="true">✓ 오늘 분량 읽었어요!</button>';
+      if(H && H.undo && H.undo.d === TODAY && H.undo.c) undo = '<button type="button" class="dh-histundo" data-dayhist="undo" data-c="' + c + '">방금 것 되돌리기</button>';
+    } else {
+      btn = '<button type="button" class="dh-histb" data-dayhist="1" data-c="' + c + '">오늘 분량 읽었어요! <em>' + step + '쪽</em></button>';
+    }
+    return '<div class="dh-row dh-hist' + (done ? ' done ' : '') + '" id="dayHist">'
+      + '<div class="dh-hist-in"><div class="dh-hist-hd"><span class="dh-ico" aria-hidden="true">🏛️</span>'
+      + '<span class="dh-tx"><b>한국사</b><small>' + esc(tag) + '</small></span></div>' + btn + undo + '</div></div>';
+  }
+
+  function dayHistAct(c, act){
+    var own = (c === 'second') ? 'second' : 'first', ds = daySelDs();
+    if(ds !== TODAY){ dayTick(c, ds, 'hist'); return; }
+    if(act === 'undo'){ histUndo(); render(); return; }
+    if(histToday(own) > 0) return;
+    var n = histVolNow(own);
+    if(n > 20) return;
+    histPut(n, histRead(n) + histGoal(own), true);
+    try{ if(navigator.vibrate) navigator.vibrate(16); }catch(e){}
+    render();
+  }
+
+  function dayHomeHTML(c){
+    var ds = daySelDs(), d = parseD(ds), wd = d.getDay(), today = (ds === TODAY), past = ds < TODAY;
+    var ks = dayKeys(c, ds), i, dn = 0;
+    for(i = 0; i < ks.length; i++){ if(dayDone(c, ds, ks[i])) dn++; }
+    var allDone = dn >= ks.length;
+    var h = '<div class="dh" id="dayHome" data-c="' + c + '" data-ds="' + ds + '">';
+    h += '<div class="dh-top">'
+      + '<button type="button" class="dh-arr" data-daynav="-1" aria-label="이전 날"' + (ds <= DAY_MIN ? ' disabled' : '') + '>‹</button>'
+      + '<div class="dh-date"><b>' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일</b> <span>' + DAYS[wd] + '요일</span>'
+      +   (today ? '<em>오늘</em>' : (past ? '<em class="past">지난 날</em>' : ''))
+      +   (wd === 5 ? '<span class="dh-note">밀린 것 채우는 날</span>' : '')
+      + '</div>'
+      + '<button type="button" class="dh-arr" data-daynav="1" aria-label="다음 날"' + (ds >= TODAY ? ' disabled' : '') + '>›</button>'
+      + '</div>';
+    h += dayWeekStripHTML(c, ds);
+    if(past) h += '<div class="dh-pastrow"><p class="dh-hint">지난 날 · 항목마다 ✓ 를 눌러 체크해요.</p><button type="button" class="dh-todaybtn" data-daytoday="1">오늘로</button></div>';
+    h += '<div class="dh-list">';
+    h += dayTalkCardHTML(c, ds);
+    h += daySmallCardHTML(c, ds, 'voc');
+    h += daySmallCardHTML(c, ds, 'ca');
+    if(wd === 1) h += daySmallCardHTML(c, ds, 'econ');
+    h += dayHistCardHTML(c, ds);
+    h += '</div>';
+    h += '<div class="dh-foot' + (allDone ? ' ok' : '') + '">' + (allDone ? '🎉 할 것 다 했어요!' : (today ? '오늘 ' : '이 날 ') + dn + ' / ' + ks.length + ' 했어요') + '</div>';
+    h += '</div>';
+    return h;
+  }
+
   function stepMetaById(c, id){
-    var sp = (c === 'first') ? koSpellForDate(NOW) : koSpellEasyForDate(NOW);
-    if(id === 'eng')    return {id:'eng', ico:'📘', t:'영어', m:'', d:'월~금 영어 챕터'};
-    if(id === 'korean') return {id:'korean', ico:'📜', t:'국어', m:'', d:(c === 'first' ? '월~금 국어 챕터' : '월~금 연우 국어 챕터')};
-    if(id === 'econ')   return {id:'econ', ico:'🌱', t:'경제 이야기', m:'10분', d:'오늘 이야기 하나 읽고 내 생각 쓰기'};
-    if(id === 'math')   return {id:'math', ico:'🧮', t:'수학', m:'', d:'월~금 수학 챕터'};
-    if(id === 'read')   return {id:'read', ico:'📖', t:'책읽기/경제', m:'', d:'월~금 책읽기·경제 챕터'};
-    if(id === 'write')  return {id:'write', ico:'✏️', t:'글쓰기', m:'5분', d:'금요일 3줄 글쓰기'};
-    if(id === 'pic')    return {id:'pic', ico:'🎨', t:'그림 낱말 맞추기', m:'3분', d:'그림을 보고 낱말 3개 맞히기'};
-    if(id === 'spell')  return {id:'spell', ico:'✍️', t:'이번 주 맞춤법', m:'2분', d:(sp ? sp.no + '주차 · ' + sp.title : '이번 주 맞춤법')};
-    if(id === 'hist')   return {id:'hist', ico:'🏛️', t:'한국사', m:'', d:'재미만만 한국사 · 쪽수 진도'};
-    if(id === 'week')   return {id:'week', ico:'📊', t:'이번 주 진도표', m:'', d:'주간 체크판'};
-    if(id === 'talk')   return {id:'talk', ico:'🎤', t:'말하기 레슨', m:'15분', d:'듣고 따라 말하기'};
-    if(id === 'all')    return {id:'all', ico:'📚', t:'오늘 한 번에 보기', m:'', d:'모든 카드 한 번에'};
+    if(id === 'talk') return {id:'talk', ico:'🎤', t:'말하기 레슨', m:'', d:''};
+    if(id === 'voc')  return {id:'voc',  ico:'📕', t:'영단어 게임', m:'', d:''};
+    if(id === 'ca')   return {id:'ca',   ico:'🎧', t:'까이유 녹음', m:'', d:''};
+    if(id === 'econ') return {id:'econ', ico:'🌱', t:'경제 생각', m:'', d:''};
+    if(id === 'hist') return {id:'hist', ico:'🏛️', t:'한국사', m:'', d:''};
     return null;
   }
   function todaySteps(c){
-    var wd = NOW.getDay(), out = [], i, ts;
-    if(c === 'first'){
-      out.push(stepMetaById('first','eng'));
-      if(wd >= 1 && wd <= 5) out.push(stepMetaById('first','korean'));
-      else if(EXTRA[wd]) out.push(stepMetaById('first', EXTRA[wd] === 'money' ? 'econ' : EXTRA[wd]));
-      out.push(stepMetaById('first','pic'));
-      out.push(stepMetaById('first','spell'));
-    } else {
-      out.push(stepMetaById('second','eng'));
-      ts = tasksFor(NOW, c);
-      for(i = 0; i < ts.length; i++){
-        if(ts[i] === 'eng') continue;
-        out.push(stepMetaById('second', ts[i] === 'money' ? 'econ' : ts[i]));
-      }
-      out.push(stepMetaById('second','pic'));
-      out.push(stepMetaById('second','spell'));
-    }
+    var ks = dayKeys(c, TODAY), out = [], i;
+    for(i = 0; i < ks.length; i++) out.push(stepMetaById(c, ks[i]));
     return out;
   }
-  function stepDoneId(c, id, ds){
-    ds = ds || TODAY;
-    if(id === 'eng'){
-      if(isDone(c, ds, 'eng')) return true;
-      if(c === 'first') return wbDone('first','voc',ds) && wbDone('first','yj',ds) && (!wbSched('first','ca',ds) || wbDone('first','ca',ds));
-      return wbDone('second','voc',ds) && (!wbSched('second','ca',ds) || wbDone('second','ca',ds));
-    }
-    if(id === 'korean') return isDone('first', ds, 'korean');
-    if(id === 'econ')   return wbDone(c,'seed',ds);
-    if(id === 'read')   return wbDone(c,'rl',ds);
-    if(id === 'write')  return isDone('second', ds, 'write');
-    if(id === 'pic')    return nwpIsDone(c, ds);
-    if(id === 'spell'){ var no = koSpellWeekNo(parseD(ds)); return c === 'first' ? koSpAll(no) : koSp2All(no); }
-    if(id === 'hist')   return wbDone(c,'hist',ds);
-    if(id === 'talk')   return tkLogsOn(c, ds).length > 0 || tkWeekLessonsDone(c) >= 5;
-    if(id === 'week')   return true;
-    return false;
-  }
+  function stepDoneId(c, id, ds){ return dayDone(c, (ds || TODAY), id); }
+
+
   /* 날짜별 완료 과목 — 오늘/어제 요약과 엄마 탭 달력이 같이 읽는다 */
   function doneSubjectList(c, ds){
     ds = ds || TODAY;
@@ -16694,18 +16968,14 @@ const YEONGJAK = {
 
   function stepViewHTML(c){
     var id = STEP[c] || null;
-    if(id === 'econ' || id === 'money') id = 'read';
-    if(id === 'all') id = null;
-    if(!id) return subjHomeHTML(c);                       /* 2단계: 과목 카드 4개 */
-    if(SUBJ_BY[id]) return subjViewHTML(c, id);           /* 3단계: 과목 안 — 월~금 탭 + 주간 % */
-    if(id === 'hist') return stepBarHTML(c, id) + histBarHTML(c) + histHTML(c);
-    if(id === 'pic' && c === 'second') return stepBarHTML(c, id) + nwpCardHTML('second') + wordCardHTML('second');
-    if(id === 'pic' && c === 'first') return stepBarHTML(c, id) + nwpCardHTML('first');
-    if(id === 'spell') return stepBarHTML(c, id) + (c === 'first' ? koSpellHTML(NOW) : koSpellHTML2(NOW));
-    if(id === 'week') return stepBarHTML(c, id) + wbKidHTML(c);
+    if(!id || !DAY_STEP_OK[id]) return dayHomeHTML(c);
     if(id === 'talk') return stepBarHTML(c, id) + talkHTML(c);
-    return subjHomeHTML(c);
+    if(id === 'voc')  return stepBarHTML(c, id) + vocHTML(c);
+    if(id === 'ca')   return stepBarHTML(c, id) + caillouKidCard(c);
+    if(id === 'econ') return stepBarHTML(c, id) + seedHTML(c, { ds: daySelDs() });
+    return dayHomeHTML(c);
   }
+
   function fillEntryNames(){
     var i, c, el;
     for(i = 0; i < 2; i++){
@@ -18150,7 +18420,8 @@ const YEONGJAK = {
     if(MODE_LEGACY){ renderLegacy(); return; }
     var entry = document.getElementById('entry'), kd = document.getElementById('kidView'), mv = document.getElementById('momView');
     var cb = document.getElementById('childBar'), seg = document.getElementById('seg'), foot = document.querySelector('.reset-foot');
-    document.getElementById('dLabel').textContent = (NOW.getMonth()+1)+'월 '+NOW.getDate()+'일 '+DAYS[NOW.getDay()]+'요일';
+    var _ld = parseD((CHILD === 'first' || CHILD === 'second') ? daySelDs() : TODAY);
+    document.getElementById('dLabel').textContent = (_ld.getMonth()+1)+'월 '+_ld.getDate()+'일 '+DAYS[_ld.getDay()]+'요일';
     if(seg) seg.hidden = true;
     if(CHILD === null){
       if(entry) entry.hidden = false;
@@ -18172,15 +18443,14 @@ const YEONGJAK = {
     mv.hidden = true; kd.hidden = false;
     var sts = todaySteps(CHILD), dn = 0, i; for(i = 0; i < sts.length; i++) if(stepDoneId(CHILD, sts[i].id)) dn++;
     document.getElementById('dSub').textContent = '오늘 ' + dn + '/' + sts.length + ' · 이번 주 ' + weekDaysDone(CHILD, WEEK_START, 7) + '일';
-    var inStep = !!(STEP[CHILD] && stepMetaById(CHILD, STEP[CHILD]));
+    var inStep = !!(STEP[CHILD] && DAY_STEP_OK[STEP[CHILD]]);
     if(cb){
       cb.hidden = inStep;
       var who = cb.querySelector('.childwho'), sum = cb.querySelector('.childsum');
       if(who) who.innerHTML = (CHILD === 'first' ? '👦 ' : '🧒 ') + esc(nameOf(CHILD));
       if(sum) sum.textContent = '오늘 ' + dn + '/' + sts.length + ' · 이번 주 ' + weekDaysDone(CHILD, WEEK_START, 7) + '일';
     }
-    if(histOpenOf() === CHILD){ document.getElementById('kidView').innerHTML = stepBarHTML(CHILD, 'hist') + histBarHTML(CHILD) + histHTML(CHILD); }
-    else kidView(CHILD);
+    kidView(CHILD);
   }
 
   /* ---------- 소리 ---------- */
@@ -19138,7 +19408,45 @@ const YEONGJAK = {
     return m + '분 ' + s + '초';
   }
 
-  /* ---------- 화면: 말하기 홈 ---------- */
+  /* ---------- 화면: 말하기 홈(간단) — 오늘 레슨 하나 + 더 보기 ---------- */
+  function tkKidHomeHTML(c){
+    var info = tkInfoNow(), L = tkTodayLesson(c);
+    var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c), rev = tkRevDone(c, revItems);
+    var done = tkLessonComplete(c, L);
+    var revN = revItems.length || 5;
+    var got = Math.min(rec, 15) + Math.min(wd, 10) + Math.min(rev, revN), tot = 15 + 10 + revN;
+    var pct = done ? 100 : Math.max(0, Math.min(99, Math.round(got / tot * 100)));
+    var h = '<div class="tk-wrap tk-kid" id="tkHome">';
+    h += '<div class="tk-card tk-hero" id="tkTodayCard">'
+      + '<div class="tk-k">' + (done ? '🎉 오늘 레슨 완료!' : '오늘의 말하기') + '</div>'
+      + '<div class="tk-t">' + (L.topic + 1) + '. ' + esc(L.name) + '</div>'
+      + '<div class="tk-bar" style="margin-top:10px"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="tk-sub" style="margin-top:8px">녹음 <b>' + rec + '/15</b> · 단어 <b>' + wd + '/10</b> · 대화 <b>' + rev + '/' + revN + '</b></div>'
+      + '<div class="tk-row" style="margin-top:11px"><button class="tk-btn main" data-talk="start">' + (done ? '🎉 다시 보기' : (got > 0 ? '▶ 이어서 하기' : '▶ 시작하기')) + '</button></div>'
+      + '</div>';
+    h += '<div class="tk-row2">';
+    if(c === 'first') h += '<button type="button" class="tk-btn seal" data-talk="open-speech">🎤 발표</button>';
+    h += '<button type="button" class="tk-btn ghost" data-talk="open-wrev">💬 주간 대화</button></div>';
+    var wr = tkWrongAll(c), chips = '', dueN = 0, i;
+    for(i = 0; i < wr.length; i++){
+      if(wr[i].due <= TODAY) dueN++;
+      if(i < 12) chips += '<span>' + esc(wr[i].en) + '</span>';
+    }
+    h += '<details class="tk-more"><summary>더 보기 · 다른 주제 · 다시 나올 단어</summary>';
+    h += '<div class="tk-card plain" id="tkWrongCard"><div class="tk-k">🔁 다시 나올 단어</div>'
+      + '<div class="tk-sub">오늘 복습할 틀린 단어 <b>' + dueN + '개</b></div>'
+      + (chips ? '<div class="tk-wr">' + chips + '</div>' : '') + '</div>';
+    h += '<div class="tk-card plain" id="tkPickCard"><div class="tk-k">다른 주제 고르기</div><div class="tk-chips" id="tkPickList">';
+    for(var t = 0; t < 12; t++){
+      var Lc = tkLessonObj(info.lv, t, 0), comp = '';
+      for(var s = 0; s < Lc.sets; s++){ if(tkCompDate(c, tkLessonObj(info.lv, t, s))){ comp = ' ✓'; break; } }
+      h += '<button class="tk-chip' + (comp ? ' okmark' : '') + '" data-talk="pick" data-topic="' + t + '">' + (t + 1) + '. ' + esc(Lc.name) + comp + '</button>';
+    }
+    h += '</div></div></details>';
+    return h + '</div>';
+  }
+
+  /* ---------- 화면: 말하기 홈 (옛 넉넉한 홈 — 이제 쓰지 않음) ---------- */
   function tkHomeHTML(c){
     var info = tkInfoNow(), L = tkTodayLesson(c);
     var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), rev = tkRevDone(c), revItems = tkRevItems(c);
@@ -19685,8 +19993,8 @@ const YEONGJAK = {
     else if(s === 'wrev') body = tkWrevHTML(c);
     else if(s === 'speech') body = tkSpeechHTML(c);
     else if(s === 'road') body = tkRoadHTML(c);
-    else body = tkHomeHTML(c);
-    return tkWeekHTML(c) + body;
+    else body = tkKidHomeHTML(c);
+    return body;
   }
 
   /* ---------- 동작 ---------- */
@@ -19887,6 +20195,18 @@ const YEONGJAK = {
 
   document.addEventListener('click', function(ev){
     var t = ev.target;
+
+    /* 🗓 2026-12-26 대개편 — 날짜 이동 · 지난 날 항목 체크 · 한국사 읽음 체크 */
+    var dnb = t.closest && t.closest('[data-daynav]');
+    if(dnb){ dayShift(Number(dnb.getAttribute('data-daynav')) || 0); return; }
+    var dwj = t.closest && t.closest('[data-daygo]');
+    if(dwj){ dayJump(dwj.getAttribute('data-daygo')); return; }
+    var dck = t.closest && t.closest('[data-daychk]');
+    if(dck){ dayTick(dck.getAttribute('data-c'), dck.getAttribute('data-d'), dck.getAttribute('data-k')); return; }
+    var dth = t.closest && t.closest('[data-daytoday]');
+    if(dth){ dayJump(TODAY); return; }
+    var dhs = t.closest && t.closest('[data-dayhist]');
+    if(dhs){ dayHistAct(dhs.getAttribute('data-c'), dhs.getAttribute('data-dayhist')); return; }
 
     var enb = t.closest && t.closest('[data-enter]');
     if(enb){ wantChild(enb.getAttribute('data-enter')); return; }
