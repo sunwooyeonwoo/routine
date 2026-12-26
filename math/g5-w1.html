@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="5학년 1주차 약수와 배수 — 슬라이더로 움직여 보는 보이는 수학 개념북">
+<title>보이는 수학 · 5학년 1주차 — 약수와 배수</title>
+<!--
+  「보이는 수학」 움직이는 개념북 · 5학년 1주차 「약수와 배수」
+  · 외부 라이브러리 없음(HTML+CSS+JS 한 파일). 모바일 세로 화면 기준.
+  · 다음 주차(연우 3학년 1주차 등)는 이 파일을 복사해서
+    ① <h1>·문제 문장만 바꾸고 ② 각 인터랙션의 숫자 범위·기본값만 고치면 됩니다.
+  · 섹션: #m1 배수 칠하기 / #m2 약수 찾기 / #m3 공약수 벤다이어그램 / #m4 나눗셈 사다리 / #quiz 스스로 점검
+-->
+<style>
+:root{
+  --ink:#13212b; --muted:#5c6c7a; --line:#e2edf2;
+  --sky:#2f9fe8; --sky-soft:#e4f4ff; --sky-ink:#0f6aa8;
+  --mint:#14b8a6; --mint-soft:#dcf7f3; --mint-ink:#0b7d70;
+  --both:#6b4ee6; --both-soft:#ebe6ff; --both-ink:#4a33b8;
+  --amber:#f59e0b; --amber-soft:#fff3d6; --amber-ink:#8a5a00;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background:#fff;
+  background-image:linear-gradient(180deg,#e9f9f6 0,#ffffff 360px);
+  background-repeat:no-repeat;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.55;
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 44px}
+
+/* ── 머리말 ── */
+.hero{padding:26px 4px 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--mint-soft);color:var(--mint-ink);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;letter-spacing:-.01em}
+h1{font-size:40px;line-height:1.12;margin:10px 0 6px;letter-spacing:-.03em;font-weight:900}
+.lead{margin:0 0 14px;color:var(--muted);font-size:17px}
+.lead b{color:var(--ink)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.toc a b{color:var(--mint-ink);margin-right:5px}
+
+/* ── 카드 ── */
+.card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:20px 16px 18px;margin:14px 0;scroll-margin-top:12px;box-shadow:0 6px 20px rgba(20,70,90,.05)}
+.step{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:var(--mint);color:#fff;font-weight:900;font-size:16px;margin-bottom:2px}
+.card h2{font-size:25px;margin:4px 0 4px;letter-spacing:-.02em;font-weight:900}
+.sub{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.sub b{color:var(--ink)}
+
+/* ── 숫자 고르기 (공용 슬라이더) ── */
+.pickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pick{border-radius:16px;padding:10px 12px 6px;border:2px solid}
+.pick.a{border-color:#bfe2fa;background:var(--sky-soft)}
+.pick.b{border-color:#b3e9e1;background:var(--mint-soft)}
+.pickTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pickLabel{font-size:13px;font-weight:700;color:var(--muted)}
+.pickVal{font-size:32px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.pick.a .pickVal{color:var(--sky-ink)}
+.pick.b .pickVal{color:var(--mint-ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:2px 0 0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:#cfe5f4}
+.pick.b input[type=range]::-webkit-slider-runnable-track{background:#c5ece6}
+.card > input[type=range]::-webkit-slider-runnable-track{background:#cfe5f4}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--sky);margin-top:-10px;box-shadow:0 2px 6px rgba(10,40,60,.22);cursor:pointer}
+.pick.b input[type=range]::-webkit-slider-thumb{border-color:var(--mint)}
+.card > input[type=range]::-webkit-slider-thumb{border-color:var(--mint)}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#cfe5f4}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--sky);box-shadow:0 2px 6px rgba(10,40,60,.22);cursor:pointer}
+.pick.b input[type=range]::-moz-range-thumb{border-color:var(--mint)}
+
+/* ── 토글 칩 ── */
+.togs{display:flex;gap:8px;margin:2px 0 12px}
+.tog{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:10px 8px;font-size:15px;font-weight:800;font-family:inherit;border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;min-height:46px;touch-action:manipulation}
+.tog i{width:14px;height:14px;border-radius:50%;display:block;background:#cfdbe2;flex:none}
+.tog.a.on{border-color:var(--sky);background:var(--sky-soft);color:var(--sky-ink)}
+.tog.a.on i{background:var(--sky)}
+.tog.b.on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-ink)}
+.tog.b.on i{background:var(--mint)}
+
+/* ── 1~60 격자 ── */
+.numGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.num{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(10.5px,3.15vw,14px);font-weight:700;background:#f1f6f8;color:#93a2ad;transition:background .15s,color .15s,transform .15s;font-variant-numeric:tabular-nums}
+.num.a{background:#8fd0fa;color:#063f66}
+.num.b{background:#6fdccd;color:#04443c}
+.num.both{background:var(--both);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);transform:scale(1.06);position:relative;z-index:1}
+.num.lcm{outline:3px solid var(--amber);outline-offset:-1px;z-index:2}
+
+/* ── 읽기 상자 ── */
+.readout{margin-top:12px;background:#f7fbfd;border:1.5px dashed #cfe3ec;border-radius:14px;padding:12px;font-size:15px}
+.roLine{display:block;margin:0 0 4px;font-weight:700;line-height:1.5}
+.roLine b{font-weight:900}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:5px}
+.sw.a{background:#8fd0fa}
+.sw.b{background:#6fdccd}
+.sw.both{background:var(--both)}
+.roNums{display:block;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45;margin-top:1px}
+.bigLine{margin:8px 0 0;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.bigLine em{font-style:normal;color:var(--both-ink);font-size:24px}
+.bigLine .note{font-size:12.5px;font-weight:700;color:var(--amber-ink);margin-left:2px}
+.note2{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+
+/* ── "왜 그럴까?" ── */
+.why{margin:14px 0 0;padding:10px 12px;border-radius:14px;background:var(--amber-soft);color:#5a4300;font-weight:700;font-size:15.5px;border:1.5px solid #ffe2a6;line-height:1.5}
+.why .tag{display:inline-block;background:var(--amber);color:#fff;font-weight:900;font-size:12.5px;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
+
+/* ── 버튼 ── */
+.btn{appearance:none;border:none;font-family:inherit;font-weight:800;font-size:16px;border-radius:14px;padding:12px 16px;cursor:pointer;min-height:48px;touch-action:manipulation}
+.btn.primary{background:var(--mint);color:#fff;box-shadow:0 4px 0 #0e9384}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #0e9384}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default;transform:none}
+.btnRow{display:flex;gap:8px;margin:12px 0 0}
+.btnRow .btn{flex:1}
+
+/* ── 2. 약수 찾기 ── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{appearance:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;font-family:inherit;color:var(--ink);cursor:pointer;min-height:42px;touch-action:manipulation}
+.chip.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-ink)}
+.sliderHead{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 2px;font-size:15px;font-weight:700}
+.sliderHead output{font-size:22px;font-weight:900;color:var(--mint-ink)}
+.dotsBox{margin:8px 0 10px;background:#f7fbfd;border-radius:16px;border:1.5px solid var(--line);padding:12px 8px;display:flex;justify-content:center;align-items:center;min-height:190px}
+.dots{display:grid;justify-content:center;align-content:center}
+.dot{border-radius:50%;background:var(--mint);display:block}
+.dot.left{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
+.eqLine{margin:0 0 8px;font-size:16px;font-weight:700}
+.eqLine.yes b{color:var(--mint-ink)}
+.eqLine.no b{color:var(--amber-ink)}
+.pairWrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pairLabel{font-size:14px;color:var(--muted);font-weight:700;margin-right:2px}
+.pairLabel b{color:var(--ink)}
+.pair{background:#fff;border:1.5px solid #bfe9e2;border-radius:10px;padding:3px 9px;font-weight:800;color:var(--mint-ink);font-size:15px;font-variant-numeric:tabular-nums}
+.doneLine{margin:10px 0 0;background:var(--mint-soft);color:var(--mint-ink);font-weight:800;border-radius:12px;padding:10px 12px;font-size:15px}
+.doneLine b{color:var(--ink)}
+
+/* ── 3. 공약수 벤다이어그램 ── */
+.venn{position:relative;width:100%;aspect-ratio:10/7.2;border-radius:22px;background:#f7fbfd;border:1.5px solid var(--line);overflow:hidden;display:grid;grid-template-columns:.95fr 1.1fr .95fr;align-items:center;padding:0 4px}
+.vc{position:absolute;top:50%;width:68%;aspect-ratio:1/1;border-radius:50%;transform:translateY(-50%);border:3px solid}
+.vc1{left:1%;background:rgba(47,159,232,.10);border-color:rgba(47,159,232,.55)}
+.vc2{right:1%;background:rgba(20,184,166,.12);border-color:rgba(20,184,166,.55)}
+.vlab{position:absolute;top:8px;z-index:3;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.vlab.l1{left:10px;color:var(--sky-ink);border-color:#bfe2fa}
+.vlab.l2{right:10px;color:var(--mint-ink);border-color:#b3e9e1}
+.vlab.lm{left:50%;transform:translateX(-50%);color:var(--both-ink);border-color:#cfc4ff}
+.vcol{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center;padding:0 2px}
+.vchip{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:#fff;font-size:14.5px;font-weight:800;border:2px solid;font-variant-numeric:tabular-nums}
+.vchip.a{border-color:#7cc4f2;color:var(--sky-ink)}
+.vchip.b{border-color:#63d6c6;color:var(--mint-ink)}
+.vchip.both{border-color:var(--both);background:var(--both);color:#fff;box-shadow:0 2px 6px rgba(107,78,230,.35)}
+
+/* ── 4. 나눗셈 사다리 ── */
+.ladder{background:#f7fbfd;border:1.5px solid var(--line);border-radius:16px;padding:8px 14px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.lrow{display:grid;grid-template-columns:58px 1fr 1fr;align-items:center;min-height:46px;font-size:24px;font-weight:900}
+.lrow + .lrow{border-top:1.5px solid #dbe8ee}
+.lrow .p{color:var(--mint-ink);text-align:right;padding-right:6px}
+.lrow .p:not(:empty)::after{content:")";color:var(--muted);font-weight:700;margin-left:2px}
+.lrow .n{text-align:center}
+.lrow.last .n{color:var(--both-ink)}
+.hint{font-size:14.5px;color:var(--muted);margin:12px 0 0;font-weight:600}
+.hint b{color:var(--ink)}
+.resCard{margin-top:12px;display:grid;gap:8px}
+.resRow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:14px;padding:11px 14px;font-weight:800;font-size:16px;flex-wrap:wrap}
+.resRow.gcd{background:var(--mint-soft);color:var(--mint-ink)}
+.resRow.lcm{background:var(--both-soft);color:var(--both-ink)}
+.resRow b{font-size:19px;font-variant-numeric:tabular-nums}
+
+/* ── 5. 스스로 점검 ── */
+.q{border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px;background:#fbfdfe}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qno{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky-soft);color:var(--sky-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-top:2px}
+.qhead p{margin:0;font-weight:800;font-size:17px;line-height:1.45}
+.qact{margin:10px 0 0 38px}
+.reveal{appearance:none;font-family:inherit;border:1.5px solid var(--mint);background:#fff;color:var(--mint-ink);font-weight:800;font-size:14.5px;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px;touch-action:manipulation}
+.answer{margin:10px 0 0 38px;background:var(--mint-soft);border-radius:12px;padding:10px 12px;font-size:15.5px;font-weight:700;color:#0b5a52;line-height:1.55}
+.answer b{color:var(--ink)}
+[hidden]{display:none !important}
+
+/* ── 용어 사전 ── */
+.gloss{margin-top:6px}
+.gitem{display:grid;grid-template-columns:98px 1fr;gap:10px;align-items:baseline;font-size:15px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.gitem:last-child{border-bottom:none}
+.gitem b{color:var(--mint-ink);font-weight:900;font-size:15.5px}
+.gitem span{color:var(--ink)}
+
+.foot{text-align:center;color:var(--muted);font-size:13.5px;padding:14px 0 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">📐 보이는 수학 · 5학년 1주차</div>
+    <h1>약수와 배수</h1>
+    <p class="lead">슬라이더를 손으로 움직이면 <b>개념이 눈에 보여요.</b></p>
+    <nav class="toc" aria-label="차례">
+      <a href="#m1"><b>1</b>배수 칠하기</a>
+      <a href="#m2"><b>2</b>약수 찾기</a>
+      <a href="#m3"><b>3</b>공약수</a>
+      <a href="#m4"><b>4</b>최대·최소</a>
+      <a href="#quiz"><b>5</b>스스로 점검</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ① 배수 칠하기 -->
+    <section class="card" id="m1" aria-labelledby="m1h">
+      <div class="step" aria-hidden="true">1</div>
+      <h2 id="m1h">배수를 칠해 보자</h2>
+      <p class="sub">1부터 60까지, 두 수의 배수를 겹쳐 칠하면 <b>공배수</b>와 <b>최소공배수</b>가 보여요.</p>
+
+      <div class="pickGrid">
+        <div class="pick a">
+          <div class="pickTop"><span class="pickLabel">첫 번째 수</span><span class="pickVal" id="m1AVal">2</span></div>
+          <input type="range" id="m1A" min="2" max="9" step="1" value="2" aria-label="첫 번째 수">
+        </div>
+        <div class="pick b">
+          <div class="pickTop"><span class="pickLabel">두 번째 수</span><span class="pickVal" id="m1BVal">3</span></div>
+          <input type="range" id="m1B" min="2" max="9" step="1" value="3" aria-label="두 번째 수">
+        </div>
+      </div>
+
+      <div class="togs">
+        <button type="button" class="tog a on" id="m1TogA" aria-pressed="true"><i></i><span id="m1TagA">2의 배수</span></button>
+        <button type="button" class="tog b on" id="m1TogB" aria-pressed="true"><i></i><span id="m1TagB">3의 배수</span></button>
+      </div>
+
+      <div class="numGrid" id="m1Grid" role="img" aria-label="1부터 60까지의 수 격자"></div>
+      <div class="readout" id="m1Readout" aria-live="polite"></div>
+
+      <p class="why"><span class="tag">왜 그럴까?</span><span id="m1Why">왜 2와 3의 배수는 6칸 건너마다 다시 겹칠까?</span></p>
+    </section>
+
+    <!-- ② 약수 찾기 -->
+    <section class="card" id="m2" aria-labelledby="m2h">
+      <div class="step" aria-hidden="true">2</div>
+      <h2 id="m2h">약수를 찾아보자</h2>
+      <p class="sub">점을 <b>한 줄도 남김없이</b> 똑바로 채우는 가로 칸 수가 바로 약수예요.</p>
+
+      <div class="chips" id="m2Chips" role="group" aria-label="전체 점의 개수">
+        <button type="button" class="chip on" data-n="12">12개</button>
+        <button type="button" class="chip" data-n="16">16개</button>
+        <button type="button" class="chip" data-n="18">18개</button>
+        <button type="button" class="chip" data-n="24">24개</button>
+        <button type="button" class="chip" data-n="36">36개</button>
+        <button type="button" class="chip" data-n="72">72개</button>
+      </div>
+
+      <div class="sliderHead"><label for="m2R">가로 칸 수</label><output id="m2RVal" for="m2R">1칸</output></div>
+      <input type="range" id="m2R" min="1" max="12" step="1" value="1" aria-label="가로 칸 수">
+
+      <div class="dotsBox"><div class="dots" id="m2Dots"></div></div>
+
+      <p class="eqLine" id="m2Eq"></p>
+      <div class="pairWrap" id="m2Pairs"></div>
+      <p class="doneLine" id="m2Done" hidden></p>
+
+      <div class="btnRow">
+        <button type="button" class="btn primary" id="m2Auto">▶ 한 번에 훑기</button>
+        <button type="button" class="btn ghost" id="m2Reset">처음부터</button>
+      </div>
+
+      <p class="why"><span class="tag">왜 그럴까?</span>왜 12를 똑바로 나누어떨어지게 만드는 수만 12의 약수일까?</p>
+    </section>
+
+    <!-- ③ 공약수 벤다이어그램 -->
+    <section class="card" id="m3" aria-labelledby="m3h">
+      <div class="step" aria-hidden="true">3</div>
+      <h2 id="m3h">공약수는 겹치는 부분</h2>
+      <p class="sub">두 수의 약수를 동그라미 두 개에 담아 보세요. <b>가운데 겹치는 수</b>가 공약수예요.</p>
+
+      <div class="pickGrid">
+        <div class="pick a">
+          <div class="pickTop"><span class="pickLabel">첫 번째 수</span><span class="pickVal" id="m3AVal">12</span></div>
+          <input type="range" id="m3A" min="2" max="24" step="1" value="12" aria-label="첫 번째 수">
+        </div>
+        <div class="pick b">
+          <div class="pickTop"><span class="pickLabel">두 번째 수</span><span class="pickVal" id="m3BVal">18</span></div>
+          <input type="range" id="m3B" min="2" max="24" step="1" value="18" aria-label="두 번째 수">
+        </div>
+      </div>
+
+      <div class="venn" id="m3Venn">
+        <div class="vc vc1"></div>
+        <div class="vc vc2"></div>
+        <div class="vlab l1" id="m3Lab1">12의 약수</div>
+        <div class="vlab lm">공약수</div>
+        <div class="vlab l2" id="m3Lab2">18의 약수</div>
+        <div class="vcol" id="m3Left"></div>
+        <div class="vcol mid" id="m3Mid"></div>
+        <div class="vcol" id="m3Right"></div>
+      </div>
+
+      <div class="readout" id="m3Readout" aria-live="polite"></div>
+      <p class="why"><span class="tag">왜 그럴까?</span>왜 두 수의 공약수는 항상 최대공약수의 약수가 될까?</p>
+    </section>
+
+    <!-- ④ 나눗셈 사다리 -->
+    <section class="card" id="m4" aria-labelledby="m4h">
+      <div class="step" aria-hidden="true">4</div>
+      <h2 id="m4h">사다리로 한 번에</h2>
+      <p class="sub">두 수를 <b>공약수로 계속 나누면</b> 최대공약수와 최소공배수를 한 번에 구할 수 있어요.</p>
+
+      <div class="pickGrid">
+        <div class="pick a">
+          <div class="pickTop"><span class="pickLabel">첫 번째 수</span><span class="pickVal" id="m4AVal">16</span></div>
+          <input type="range" id="m4A" min="2" max="30" step="1" value="16" aria-label="첫 번째 수">
+        </div>
+        <div class="pick b">
+          <div class="pickTop"><span class="pickLabel">두 번째 수</span><span class="pickVal" id="m4BVal">24</span></div>
+          <input type="range" id="m4B" min="2" max="30" step="1" value="24" aria-label="두 번째 수">
+        </div>
+      </div>
+
+      <div class="ladder" id="m4Ladder" aria-live="polite"></div>
+
+      <div class="btnRow">
+        <button type="button" class="btn primary" id="m4Next">다음 단계로 나누기 ➜</button>
+        <button type="button" class="btn ghost" id="m4Reset">처음부터</button>
+      </div>
+      <div id="m4Result"></div>
+
+      <p class="why"><span class="tag">왜 그럴까?</span>왜 최대공약수는 왼쪽 수들을 모두 곱한 것과 같을까?</p>
+    </section>
+
+    <!-- ⑤ 스스로 점검 -->
+    <section class="card" id="quiz" aria-labelledby="qh">
+      <div class="step" aria-hidden="true">5</div>
+      <h2 id="qh">스스로 점검</h2>
+      <p class="sub">먼저 <b>내 말로</b> 답해 보고, 버튼을 눌러 정답을 펼쳐 보세요.</p>
+
+      <div class="q">
+        <div class="qhead"><span class="qno">1</span><p>24의 약수를 모두 찾아보세요.</p></div>
+        <div class="qact"><button type="button" class="reveal" aria-expanded="false">정답 보기</button></div>
+        <div class="answer" hidden><b>1, 2, 3, 4, 6, 8, 12, 24</b> — 모두 8개예요.<br>짝지어 보면 1×24, 2×12, 3×8, 4×6.</div>
+      </div>
+
+      <div class="q">
+        <div class="qhead"><span class="qno">2</span><p>12와 20의 최대공약수와 최소공배수를 구하세요.</p></div>
+        <div class="qact"><button type="button" class="reveal" aria-expanded="false">정답 보기</button></div>
+        <div class="answer" hidden>최대공약수 <b>4</b>, 최소공배수 <b>60</b><br>12 = 2×2×3, 20 = 2×2×5 → 2×2 = 4, 4×3×5 = 60</div>
+      </div>
+
+      <div class="q">
+        <div class="qhead"><span class="qno">3</span><p>1은 왜 모든 수의 약수일까요? 내 말로 설명해 보세요.</p></div>
+        <div class="qact"><button type="button" class="reveal" aria-expanded="false">정답 보기</button></div>
+        <div class="answer" hidden>모든 수는 <b>1 × 그 수</b>로 나타낼 수 있어요. 어떤 수를 1로 나누면 몫이 그 수이고 나머지가 0이에요. 그래서 1은 모든 수의 약수예요.</div>
+      </div>
+    </section>
+
+    <!-- 용어 사전 -->
+    <section class="card" id="words" aria-labelledby="wh">
+      <h2 id="wh">📖 용어 사전</h2>
+      <div class="gloss">
+        <div class="gitem"><b>약수</b><span>어떤 수를 나누어떨어지게 하는 수</span></div>
+        <div class="gitem"><b>배수</b><span>어떤 수를 1배, 2배, 3배… 한 수</span></div>
+        <div class="gitem"><b>공약수</b><span>두 수의 약수 중에서 똑같은 것</span></div>
+        <div class="gitem"><b>최대공약수</b><span>공약수 중에서 가장 큰 수</span></div>
+        <div class="gitem"><b>공배수</b><span>두 수의 배수 중에서 똑같은 것</span></div>
+        <div class="gitem"><b>최소공배수</b><span>공배수 중에서 가장 작은 수</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    보이는 수학 · 5학년 1주차 · 약수와 배수<br>다음 주: 약분과 통분
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+  const divisors = n => { const out = []; for (let i = 1; i <= n; i++) if (n % i === 0) out.push(i); return out; };
+
+  /* ═════════ ① 배수 칠하기 ═════════ */
+  const M1_MAX = 60;
+  const m1A = $('#m1A'), m1B = $('#m1B'), m1AVal = $('#m1AVal'), m1BVal = $('#m1BVal');
+  const m1TogA = $('#m1TogA'), m1TogB = $('#m1TogB'), m1TagA = $('#m1TagA'), m1TagB = $('#m1TagB');
+  const m1Grid = $('#m1Grid'), m1Readout = $('#m1Readout'), m1Why = $('#m1Why');
+  const m1Cells = [];
+  for (let n = 1; n <= M1_MAX; n++) {
+    const cell = document.createElement('div');
+    cell.className = 'num';
+    cell.dataset.n = String(n);
+    cell.textContent = String(n);
+    m1Grid.appendChild(cell);
+    m1Cells.push(cell);
+  }
+  const show1 = { a: true, b: true };
+
+  function updateM1() {
+    const a = +m1A.value, b = +m1B.value;
+    m1AVal.textContent = a; m1BVal.textContent = b;
+    m1TagA.textContent = a + '의 배수'; m1TagB.textContent = b + '의 배수';
+    const lcm = a * b / gcd(a, b);
+
+    for (const cell of m1Cells) {
+      const n = +cell.dataset.n;
+      const aOn = show1.a && n % a === 0;
+      const bOn = show1.b && n % b === 0;
+      let cls = 'num';
+      if (aOn) cls += ' a';
+      if (bOn) cls += ' b';
+      if (aOn && bOn) cls += ' both';
+      if (aOn && bOn && n === lcm) cls += ' lcm';
+      cell.className = cls;
+    }
+
+    const mulA = [], mulB = [], both = [];
+    for (let n = a; n <= M1_MAX; n += a) mulA.push(n);
+    for (let n = b; n <= M1_MAX; n += b) mulB.push(n);
+    for (const n of mulA) if (n % b === 0) both.push(n);
+
+    let html = '';
+    if (show1.a && show1.b) {
+      if (a === b) {
+        html += '<p class="roLine"><i class="sw both"></i>두 수가 같아서 모든 배수가 겹쳐요. <b>' + both.length + '개</b> <span class="roNums">' + both.join(', ') + '</span></p>';
+      } else if (both.length) {
+        html += '<p class="roLine"><i class="sw both"></i>공배수 <b>' + both.length + '개</b> <span class="roNums">' + both.join(', ') + '</span></p>';
+      } else {
+        html += '<p class="roLine"><i class="sw both"></i>1~60 안에는 공배수가 없어요. 첫 번째 공배수는 <b>' + lcm + '</b>!</p>';
+      }
+      html += '<p class="bigLine">' + a + '와 ' + b + '의 최소공배수 = <em>' + lcm + '</em>' + (lcm <= M1_MAX ? ' <span class="note">(노란 테두리)</span>' : '') + '</p>';
+    } else if (show1.a) {
+      html += '<p class="roLine"><i class="sw a"></i>' + a + '의 배수 <b>' + mulA.length + '개</b> <span class="roNums">' + mulA.join(', ') + '</span></p>';
+      html += '<p class="note2">다른 수의 배수도 함께 켜서 겹치는 수를 찾아보세요.</p>';
+    } else if (show1.b) {
+      html += '<p class="roLine"><i class="sw b"></i>' + b + '의 배수 <b>' + mulB.length + '개</b> <span class="roNums">' + mulB.join(', ') + '</span></p>';
+      html += '<p class="note2">다른 수의 배수도 함께 켜서 겹치는 수를 찾아보세요.</p>';
+    } else {
+      html += '<p class="note2">위의 버튼을 눌러 배수를 켜 보세요.</p>';
+    }
+    m1Readout.innerHTML = html;
+
+    m1Why.textContent = (a === b)
+      ? '왜 같은 수의 배수는 모두 겹칠까?'
+      : '왜 ' + a + '와 ' + b + '의 배수는 ' + lcm + '칸 건너마다 다시 겹칠까?';
+  }
+
+  m1A.addEventListener('input', updateM1);
+  m1B.addEventListener('input', updateM1);
+  m1TogA.addEventListener('click', function () {
+    show1.a = !show1.a;
+    m1TogA.classList.toggle('on', show1.a);
+    m1TogA.setAttribute('aria-pressed', String(show1.a));
+    updateM1();
+  });
+  m1TogB.addEventListener('click', function () {
+    show1.b = !show1.b;
+    m1TogB.classList.toggle('on', show1.b);
+    m1TogB.setAttribute('aria-pressed', String(show1.b));
+    updateM1();
+  });
+
+  /* ═════════ ② 약수 찾기 ═════════ */
+  const m2Chips = $('#m2Chips'), m2R = $('#m2R'), m2RVal = $('#m2RVal');
+  const m2Dots = $('#m2Dots'), m2Eq = $('#m2Eq'), m2Pairs = $('#m2Pairs'), m2Done = $('#m2Done');
+  const m2Auto = $('#m2Auto'), m2Reset = $('#m2Reset');
+  let m2N = 12, m2Found = new Set(), m2Timer = null;
+
+  function recordM2(r) { if (m2N % r === 0) m2Found.add(r); }
+
+  function dotsLayout(n, r) {
+    const box = m2Dots.parentElement;
+    const maxW = Math.max(120, (box.clientWidth || 300) - 16);
+    const maxH = 300;
+    const cols = r, rows = Math.ceil(n / r);
+    let best = { d: 2, gap: 1 };
+    const gaps = [4, 2, 1];
+    for (let i = 0; i < gaps.length; i++) {
+      const gap = gaps[i];
+      const dW = Math.floor((maxW - gap * (cols - 1)) / cols);
+      const dH = Math.floor((maxH - gap * (rows - 1)) / rows);
+      const d = Math.max(0, Math.min(20, dW, dH));
+      if (d >= 4) { best = { d: d, gap: gap }; break; }
+      if (d > best.d) best = { d: d, gap: gap };
+    }
+    if (best.d < 2) best = { d: 2, gap: 1 };
+    return best;
+  }
+
+  function renderM2() {
+    const n = m2N, r = +m2R.value;
+    m2RVal.textContent = r + '칸';
+    const lay = dotsLayout(n, r);
+    m2Dots.style.gridTemplateColumns = 'repeat(' + r + ', ' + lay.d + 'px)';
+    m2Dots.style.gap = lay.gap + 'px';
+    m2Dots.innerHTML = '';
+    const full = Math.floor(n / r) * r;
+    for (let i = 0; i < n; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i < full ? '' : ' left');
+      dot.style.width = lay.d + 'px';
+      dot.style.height = lay.d + 'px';
+      m2Dots.appendChild(dot);
+    }
+
+    const q = Math.floor(n / r), rem = n % r;
+    if (rem === 0) {
+      m2Eq.className = 'eqLine yes';
+      m2Eq.innerHTML = n + ' ÷ ' + r + ' = ' + q + ' → <b>나누어떨어져요!</b> ' + r + ' × ' + q + ' = ' + n;
+    } else {
+      m2Eq.className = 'eqLine no';
+      m2Eq.innerHTML = n + ' ÷ ' + r + ' = ' + q + ' … 나머지 ' + rem + ' → <b>나누어떨어지지 않아요.</b> ' + rem + '개가 남아요.';
+    }
+
+    const sorted = Array.from(m2Found).sort(function (x, y) { return x - y; });
+    const allDiv = divisors(n);
+    const pairs = sorted.filter(function (x) { return x <= n / x; });
+    m2Pairs.innerHTML = '<span class="pairLabel">찾은 약수 <b>' + sorted.length + '개</b> / ' + allDiv.length + '개</span>' +
+      pairs.map(function (x) { return '<span class="pair">' + x + ' × ' + (n / x) + '</span>'; }).join('');
+
+    const done = m2Found.size === allDiv.length;
+    m2Done.hidden = !done;
+    if (done) m2Done.innerHTML = '🎉 ' + n + '의 약수를 모두 찾았어요: <b>' + allDiv.join(', ') + '</b> (' + allDiv.length + '개)';
+  }
+
+  function stopM2Auto() {
+    if (m2Timer) { clearInterval(m2Timer); m2Timer = null; }
+    m2Auto.textContent = '▶ 한 번에 훑기';
+  }
+
+  function resetM2() {
+    stopM2Auto();
+    m2R.max = String(m2N);
+    m2R.value = '1';
+    m2Found = new Set();
+    recordM2(1);
+    renderM2();
+  }
+
+  m2R.addEventListener('input', function () {
+    stopM2Auto();
+    recordM2(+m2R.value);
+    renderM2();
+  });
+
+  m2Auto.addEventListener('click', function () {
+    if (m2Timer) { stopM2Auto(); return; }
+    m2R.value = '1';
+    m2Found = new Set();
+    recordM2(1);
+    renderM2();
+    m2Auto.textContent = '⏸ 멈추기';
+    m2Timer = setInterval(function () {
+      const v = +m2R.value;
+      if (v >= m2N) { stopM2Auto(); return; }
+      m2R.value = String(v + 1);
+      recordM2(v + 1);
+      renderM2();
+    }, 80);
+  });
+
+  m2Reset.addEventListener('click', resetM2);
+
+  m2Chips.addEventListener('click', function (ev) {
+    const btn = ev.target.closest('.chip');
+    if (!btn) return;
+    $$('.chip', m2Chips).forEach(function (c) { c.classList.toggle('on', c === btn); });
+    m2N = +btn.dataset.n;
+    resetM2();
+  });
+
+  /* ═════════ ③ 공약수 벤다이어그램 ═════════ */
+  const m3A = $('#m3A'), m3B = $('#m3B'), m3AVal = $('#m3AVal'), m3BVal = $('#m3BVal');
+  const m3Left = $('#m3Left'), m3Mid = $('#m3Mid'), m3Right = $('#m3Right');
+  const m3Readout = $('#m3Readout'), m3Lab1 = $('#m3Lab1'), m3Lab2 = $('#m3Lab2');
+
+  function updateM3() {
+    const a = +m3A.value, b = +m3B.value;
+    m3AVal.textContent = a; m3BVal.textContent = b;
+    m3Lab1.textContent = a + '의 약수';
+    m3Lab2.textContent = b + '의 약수';
+
+    const da = divisors(a), db = divisors(b);
+    const sa = new Set(da), sb = new Set(db);
+    const both = da.filter(function (x) { return sb.has(x); });
+    const onlyA = da.filter(function (x) { return !sb.has(x); });
+    const onlyB = db.filter(function (x) { return !sa.has(x); });
+
+    m3Left.innerHTML = onlyA.map(function (x) { return '<span class="vchip a">' + x + '</span>'; }).join('');
+    m3Mid.innerHTML = both.map(function (x) { return '<span class="vchip both">' + x + '</span>'; }).join('');
+    m3Right.innerHTML = onlyB.map(function (x) { return '<span class="vchip b">' + x + '</span>'; }).join('');
+
+    const g = gcd(a, b);
+    m3Readout.innerHTML =
+      '<p class="roLine"><i class="sw both"></i>' + a + '와 ' + b + '의 공약수 <b>' + both.length + '개</b> <span class="roNums">' + both.join(', ') + '</span></p>' +
+      '<p class="bigLine">최대공약수 = <em>' + g + '</em></p>';
+  }
+
+  m3A.addEventListener('input', updateM3);
+  m3B.addEventListener('input', updateM3);
+
+  /* ═════════ ④ 나눗셈 사다리 ═════════ */
+  const m4A = $('#m4A'), m4B = $('#m4B'), m4AVal = $('#m4AVal'), m4BVal = $('#m4BVal');
+  const m4Ladder = $('#m4Ladder'), m4Next = $('#m4Next'), m4Reset = $('#m4Reset'), m4Result = $('#m4Result');
+  let m4State = null;
+
+  function setupM4() {
+    const a = +m4A.value, b = +m4B.value;
+    m4AVal.textContent = a; m4BVal.textContent = b;
+
+    const rows = [], divs = [];
+    let x = a, y = b;
+    while (true) {
+      const g = gcd(x, y);
+      if (g === 1) break;
+      let p = 2;
+      while (g % p !== 0) p++;
+      rows.push({ p: p, x: x, y: y });
+      divs.push(p);
+      x /= p; y /= p;
+      if (x === 1 && y === 1) break;
+    }
+    const G = divs.reduce(function (s, v) { return s * v; }, 1);
+    m4State = { a: a, b: b, rows: rows, divs: divs, bottom: [x, y], shown: 0, G: G, lcm: G * x * y };
+    renderM4();
+  }
+
+  function renderM4() {
+    const s = m4State;
+    let html = '';
+    for (let i = 0; i < s.shown; i++) {
+      html += '<div class="lrow"><span class="p">' + s.rows[i].p + '</span><span class="n">' + s.rows[i].x + '</span><span class="n">' + s.rows[i].y + '</span></div>';
+    }
+    let cx = s.a, cy = s.b;
+    if (s.shown > 0) { const last = s.rows[s.shown - 1]; cx = last.x / last.p; cy = last.y / last.p; }
+    const done = s.shown >= s.rows.length;
+    html += '<div class="lrow last"><span class="p"></span><span class="n">' + cx + '</span><span class="n">' + cy + '</span></div>';
+    m4Ladder.innerHTML = html;
+
+    if (s.rows.length === 0) {
+      m4Next.disabled = true;
+      m4Next.textContent = '더 나눌 수 없어요';
+    } else if (done) {
+      m4Next.disabled = true;
+      m4Next.textContent = '완성!';
+    } else {
+      m4Next.disabled = false;
+      m4Next.textContent = '다음 단계로 나누기 ➜';
+    }
+
+    if (done) {
+      const gText = s.divs.length >= 2 ? s.divs.join(' × ') + ' = ' + s.G : String(s.G);
+      m4Result.innerHTML =
+        '<div class="resCard">' +
+          '<div class="resRow gcd"><span>최대공약수</span><b>' + gText + '</b></div>' +
+          '<div class="resRow lcm"><span>최소공배수</span><b>' + s.G + ' × ' + s.bottom[0] + ' × ' + s.bottom[1] + ' = ' + s.lcm + '</b></div>' +
+        '</div>';
+    } else {
+      m4Result.innerHTML = '<p class="hint">왼쪽 칸은 두 수를 함께 나누는 <b>공약수</b>예요. 버튼을 눌러 한 칸씩 내려가 보세요.</p>';
+    }
+  }
+
+  m4Next.addEventListener('click', function () {
+    if (m4State && m4State.shown < m4State.rows.length) { m4State.shown++; renderM4(); }
+  });
+  m4Reset.addEventListener('click', setupM4);
+  m4A.addEventListener('input', setupM4);
+  m4B.addEventListener('input', setupM4);
+
+  /* ═════════ ⑤ 스스로 점검 (정답 펼치기) ═════════ */
+  $$('.reveal').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const q = btn.closest('.q');
+      const ans = q.querySelector('.answer');
+      const isHidden = ans.hasAttribute('hidden');
+      if (isHidden) {
+        ans.removeAttribute('hidden');
+        btn.textContent = '정답 숨기기';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        ans.setAttribute('hidden', '');
+        btn.textContent = '정답 보기';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  /* ── 첫 그리기 ── */
+  updateM1();
+  resetM2();
+  updateM3();
+  setupM4();
+
+  let rz = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(renderM2, 120);
+  });
+})();
+</script>
+</body>
+</html>
