@@ -1480,6 +1480,7 @@
   .voc-msg.hint{background:var(--wood-soft);color:var(--wood-deep);font-weight:600}
   .voc-hintb{appearance:none;display:block;width:100%;margin-top:10px;min-height:48px;padding:8px 12px;border:1px dashed var(--wood);border-radius:13px;background:var(--card);color:var(--wood-deep);font-family:Jua, Pretendard, sans-serif;font-size:15.5px;line-height:1.3;cursor:pointer}
   .voc-hintb:active{transform:scale(.99)}
+  .voc-hintb.used{border-style:dotted;border-color:var(--line);background:var(--paper);color:var(--muted);cursor:default}
   .voc-blank{margin:8px 1px 0;text-align:center;font-family:JetBrains Mono, monospace;font-size:22px;letter-spacing:3px;line-height:1.6;color:var(--wood-deep)}
   .voc-in{display:block;width:100%;margin-top:11px;min-height:58px;padding:9px 14px;border:1.5px solid var(--wood);border-radius:14px;background:var(--paper);color:var(--ink);font-family:Barlow Condensed, Pretendard, sans-serif;font-size:28px;font-weight:600;letter-spacing:.5px;line-height:1.4;text-align:center;-webkit-appearance:none;appearance:none}
   .voc-in::placeholder{font-family:Pretendard, sans-serif;font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}
@@ -2134,7 +2135,9 @@
   .voc-pair-l,.voc-pair-r{appearance:none;min-height:52px;padding:7px 8px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;line-height:1.35;cursor:pointer;word-break:keep-all}
   .voc-pair-l{font-family:Barlow Condensed, Jua, Pretendard, sans-serif;font-size:20px;letter-spacing:.3px}
   .voc-pair-l.sel,.voc-pair-r.sel{border-color:var(--wood-deep);background:var(--wood-soft);color:var(--wood-deep)}
-  .voc-pair-l.done,.voc-pair-r.done{border-color:var(--voc-col);background:var(--voc-col-soft);color:var(--voc-col);opacity:.62}
+  .voc-pair-l.done,.voc-pair-r.done{border-color:var(--voc-col);background:var(--voc-col-soft);color:var(--voc-col);opacity:.62;cursor:pointer}
+  .voc-pair-l.miss,.voc-pair-r.miss{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+  .voc-pair-l.done:active,.voc-pair-r.done:active,.voc-pair-l.miss:active,.voc-pair-r.miss:active{transform:scale(.99)}
   .voc-pattern{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:12px;font-family:Barlow Condensed, Jua, monospace;font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.2}
   .voc-pc{display:inline-block;min-width:26px;text-align:center;color:var(--ink)}
   .voc-pc.blank{color:var(--muted);border-bottom:3px solid var(--wood-deep);min-width:30px}
@@ -2148,6 +2151,7 @@
   .voc-built{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px}
   .voc-bc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:44px;padding:0 4px;border-radius:9px;border:2px dashed var(--line);color:var(--muted);font-family:Barlow Condensed, Jua, sans-serif;font-size:28px;font-weight:700;line-height:1;text-transform:none}
   .voc-bc.on{border-style:solid;border-color:var(--voc-col);background:var(--voc-col-soft);color:var(--voc-col)}
+  .voc-bc.on.hint{border-color:var(--wood-deep);background:var(--wood-soft);color:var(--wood-deep)}
   .voc-quiz .voc-btn.solid{margin-top:11px}
   /* 🎮 게임 미리보기(체험) — 1~5단계 자유 전환 탭 · 저장 없음 */
   .voc-pv{margin-top:12px;padding:11px 12px 10px;border:1px dashed var(--voc-col);border-radius:13px;background:var(--voc-col-soft)}
@@ -13637,7 +13641,7 @@ const YEONGJAK = {
     var letters = vocGameWord(word).toLowerCase().split(''), tiles = [], i;   /* 보기 타일은 소문자 통일 */
     for(i = 0; i < letters.length; i++) tiles.push({ ch:letters[i], used:false });
     tiles = vocShuffle2(tiles);
-    return { word:word, target:letters, tiles:tiles, pos:0 };
+    return { word:word, target:letters, tiles:tiles, pos:0, hint:0, hintAt:-1, hintCh:'' };
   }
 
   /* ---------- 🏹 활쏘기 (step 6) — 단어(발음 🔊)를 보고 뜻 과녁 3~4개 중 맞는 과녁을 눌러 쏜다 ---------- */
@@ -14190,7 +14194,7 @@ const YEONGJAK = {
   function vocBuiltHTML(bl){
     var out = '';
     for(var i = 0; i < bl.target.length; i++){
-      out += i < bl.pos ? '<span class="voc-bc on">' + esc(bl.target[i]) + '</span>'
+      out += i < bl.pos ? '<span class="voc-bc on' + (i === bl.hintAt ? ' hint' : '') + '">' + esc(bl.target[i]) + '</span>'
                         : '<span class="voc-bc">' + (i === bl.pos ? '?' : '') + '</span>';
     }
     return out;
@@ -14358,17 +14362,17 @@ const YEONGJAK = {
       for(var k3 in pr.matched){ if(pr.matched[k3]) mc++; }
       var allMatched = (mc >= pr.n);
       h += '<div class="voc-step">' + esc(vocStageTitle(3, '짝맞추기')) + ' <span>' + mc + ' / ' + pr.n + '</span></div>'
-        + '<p class="voc-note">영어 단어와 한글 뜻을 하나씩 눌러 짝을 지어요.</p>'
+        + '<p class="voc-note">영어 단어와 한글 뜻을 하나씩 눌러 짝을 지어요.<br>고른 것을 한 번 더 누르면 선택이 풀려요. 맞춘 짝도 다시 누르면 풀 수 있어요.</p>'
         + '<div class="voc-pairg">'
         +   '<div class="voc-paircol">';
       for(i = 0; i < pr.words.length; i++){
-        var pw3 = pr.words[i], doneL = !!pr.matched[pw3], selL = (ui.selL === pw3);
-        h += '<button type="button" class="voc-pair-l' + (doneL ? ' done' : '') + (selL ? ' sel' : '') + '" data-voc="g3l" data-w="' + esc(pw3) + '"' + (doneL ? ' disabled' : '') + ' lang="en">' + esc(vocObj(sid, pw3).w) + '</button>';
+        var pw3 = pr.words[i], doneL = !!pr.matched[pw3], selL = (ui.selL === pw3), missL = !!(pr.missL && pr.missL[pw3]);
+        h += '<button type="button" class="voc-pair-l' + (doneL ? ' done' : '') + (selL ? ' sel' : '') + (missL ? ' miss' : '') + '" data-voc="g3l" data-w="' + esc(pw3) + '"' + (doneL ? ' title="다시 누르면 짝을 풀 수 있어요"' : '') + ' lang="en">' + esc(vocObj(sid, pw3).w) + '</button>';
       }
       h +=   '</div><div class="voc-paircol">';
       for(i = 0; i < pr.right.length; i++){
-        var rw3 = pr.right[i], doneR = !!pr.matched[rw3], selR = (ui.selR === rw3);
-        h += '<button type="button" class="voc-pair-r' + (doneR ? ' done' : '') + (selR ? ' sel' : '') + '" data-voc="g3r" data-w="' + esc(rw3) + '"' + (doneR ? ' disabled' : '') + '>' + esc(vocObj(sid, rw3).m) + '</button>';
+        var rw3 = pr.right[i], doneR = !!pr.matched[rw3], selR = (ui.selR === rw3), missR = !!(pr.missR && pr.missR[rw3]);
+        h += '<button type="button" class="voc-pair-r' + (doneR ? ' done' : '') + (selR ? ' sel' : '') + (missR ? ' miss' : '') + '" data-voc="g3r" data-w="' + esc(rw3) + '"' + (doneR ? ' title="다시 누르면 짝을 풀 수 있어요"' : '') + '>' + esc(vocObj(sid, rw3).m) + '</button>';
       }
       h +=   '</div></div>';
       if(ui.msg) h += '<p class="voc-msg ' + ui.msg.cls + '">' + esc(ui.msg.text) + '</p>';
@@ -14421,14 +14425,19 @@ const YEONGJAK = {
         h += '<button type="button" class="voc-tileb' + (tl.used ? ' used' : '') + '" data-voc="g5tile" data-i="' + i + '"' + (done5 || tl.used ? ' disabled' : '') + '>' + esc(tl.ch) + '</button>';
       }
       h += '</div>';
-      if(!done5) h += '<button type="button" class="voc-hintb" data-voc="g5hint">💡 힌트 보기</button>';
+      if(!done5){
+        if(bl.hint) h += '<button type="button" class="voc-hintb used" disabled>💡 힌트는 한 번만 쓸 수 있어요</button>';
+        else h += '<button type="button" class="voc-hintb" data-voc="g5hint">💡 힌트 보기 <span>1번만</span></button>';
+      }
       if(done5){
         h += '<p class="voc-msg ok">✓ 완성! ' + esc(o5.w) + '</p>'
           + '<button type="button" class="voc-btn solid" data-voc="g5next">' + (ui.i + 1 < all.length ? '다음 단어 ▶' : (ui.mode === 'pv' ? '미리보기 끝내기 🎉' : '오늘 몫 끝내기 🎉')) + '</button>';
       } else if(ui.msg){
         h += '<p class="voc-msg ' + ui.msg.cls + '">' + esc(ui.msg.text) + '</p>';
+      } else if(bl.hint){
+        h += '<p class="voc-msg hint">💡 힌트로 “' + esc(bl.hintCh) + '” 한 글자를 채워 줬어요. 나머지는 직접 채워 봐요.</p>';
       } else {
-        h += '<p class="voc-note">섞인 글자 블록을 순서대로 눌러 단어 전체 철자를 완성해요.</p>';
+        h += '<p class="voc-note">섞인 글자 블록을 순서대로 눌러 단어 전체 철자를 완성해요. 힌트는 한 번만 쓸 수 있어요.</p>';
       }
       return h;
     }
@@ -14695,7 +14704,16 @@ const YEONGJAK = {
     if(a === 'g3l' || a === 'g3r'){
       var w3 = el.getAttribute('data-w') || '';
       var pr3 = VOC_UI.pairs;
-      if(!pr3 || pr3.matched[w3]) return;
+      if(!pr3) return;
+      pr3.missL = null; pr3.missR = null;   /* 이전에 틀린 칸 빨간 표시는 다음에 누르는 순간 지운다 */
+      if(pr3.matched[w3]){
+        /* 이미 맞춘 짝을 한 번 더 누르면 풀어 준다 — 되돌리기 */
+        delete pr3.matched[w3];
+        VOC_UI.selL = null; VOC_UI.selR = null;
+        VOC_UI.msg = { cls:'hint', text:'맞춘 짝을 풀었어요. 다시 눌러서 골라 봐.' };
+        vocSync(c);
+        return;
+      }
       if(a === 'g3l') VOC_UI.selL = (VOC_UI.selL === w3 ? null : w3);
       else VOC_UI.selR = (VOC_UI.selR === w3 ? null : w3);
       VOC_UI.msg = null;
@@ -14706,7 +14724,8 @@ const YEONGJAK = {
         } else {
           VOC_UI.wrong[VOC_UI.selL] = (VOC_UI.wrong[VOC_UI.selL] || 0) + 1;
           VOC_UI.wrong[VOC_UI.selR] = (VOC_UI.wrong[VOC_UI.selR] || 0) + 1;
-          VOC_UI.msg = { cls:'bad', text:'짝이 아니야. 다시 골라 봐.' };
+          pr3.missL = {}; pr3.missL[VOC_UI.selL] = 1; pr3.missR = {}; pr3.missR[VOC_UI.selR] = 1;
+          VOC_UI.msg = { cls:'bad', text:'짝이 아니야! 고른 것 둘 다 풀렸어. 다시 눌러서 골라 봐.' };
         }
         VOC_UI.selL = null; VOC_UI.selR = null;
       }
@@ -14751,19 +14770,18 @@ const YEONGJAK = {
       return;
     }
     if(a === 'g5hint'){
-      /* 5단계 철자 완성 힌트 — 지금 채워야 할 다음 빈칸 1글자를 대신 눌러 준다 */
+      /* 5단계 철자 완성 힌트 — 단어당 한 번만: 지금 채워야 할 다음 빈칸 1글자만 대신 눌러 주고, 힌트 버튼은 사라진다 */
       var b5h = VOC_UI.blocks;
       if(!b5h || b5h.pos >= b5h.target.length) return;
+      if(b5h.hint) return;   /* 이 단어는 이미 힌트를 썼다 — 나머지는 직접 채워야 한다 */
       var need5 = b5h.target[b5h.pos], ti5 = -1;
       for(var h5 = 0; h5 < b5h.tiles.length; h5++){
         var t5h = b5h.tiles[h5];
         if(!t5h.used && t5h.ch === need5){ ti5 = h5; break; }
       }
       if(ti5 < 0) return;
-      b5h.tiles[ti5].used = true; b5h.pos++; b5h.hint = (b5h.hint || 0) + 1;
-      VOC_UI.msg = (b5h.pos < b5h.target.length)
-        ? { cls:'hint', text:'💡 힌트: 다음 글자 “' + need5 + '”를 채워 줬어요.' }
-        : null;
+      b5h.tiles[ti5].used = true; b5h.hint = 1; b5h.hintAt = b5h.pos; b5h.hintCh = need5; b5h.pos++;
+      VOC_UI.msg = null;   /* 힌트로 채운 글자 안내는 bl.hint 로 계속 보인다 */
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
       vocSync(c);
       return;
