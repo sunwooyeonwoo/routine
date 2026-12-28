@@ -2003,6 +2003,32 @@
   .rst-toast[hidden]{display:none}
   .rst-toast.on{animation:rstToastIn .2s ease-out}
   @keyframes rstToastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+  .rst-card{max-height:calc(100vh - 44px);overflow:auto}
+  .rst-menu{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .rst-menu[hidden],.rst-confirm[hidden],.rst-acts[hidden],.rst-confirm .rst-acts[hidden]{display:none}
+  .rst-opt{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;min-height:54px;padding:10px 13px;border-radius:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+  .rst-opt:active{transform:scale(.99)}
+  .rst-opt b{font-size:15.5px;line-height:1.35}
+  .rst-opt small{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .rst-pick{border:1px solid var(--line);border-radius:13px;padding:10px 11px 11px;background:var(--paper)}
+  .rst-pick-hd{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .rst-pick-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .rst-chip{appearance:none;min-height:44px;padding:6px 4px;border-radius:11px;border:1px solid var(--wood);background:var(--card);color:var(--wood-deep);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .rst-chip:active{transform:scale(.97)}
+  .rst-all{border:1px dashed var(--seal);border-radius:13px;padding:2px 11px;background:var(--card)}
+  .rst-all summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--seal);list-style:none}
+  .rst-all summary::-webkit-details-marker{display:none}
+  .rst-all summary::before{content:'▸ ';margin-right:2px}
+  .rst-all[open] summary::before{content:'▾ '}
+  .rst-all-in{padding:2px 0 11px}
+  .rst-all-in p{font-size:13.5px;line-height:1.6;margin:0 0 8px;color:var(--ink);word-break:keep-all}
+  .rst-all-in p b{color:var(--seal)}
+  #rstAllInput{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:center;letter-spacing:.04em}
+  #rstAllInput:focus{outline:2px solid var(--seal);outline-offset:1px}
+  .rst-all-go{width:100%;flex:none;margin-top:8px}
+  .rst-confirm{margin-top:14px}
+  .rst-confirm-tx{font-size:15px;line-height:1.68;margin:0;color:var(--ink);word-break:keep-all}
+  .rst-confirm-tx b{color:var(--seal)}
 
   /* ---------- 🎬 콘텐츠 체크판 (엄마 탭 · 2026-12-19) ---------- */
   .mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2539,6 +2565,18 @@
   .tk-fb b{color:var(--seal)}
   .tk-small{font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
   .tk-note{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--paper);border:1px dashed var(--line);font-size:13.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .tk-learn-sit{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--wood-soft);border:1px solid var(--wood);font-size:14.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .tk-learn-sit b{color:var(--wood-deep)}
+  .tk-learn-item{margin-top:10px;padding:11px 12px 12px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+  .tk-learn-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--wood-deep);color:#fff;font-family:JetBrains Mono, Pretendard, monospace;font-size:13px;font-weight:700}
+  .tk-learn-en{font-family:Jua, Pretendard, sans-serif;font-size:clamp(24px,6.8vw,32px);line-height:1.3;text-align:center;margin:6px 0 2px;letter-spacing:-.2px;color:var(--ink);word-break:keep-all}
+  .tk-learn-ko{font-size:20px;font-weight:700;line-height:1.4;text-align:center;color:var(--ink);word-break:keep-all}
+  .tk-learn-ex{margin-top:5px;padding:6px 9px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .tk-learn-ex b{color:var(--wood-deep)}
+  .tk-learn-ex span{color:var(--muted)}
+  .tk-learn-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+  .tk-learn-btns .tk-listen{flex:1 1 130px}
+  .tk-learn-re{margin:0 0 4px;display:flex;justify-content:center}
 
   /* 단어 게임 */
   .tk-wbig{font-family:Jua, Pretendard, sans-serif;font-size:clamp(36px,10vw,46px);text-align:center;margin:10px 0 2px;letter-spacing:-.2px;word-break:break-word}
@@ -3050,10 +3088,37 @@
 <div id="resetModal" class="rst-ov" hidden>
   <div class="rst-card" role="dialog" aria-modal="true" aria-labelledby="rstTitle" aria-describedby="rstBody">
     <h2 class="rst-ttl" id="rstTitle">기록 지우기</h2>
-    <p class="rst-body" id="rstBody">이 기기의 학습 기록을 모두 지워요.<br>눌러 본 기록, 영단어 진도, 영작 답, 녹음까지요.<br><b>되돌릴 수 없어요.</b></p>
-    <div class="rst-acts">
+    <p class="rst-body" id="rstBody">무엇을 지울지 골라 주세요.<br>고른 것만 지워지고, 나머지 기록은 그대로 남아요.</p>
+    <div class="rst-menu" id="rstMenu">
+      <button type="button" class="rst-opt" data-reset="pick" data-kind="today-talk"><b>🎤 오늘 말하기 기록만 지우기</b><small>오늘 한 말하기 레슨 기록만 지워요</small></button>
+      <button type="button" class="rst-opt" data-reset="pick" data-kind="today-voc"><b>📕 오늘 영단어 기록만 지우기</b><small>오늘 한 영단어 게임만 지워요</small></button>
+      <div class="rst-pick">
+        <div class="rst-pick-hd">과목 하나 골라서 지우기</div>
+        <div class="rst-pick-row">
+          <button type="button" class="rst-chip" data-reset="pick" data-kind="subj-talk">말하기</button>
+          <button type="button" class="rst-chip" data-reset="pick" data-kind="subj-voc">영단어</button>
+          <button type="button" class="rst-chip" data-reset="pick" data-kind="subj-ca">까이유</button>
+          <button type="button" class="rst-chip" data-reset="pick" data-kind="subj-etc">기타</button>
+        </div>
+      </div>
+      <details class="rst-all" id="rstAll">
+        <summary>⚠️ 전체 기록 지우기</summary>
+        <div class="rst-all-in">
+          <p>이 기기의 학습 기록을 <b>모두</b> 지워요. 되돌릴 수 없어요.<br>계속하려면 아래 칸에 <b>전체삭제</b> 라고 적어 주세요.</p>
+          <input type="text" id="rstAllInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 전체삭제 라고 입력" aria-label="전체삭제 라고 입력">
+          <button type="button" class="rst-btn rst-go rst-all-go" id="rstAllGo" data-reset="all" disabled>전체 기록 지우기</button>
+        </div>
+      </details>
+    </div>
+    <div class="rst-confirm" id="rstConfirm" hidden>
+      <p class="rst-confirm-tx" id="rstConfirmTx"></p>
+      <div class="rst-acts">
+        <button type="button" class="rst-btn rst-cancel" data-reset="back">돌아가기</button>
+        <button type="button" class="rst-btn rst-go" id="rstConfirmGo" data-reset="go">지우기</button>
+      </div>
+    </div>
+    <div class="rst-acts" id="rstActs">
       <button type="button" class="rst-btn rst-cancel" data-reset="cancel">취소</button>
-      <button type="button" class="rst-btn rst-go" data-reset="go">지우기</button>
     </div>
   </div>
 </div>
@@ -12858,6 +12923,7 @@ const YEONGJAK = {
      기존 키는 읽기만 한다:
        yj:srs/yj:progress/yj:answers · ca:chk · seed:ans/<n>.doneAt · hist:first/hist:second.days · read:today · read:log */
   var WB_ITEMS = [
+    { k:'talk', n:'말하기' },
     { k:'yj',   n:'영작 한 줄' },
     { k:'ca',   n:'까이유' },
     { k:'seed', n:'경제 생각 씨앗' },
@@ -12898,6 +12964,7 @@ const YEONGJAK = {
   }
   function wbSched(c, it, ds){
     var wd = parseD(ds).getDay();
+    if(it === 'talk') return !!tkTodayLesson(c);
     if(it === 'yj') return c === 'first';                          /* 영작 카드는 선우 탭에만 */
     if(it === 'ca') return wbCaSched(c, ds);
     if(it === 'seed') return true;
@@ -12968,6 +13035,7 @@ const YEONGJAK = {
   }
   function wbManual(own, it, ds){ return get('wk:chk:' + own + ':' + it + ':' + ds) === '1'; }
   function wbAuto(c, it, ds){
+    if(it === 'talk') return tkLogsOn(c, ds).length > 0;
     if(it === 'yj')   return c === 'first' && wbYjDone(ds);
     if(it === 'ca')   return wbCaDone(c, ds);
     if(it === 'seed') return wbSeedDone(c, ds);
@@ -13233,6 +13301,12 @@ const YEONGJAK = {
 
   /* ----- 누르면 ----- */
   function wbGo(c, it){
+    if(it === 'talk'){
+      view = (c === 'second') ? 'second' : 'first';
+      secSet(view, 'talk');
+      try{ sessionStorage.setItem('routine.view', view); }catch(e){}
+      render(); window.scrollTo(0, 0); return;
+    }
     if(it === 'hist'){
       view = (c === 'second') ? 'second' : 'first';
       histSetOpen(view);
@@ -15524,7 +15598,7 @@ const YEONGJAK = {
     return TASKS.korean;
   }
 
-  /* 🦉 알콩의 킥 — 🎤 말로 정리 (브라우저 음성 인식; 안 되면 글로 적으라고 안내) */
+  /* 🦉 알콩의 킥 — 🎤 말로 정리 (브라우저 말 알아듣기; 안 되면 글로 적으라고 안내) */
   var KICK_REC = null;
   function kickMic(btn){
     var key = String(btn.getAttribute('data-kickmic') || ''), parts = key.split(':');
@@ -16132,23 +16206,23 @@ const YEONGJAK = {
      · 고른 칸은 이 기기 화면에만, 아이별 sessionStorage('routine.sec.first' / 'routine.sec.second')에 기억한다.
      · 진행 표시(d/n)는 기존 저장 키만 읽어서 센다 — 새 저장 키 없음. */
   var SECS_FIRST = [
+    { k:'talk',   ico:'🎤', t:'말하기 레슨',     s:'영어로 듣고 따라 말하기 · 단어 게임 · 달콩과 대화 · 발표' },
     { k:'eng',    ico:'📘', t:'영어',           s:'단어 · 패턴 · 한 문장 더 · 원리 영상 · 영작 · 까이유 · 독해 · 계단 쌓기' },
     { k:'econ',   ico:'🌱', t:'경제 생각',       s:'오늘 이야기 하나' },
     { k:'read',   ico:'📖', t:'책 읽기',         s:'오늘 읽은 책' },
     { k:'korean', ico:'📜', t:'국어',           s:'월~금 15분 · 읽기 → 심화 → 비문학 → 주간 테스트' },
     { k:'hist',   ico:'🏛️', t:'한국사',         s:'재미만만 한국사 · 쪽수 진도' },
     { k:'week',   ico:'📊', t:'이번 주',         s:'주간 체크판 · 주말 마무리' },
-    { k:'talk',   ico:'🎤', t:'말하기 레슨',     s:'영어로 듣고 따라 말하기 · 단어 게임 · 달콩과 대화 · 발표' },
     { k:'all',    ico:'📚', t:'오늘 한 번에 보기', s:'모든 카드 한 번에' }
   ];
   var SECS_SECOND = [
+    { k:'talk',   ico:'🎤', t:'말하기 레슨',     s:'영어로 듣고 따라 말하기 · 단어 게임 · 달콩과 대화 · 발표' },
     { k:'eng',    ico:'📘', t:'영어',           s:'영단어 · 한 문장 더 · 까이유' },
     { k:'econ',   ico:'🌱', t:'경제 생각',       s:'오늘 이야기 하나' },
     { k:'read',   ico:'📖', t:'책 읽기',         s:'오늘 읽은 책' },
     { k:'hist',   ico:'🏛️', t:'한국사',         s:'재미만만 한국사 · 쪽수 진도' },
     { k:'week',   ico:'📊', t:'이번 주',         s:'주간 체크판 · 주말 마무리' },
     { k:'write',  ico:'✏️', t:'글쓰기',         s:'금요일 3줄 글쓰기' },
-    { k:'talk',   ico:'🎤', t:'말하기 레슨',     s:'영어로 듣고 따라 말하기 · 단어 게임 · 달콩과 대화 · 발표' },
     { k:'all',    ico:'📚', t:'오늘 한 번에 보기', s:'모든 카드 한 번에' }
   ];
   function secsFor(c){ return c === 'second' ? SECS_SECOND : SECS_FIRST; }
@@ -16595,8 +16669,8 @@ const YEONGJAK = {
       + '<div class="today-foot">' + (allDone ? '🏆 오늘 할 것 다 했어요. 정말 잘했어요!' : '지금 차례만 하면 돼요 — 순서대로 하나씩!') + '</div>'
       + '<details class="today-more" id="todayMore"><summary>더 해볼 것 · 다른 칸 보기</summary>'
       +   '<div class="today-opt">'
-      +     '<button type="button" data-gostep="hist">🏛️ 한국사</button>'
       +     '<button type="button" data-gostep="talk">🎤 말하기 레슨</button>'
+      +     '<button type="button" data-gostep="hist">🏛️ 한국사</button>'
       +     '<button type="button" data-gostep="week">📊 이번 주</button>'
       +     '<button type="button" data-gostep="all">📚 오늘 한 번에 보기</button>'
       +   '</div>'
@@ -16752,6 +16826,7 @@ const YEONGJAK = {
       +   '<span>이번 주 <b>' + weekDaysDone(c, WEEK_START, 7) + '</b>일</span>'
       +   '<span>어제 ' + (function(){ var y0 = doneSubjectNames(c, dstr(addDays(NOW, -1))); return y0.length ? esc(y0.join(' · ')) : '완료 없음'; })() + '</span></div>'
       + '<div class="subjs-g">';
+    h += subjTalkCardHTML(c);   /* 맨 위(1번) — 말하기 레슨 */
     for(var i = 0; i < SUBJ.length; i++){
       var S = SUBJ[i], wk = effWeekKey(c, S.k), pct = subjWeekPct(c, S.k, wk), cnt = subjWeekDoneCount(c, S.k, wk);
       var td = subjCardToday(c, S.k, wk);
@@ -16763,7 +16838,7 @@ const YEONGJAK = {
         +   '<span class="subj-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>'
         + '</button>';
     }
-    h += subjTalkCardHTML(c) + subjHistCardHTML(c);   /* 🎤 말하기 · 🏛️ 한국사 — 둘 다 메인 과목 카드로 (2026-12-21) */
+    h += subjHistCardHTML(c);   /* 🏛️ 한국사 — 말하기는 맨 위에 이미 넣었다 */
     h += '</div>'
       + '<p class="subjs-note">' + (c === 'first'
           ? '국어 목요일은 옥쌤 신문 읽기 + 알콩의 킥, 책읽기/경제는 오늘 읽은 책과 한국은행 경제 이야기예요.'
@@ -18955,7 +19030,7 @@ const YEONGJAK = {
     return out;
   }
 
-  /* ---------- 음성인식 판정 (원본 규칙 그대로: 목표 단어 60% 이상) ---------- */
+  /* ---------- 말 알아듣기 판정 (원본 규칙 그대로: 목표 단어 60% 이상) ---------- */
   var TK_CONTRACTIONS = {"i'm":"i am","it's":"it is","that's":"that is","what's":"what is","let's":"let us","don't":"do not","can't":"can not","cannot":"can not","isn't":"is not","aren't":"are not","i've":"i have","we're":"we are","you're":"you are","he's":"he is","she's":"she is","o'clock":"o clock","im":"i am","its":"it is","thats":"that is","whats":"what is","lets":"let us","dont":"do not","cant":"can not","isnt":"is not"};
   var TK_NUM = {"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","13":"thirteen","14":"fourteen","15":"fifteen","16":"sixteen","17":"seventeen","18":"eighteen","19":"nineteen","20":"twenty","30":"thirty","40":"forty","50":"fifty","60":"sixty"};
   var TK_HOMO = {too:"to",two:"to",four:"for",buy:"by",sea:"see",their:"there",write:"right",weak:"week",son:"sun",eight:"ate",hear:"here",eye:"i",bee:"be",our:"are",know:"no",flower:"flour",meat:"meet",read:"red"};
@@ -19037,7 +19112,7 @@ const YEONGJAK = {
       missedWords:t.displayWords.filter(function(_, i){ return !matched[i]; }), heard: best ? best.heard : ''};
   }
 
-  /* ---------- 녹음 + 음성인식(안 되면 목소리 크기) ---------- */
+  /* ---------- 녹음 + 말 알아듣기(안 되면 목소리 크기) ---------- */
   var tkRecSession = 0, tkRecLive = null, tkRecBroken = false, tkRecogFails = 0, tkQuickNoSpeech = 0;
   var tkVoiceStream = null, tkVoiceMr = null, tkVoiceCtx = null, tkVoiceTimer = null;
   var TK_MIC_MSG = '마이크를 쓸 수 없어요. 크롬 주소창 왼쪽 자물쇠(또는 ⓘ) → 권한 → 마이크를 「허용」으로 바꾸고 다시 눌러 주세요. 급하면 아래 소리 내어 3번 따라 읽기로 해도 돼요.';
@@ -19057,7 +19132,7 @@ const YEONGJAK = {
   function tkMicAvail(){
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   }
-  /* 2026-12-28 — 안드로이드 크롬은 음성인식을 부르면 허락 창도, 시작/오류 신호도 없이 멈출 때가 많다 */
+  /* 2026-12-28 — 안드로이드 크롬은 말 알아듣기을 부르면 허락 창도, 시작/오류 신호도 없이 멈출 때가 많다 */
   function tkIsAndroid(){
     try{ return /Android/i.test(String(navigator.userAgent || '')); }catch(e){ return false; }
   }
@@ -19091,14 +19166,14 @@ const YEONGJAK = {
     if(!tkMicAvail()){ TALK.micBlocked = true; TALK.fb = {type:'bad', html:'이 화면에서는 마이크가 안 열려요. 대신 <b>소리 내어 3번 따라 읽고 완료</b>로 이어 가요.'}; render(); return; }
     stopAudio();
     TALK.recCtx = ctx; TALK.failKey = failKey; TALK.fb = null; TALK.voiceUrl = null;
-    /* 2026-12-28 — 안드로이드 크롬은 음성인식을 불러도 마이크 허락 창을 안 띄우고 아무 신호 없이 멈춘다.
+    /* 2026-12-28 — 안드로이드 크롬은 말 알아듣기을 불러도 마이크 허락 창을 안 띄우고 아무 신호 없이 멈춘다.
        그래서 안드로이드에서는 처음부터 녹음 + 목소리 크기 경로(tkVoiceCheck)로 간다. */
     if(tkRecBroken || !tkSpeechCtor() || tkIsAndroid()){ tkVoiceCheck(expected, ctx, failKey, ''); return; }
     var session = ++tkRecSession;
     TALK.listening = true; TALK.recPhase = 'readying';
     render();
     var fin = [], inter = [], err = null, done = false, startedAt = Date.now();
-    var rec; try{ rec = new (tkSpeechCtor())(); }catch(e){ TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); return; }
+    var rec; try{ rec = new (tkSpeechCtor())(); }catch(e){ TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '지금은 소리 크기로 확인할게요. 한 번 더 말해 봐요.'); return; }
     tkRecLive = rec;
     rec.lang = 'en-US'; rec.maxAlternatives = 5; rec.interimResults = true; rec.continuous = false;
     var started = false, guard = null;
@@ -19106,7 +19181,7 @@ const YEONGJAK = {
     function alive(){ return session === tkRecSession && !done; }
     function cue(){ started = true; if(guard){ clearTimeout(guard); guard = null; } if(alive() && TALK && TALK.recPhase === 'readying'){ TALK.recPhase = 'speaking'; render(); } }
     rec.onstart = cue; rec.onaudiostart = cue;
-    /* 2026-12-28 — 5초 안에 시작 신호(onstart)가 없으면 음성인식이 멈춘 것으로 보고 녹음 + 목소리 크기 경로로 바꾼다 */
+    /* 2026-12-28 — 5초 안에 시작 신호(onstart)가 없으면 말 알아듣기이 멈춘 것으로 보고 녹음 + 목소리 크기 경로로 바꾼다 */
     guard = setTimeout(function(){
       guard = null;
       if(done || started || session !== tkRecSession) return;
@@ -19130,11 +19205,11 @@ const YEONGJAK = {
       var svc = ['service-not-allowed','language-not-supported','audio-capture','not-allowed','start-timeout'].indexOf(err) >= 0;
       if(err === 'network'){ tkRecogFails++; svc = tkRecogFails >= 2; }
       if(!svc && (err === 'no-speech' || !err) && elapsed < 3000){ tkQuickNoSpeech++; if(tkQuickNoSpeech >= 2) svc = true; }
-      if(svc){ tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); return; }
+      if(svc){ tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '지금은 소리 크기로 확인할게요. 한 번 더 말해 봐요.'); return; }
       tkFail(null, null, err || 'no-speech');
     };
     try{ rec.start(); }
-    catch(e){ clearTimeout(timeout); done = true; tkRecLive = null; TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); }
+    catch(e){ clearTimeout(timeout); done = true; tkRecLive = null; TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '지금은 소리 크기로 확인할게요. 한 번 더 말해 봐요.'); }
   }
   function tkVoiceCheck(expected, ctx, failKey, notice){
     var session = ++tkRecSession;
@@ -19261,8 +19336,8 @@ const YEONGJAK = {
     if(reason === 'no-mic') return '이 기기에서 마이크를 찾지 못했어요. 마이크가 꽂혀 있는지 보고, 아래 「소리 내어 3번 따라 읽기」로 해도 돼요.';
     if(reason === 'mic-busy') return '다른 앱이 마이크를 쓰고 있어요. 다른 앱을 닫고 다시 눌러 주세요.';
     if(reason === 'mic-error') return '녹음을 시작하지 못했어요. 한 번 더 눌러 보고, 그래도 안 되면 아래 「소리 내어 3번 따라 읽기」로 해요.';
-    if(reason === 'unsupported') return '이 브라우저에서는 음성인식이 안 돼요. 크롬 브라우저로 열어 주세요.';
-    if(reason === 'network') return '음성인식이 인터넷에 연결되지 않았어요. 와이파이를 확인하고 다시 말해 봐요.';
+    if(reason === 'unsupported') return '이 브라우저에서는 잘 안 들려요. 크롬으로 열면 더 잘 들려요.';
+    if(reason === 'network') return '인터넷이 연결되지 않았어요. 와이파이를 확인하고 다시 말해 봐요.';
     if(reason === 'audio-capture') return '마이크를 다른 앱이 쓰고 있어요. 다른 앱을 닫고 다시 말해 봐요.';
     if(reason === 'voice-too-quiet') return '목소리가 작게 들렸어요. 태블릿 가까이에서 크게, 문장을 끝까지 말해 봐요.';
     if(reason === 'aborted') return '녹음이 끊겼어요. 마이크를 다시 눌러 말해 봐요.';
@@ -19274,7 +19349,7 @@ const YEONGJAK = {
     var ctx = TALK && TALK.recCtx; if(!ctx) return;
     var c = TALK.c, L = ctx.L || tkCurL(c);
     var note = (verdict && verdict.readAloud) ? ' <span class="tk-small">(마이크 대신 소리 내어 3번 읽기로 확인했어요)</span>'
-             : ((verdict && verdict.voiceOnly) ? ' <span class="tk-small">(음성인식 대신 목소리 크기로 확인했어요)</span>' : '');
+             : ((verdict && verdict.voiceOnly) ? ' <span class="tk-small">(소리 크기로 확인했어요)</span>' : '');
     var rx = TK_REACT[Math.floor(Math.random() * TK_REACT.length)];
     TALK.listening = false; TALK.recPhase = null; TALK.voiceStop = null;
     if(ctx.kind === 'rev'){
@@ -19366,6 +19441,94 @@ const YEONGJAK = {
     var h = '<div class="tk-prog">', i;
     for(i = 0; i < total; i++) h += '<i class="' + (i < cur ? 'on' : (i === cur ? 'cur' : '')) + '"></i>';
     return h + '</div>';
+  }
+
+  /* ---------- 2026-12-28 — 📖 먼저 배우기 (배우기 → 따라 말하기) ---------- */
+  var TK_TOPIC_SIT = [
+    '처음 만나는 친구에게 내 이름, 나이, 사는 곳을 소개할 때 써요.',
+    '우리 가족이 누가 있는지, 어떤지 소개할 때 써요.',
+    '내 방과 하루 일과를 아침부터 저녁까지 순서대로 말할 때 써요.',
+    '학교에서 무엇을 배우고, 선생님과 친구들은 어떤지 말할 때 써요.',
+    '좋아하는 음식과 먹고 싶은 것이 있을 때 말해요.',
+    '일요일에 하는 일과 좋아하는 운동을 말할 때 써요.',
+    '오늘 날씨와 좋아하는 계절이 어떠한지 말할 때 써요.',
+    '우리 동네와 가까운 곳을 소개할 때 써요.',
+    '좋아하는 장소와 그곳에 어떻게 가는지 말할 때 써요.',
+    '건강을 지키려고 매일 하는 일을 말할 때 써요.',
+    '좋아하는 동물과 그 동물이 하는 일을 말할 때 써요.',
+    '커서 하고 싶은 일과 그것을 위해 노력하는 것을 말할 때 써요.'
+  ];
+  function tkSitOf(L){
+    var s = (L && TK_TOPIC_SIT[L.topic]) || '';
+    return s || (L ? ('「' + L.name + '」에 대해 말할 때 쓰는 표현이에요.') : '');
+  }
+  function tkLearnPlay(item, rate, el){
+    if(!item) return;
+    var say = (rate >= 0.9) ? 0.95 : rate;
+    if(item.kind === 'pat'){
+      var ex = item.ex || [], p = item.pattern || {};
+      var txt = (ex[0] && ex[0].en) || String(p.en || '').replace(/_+/g, ' ');
+      speak(txt, say, el, '소리가 안 들리면 태블릿 소리를 크게 해요.');
+      return;
+    }
+    if(item.sid) playClip(item.sid, rate, item.en, el);
+    else speak(item.en, say, el, '소리가 안 들리면 태블릿 소리를 크게 해요.');
+  }
+  function tkLearnWordsHTML(item){
+    if(item.kind === 'pat' || !item.words || !item.words.length) return '';
+    var h = '<div class="tk-words">', j;
+    for(j = 0; j < item.words.length; j++) h += '<span class="tk-word"><b>' + esc(item.words[j].en) + '</b> ' + esc(item.words[j].ko) + '</span>';
+    return h + '</div>';
+  }
+  function tkLearnBoxHTML(c, L, idx){
+    var items = tkCoreItems(c, L), it = items[idx]; if(!it) return '';
+    var h = '<div class="tk-card tk-learn" id="tkLearnBox">'
+      + '<div class="tk-k">📖 먼저 배우기 <small>보고 · 듣고 · 뜻을 익힌 뒤 따라 말해요</small></div>'
+      + '<div class="tk-learn-sit"><b>언제 쓰는 말?</b> ' + esc(tkSitOf(L)) + '</div>';
+    if(it.kind === 'pat'){
+      h += '<div class="tk-learn-en">' + esc(it.pattern.en) + '</div><div class="tk-learn-ko">' + esc(it.pattern.ko) + '</div>';
+      for(var k = 0; k < it.ex.length; k++) h += '<div class="tk-learn-ex"><b>' + esc(it.ex[k].fill) + '</b> → ' + esc(it.ex[k].en) + ' <span>' + esc(it.ex[k].ko) + '</span></div>';
+    } else {
+      h += '<div class="tk-learn-en">' + esc(it.en) + '</div><div class="tk-learn-ko">' + esc(it.ko) + '</div>';
+    }
+    h += '<div class="tk-learn-btns">'
+      +   '<button type="button" class="tk-listen" data-talk="learn-play" data-i="' + idx + '" data-rate="slow">🔊 천천히 듣기</button>'
+      +   '<button type="button" class="tk-listen" data-talk="learn-play" data-i="' + idx + '" data-rate="normal">🔊 보통 속도</button>'
+      + '</div>'
+      + tkLearnWordsHTML(it)
+      + '<div class="tk-row" style="margin-top:10px"><button type="button" class="tk-btn main" data-talk="learn-ok">배웠어요 · 이제 따라 말할래요 →</button></div>'
+      + '<div class="tk-mid" style="margin:6px 0 0"><button type="button" class="tk-hintbtn" data-talk="learn-open">오늘 표현 5개 모두 보기</button></div>'
+      + '</div>';
+    return h;
+  }
+  function tkLearnHTML(c){
+    var L = tkCurL(c), items = tkCoreItems(c, L), i;
+    var h = '<div class="tk-wrap" id="tkLearn">'
+      + '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">📖 먼저 배우기</span><span class="tg">' + (L.topic + 1) + '. ' + esc(L.name) + '</span></div>'
+      + '<div class="tk-card tk-learn">'
+      +   '<div class="tk-k">📖 먼저 배우기 <small>보고 · 듣고 · 뜻을 익힌 뒤 따라 말해요</small></div>'
+      +   '<div class="tk-t sm">' + esc(L.name) + ' · 오늘의 표현 ' + items.length + '개</div>'
+      +   '<div class="tk-learn-sit"><b>언제 쓰는 말?</b> ' + esc(tkSitOf(L)) + '</div>';
+    for(i = 0; i < items.length; i++){
+      var it = items[i];
+      h += '<div class="tk-learn-item" data-learn-i="' + i + '"><span class="tk-learn-no">' + (i + 1) + '</span>';
+      if(it.kind === 'pat'){
+        h += '<div class="tk-learn-en">' + esc(it.pattern.en) + '</div><div class="tk-learn-ko">' + esc(it.pattern.ko) + '</div>';
+        for(var k = 0; k < it.ex.length; k++) h += '<div class="tk-learn-ex"><b>' + esc(it.ex[k].fill) + '</b> → ' + esc(it.ex[k].en) + ' <span>' + esc(it.ex[k].ko) + '</span></div>';
+      } else {
+        h += '<div class="tk-learn-en">' + esc(it.en) + '</div><div class="tk-learn-ko">' + esc(it.ko) + '</div>';
+      }
+      h += '<div class="tk-learn-btns">'
+        +   '<button type="button" class="tk-listen" data-talk="learn-play" data-i="' + i + '" data-rate="slow">🔊 천천히 듣기</button>'
+        +   '<button type="button" class="tk-listen" data-talk="learn-play" data-i="' + i + '" data-rate="normal">🔊 보통 속도</button>'
+        + '</div>'
+        + tkLearnWordsHTML(it)
+        + '</div>';
+    }
+    h += '<div class="tk-row" style="margin-top:12px"><button type="button" class="tk-btn main" data-talk="learn-done">배웠어요 · 이제 따라 말할래요 →</button></div>'
+      +   '<div class="tk-note">천천히 듣고, 뜻을 생각한 뒤 따라 말해 봐요. 소리가 작으면 태블릿 소리를 크게 해요.</div>'
+      + '</div></div>';
+    return h;
   }
 
   /* ---------- 화면: 이번 주 진도표 (월~일) + 오늘 요약 ---------- */
@@ -19530,6 +19693,7 @@ const YEONGJAK = {
     var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c), rev = tkRevDone(c, revItems);
     var pr = tkPresDone(c, L), done = tkLessonComplete(c, L);
     var lockedWords = rec < 15;
+    var learnedToday = get('talk:learn:' + c + ':' + tkId(L)) === TODAY;
     var rot = info.rot;
     var tRev = rot === 3 ? '지난주 반 + 새 내용 반 섞어 대화' : '어제 문장 5개 대화 복습';
     var dRev = rot === 3 ? '지난주 주제 반 + 오늘 주제 반을 섞어 달콩과 대화해요' : '달콩이 영어로 물어요 · 한글 힌트 보고 영어로 녹음';
@@ -19547,7 +19711,8 @@ const YEONGJAK = {
       '<div class="tk-sub">' + esc(String(L.data.src || '').replace(/\s*\([^)]*\)\s*$/, '')) + ' · 오늘 몫: 복습 5 + 녹음 15 + 단어 10</div>' +
       '<div class="tk-bar"><i style="width:' + Math.round((rec + wd) / 25 * 100) + '%"></i></div>' +
       '<div class="tk-row" style="margin-top:10px"><button class="tk-btn main" data-talk="cont">' + (done ? '🎉 오늘 레슨 완료 — 완료 화면 보기' : '▶ 이어서 하기') + '</button></div></div>' +
-      stage(true, (revItems.length === 0 || rev >= revItems.length) ? 'done' : 'now', 'rev', (revItems.length && rev >= revItems.length) ? '✓' : '💬', tRev, dRev, rev + '/' + (revItems.length || 5)) +
+      stage(true, learnedToday ? 'done' : 'now', 'learn', learnedToday ? '✓' : '📖', '먼저 배우기', '오늘 표현 5개를 보고 · 듣고 · 뜻을 익혀요', learnedToday ? '했어요' : '1단계') +
+      stage(true, (revItems.length === 0 || rev >= revItems.length) ? 'done' : '', 'rev', (revItems.length && rev >= revItems.length) ? '✓' : '💬', tRev, dRev, rev + '/' + (revItems.length || 5)) +
       stage(true, rec >= 15 ? 'done' : '', 'today', rec >= 15 ? '✓' : '🎤', tCore, dCore, rec + '/15') +
       stage(!lockedWords, lockedWords ? 'locked' : (wd >= 10 ? 'done' : ''), 'words', lockedWords ? '🔒' : (wd >= 10 ? '✓' : '🎮'), '단어 게임 10개', lockedWords ? '녹음을 먼저 끝내요' : '녹음에 나온 단어 10개 + 복습 단어', wd + '/10') +
       stage(true, pr ? 'done' : '', 'present', pr ? '✓' : '📣', '작은 발표 (하고 싶으면)', '오늘 문장 5개를 처음부터 끝까지 이어서 말해요', pr ? '1/1' : '0/1');
@@ -19613,14 +19778,17 @@ const YEONGJAK = {
       }
       var curEx = p.ex[Math.min(recN, 2)];
       var fk2 = 'core-' + idx;
+      var lOpen2 = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== TODAY) : !!TALK.learnOpen;
       var h2 = '<div class="tk-wrap" id="tkToday">' +
         '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">2회전 · 패턴 빈칸 바꾸기</span><span class="tg">녹음 ' + fn + '/15</span></div>' +
         tkDots(5, idx) +
+        (lOpen2 ? tkLearnBoxHTML(c, L, idx) : '<div class="tk-learn-re"><button type="button" class="tk-hintbtn" data-talk="learn-show">📖 먼저 배우기 다시 보기</button></div>') +
         '<div class="tk-card">' +
         '<div class="tk-sub tk-center">패턴 ' + (idx + 1) + ' / 5 · 빈칸에 말을 바꿔 넣어요</div>' +
-        '<div class="tk-sent">' + esc(p.en) + '</div><div class="tk-meaning">' + esc(p.ko) + '</div>' +
-        '<div class="tk-lines">' + exs + '</div>' +
-        '<div class="tk-note">' + (recN < 3 ? '지금 말할 문장: <b>' + esc(curEx.en) + '</b> — 마이크를 누르고 영어로 말해요.' : '이 패턴 3개를 다 말했어요! 다음 패턴으로 가요.') + '</div>' +
+        (lOpen2 ? '<div class="tk-note tk-center">위에서 다 배웠으면 아래 마이크를 누르고 따라 말해 봐요.</div>'
+          : '<div class="tk-sent">' + esc(p.en) + '</div><div class="tk-meaning">' + esc(p.ko) + '</div>' +
+            '<div class="tk-lines">' + exs + '</div>' +
+            '<div class="tk-note">' + (recN < 3 ? '지금 말할 문장: <b>' + esc(curEx.en) + '</b> — 마이크를 누르고 영어로 말해요.' : '이 패턴 3개를 다 말했어요! 다음 패턴으로 가요.') + '</div>') +
         (recN < 3 ? tkRecorderHTML(fk2) : '<div class="tk-row" style="margin-top:9px"><button class="tk-btn main" data-talk="core-next">다음 패턴 →</button></div>') +
         (fn >= 15 ? '<div class="tk-row" style="margin-top:10px"><button class="tk-btn seal" data-talk="open-st" data-st="words">🎮 단어 게임으로 →</button></div>' : '') +
         '</div></div>';
@@ -19636,14 +19804,17 @@ const YEONGJAK = {
     for(var i = 0; i < s.words.length; i++) chips += '<span class="tk-word"><b>' + esc(s.words[i].en) + '</b> ' + esc(s.words[i].ko) + '</span>';
     var rdots = '<div class="tk-prog">'; for(var r = 0; r < 3; r++) rdots += '<i class="' + (r < recN ? 'on' : (r === recN ? 'cur' : '')) + '"></i>'; rdots += '</div>';
     var fk = 'core-' + idx;
+    var lOpen = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== TODAY) : !!TALK.learnOpen;
     var h = '<div class="tk-wrap" id="tkToday">' +
       '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">' + info.rot + '회전 · ' + TK_ROT_NAME[info.rot] + '</span><span class="tg">녹음 ' + fn + '/15</span></div>' +
       tkDots(5, idx) +
+      (lOpen ? tkLearnBoxHTML(c, L, idx) : '<div class="tk-learn-re"><button type="button" class="tk-hintbtn" data-talk="learn-show">📖 먼저 배우기 다시 보기</button></div>') +
       '<div class="tk-card">' +
       '<div class="tk-sub tk-center">문장 ' + (idx + 1) + ' / 5 · ' + esc(L.name) + '</div>' +
-      '<div class="tk-sent">' + words + '</div><div class="tk-meaning">' + esc(s.ko) + '</div>' +
-      '<div class="tk-words">' + chips + '</div>' +
-      '<div class="tk-mid"><button class="tk-listen" data-talk="play-sent" data-i="' + idx + '">🔊 문장 듣기</button></div>' +
+      (lOpen ? '<div class="tk-note tk-center">위에서 다 배웠으면 아래 마이크를 누르고 따라 말해 봐요.</div>'
+        : '<div class="tk-sent">' + words + '</div><div class="tk-meaning">' + esc(s.ko) + '</div>' +
+          '<div class="tk-words">' + chips + '</div>' +
+          '<div class="tk-mid"><button class="tk-listen" data-talk="play-sent" data-i="' + idx + '">🔊 문장 듣기</button></div>') +
       '<div class="tk-center">' + rdots + '<div style="font-size:14px;margin-top:2px"><b style="font-family:JetBrains Mono, Pretendard, monospace;font-size:17px">' + recN + ' / 3번</b> 말했어요</div></div>' +
       (recN >= 3 ? '<div class="tk-note tk-center">이 문장은 3번 다 말했어요! ✓ 다음 문장으로 가요.</div><div class="tk-row" style="margin-top:9px"><button class="tk-btn main" data-talk="core-next">다음 문장 →</button></div>' : tkRecorderHTML(fk)) +
       (fn >= 15 ? '<div class="tk-row" style="margin-top:10px"><button class="tk-btn seal" data-talk="open-st" data-st="words">🎮 단어 게임으로 →</button></div>' :
@@ -20005,6 +20176,7 @@ const YEONGJAK = {
     if(!TALK || TALK.c !== c){ TALK = tkFresh(c); }
     var s = TALK.screen, body = '';
     if(s === 'lesson') body = tkLessonHTML(c);
+    else if(s === 'learn') body = tkLearnHTML(c);
     else if(s === 'rev') body = tkRevHTML(c);
     else if(s === 'today') body = tkTodayHTML(c);
     else if(s === 'words') body = tkWordsHTML(c);
@@ -20020,12 +20192,13 @@ const YEONGJAK = {
   /* ---------- 동작 ---------- */
   function tkOpenL(c, key){
     var L = tkKeyParse(key); if(!L) return;
-    TALK.lesson = tkId(L); TALK.screen = 'lesson'; TALK.idx = 0; TALK.fb = null; TALK.hint = ''; TALK.fails = {}; TALK.wq = [];
+    TALK.lesson = tkId(L); TALK.screen = 'lesson'; TALK.idx = 0; TALK.fb = null; TALK.hint = ''; TALK.fails = {}; TALK.wq = []; TALK.learnOpen = undefined;
     set('talk:cur:' + c, tkId(L)); set('talk:day:' + c + ':' + TODAY, tkId(L));
   }
   function tkOpenStage(c, st){
     var L = tkCurL(c); TALK.fb = null; TALK.hint = ''; TALK.fails = {}; TALK.failKey = '';
-    if(st === 'rev'){ TALK.idx = 0; TALK.screen = 'rev'; }
+    if(st === 'learn'){ TALK.screen = 'learn'; TALK.learnOpen = true; }
+    else if(st === 'rev'){ TALK.idx = 0; TALK.screen = 'rev'; }
     else if(st === 'today'){ TALK.idx = tkCoreFirstTodo(c, L); TALK.screen = 'today'; }
     else if(st === 'words'){
       if(tkRecSum(c, L) < 15){ audioNote('단어 게임은 녹음을 먼저 끝내요.'); TALK.screen = 'lesson'; return; }
@@ -20102,6 +20275,29 @@ const YEONGJAK = {
     }
     if(a === 'cont'){ tkContinue(c); TALK.fb = null; render(); window.scrollTo(0, 0); return; }
     if(a === 'open-st'){ tkOpenStage(c, el.getAttribute('data-st')); render(); window.scrollTo(0, 0); return; }
+    if(a === 'learn-play'){
+      var Llp = tkCurL(c), lip = Number(el.getAttribute('data-i')) || 0;
+      var itp = tkCoreItems(c, Llp)[lip]; if(!itp) return;
+      tkLearnPlay(itp, el.getAttribute('data-rate') === 'normal' ? 1.0 : 0.68, el);
+      return;
+    }
+    if(a === 'learn-ok'){
+      var Ll = tkCurL(c);
+      set('talk:learn:' + c + ':' + tkId(Ll), TODAY);
+      TALK.learnOpen = false; TALK.fb = null; TALK.hint = '';
+      stopAudio(); render();
+      try{ var lmic = document.querySelector('#tkToday .tk-rec, #tkToday .tk-fallback, #tkToday [data-talk="record"]'); if(lmic && lmic.scrollIntoView) lmic.scrollIntoView({ block:'center' }); }catch(e){}
+      return;
+    }
+    if(a === 'learn-show'){ TALK.learnOpen = true; render(); window.scrollTo(0, 0); return; }
+    if(a === 'learn-open'){ TALK.screen = 'learn'; TALK.learnOpen = true; stopAudio(); render(); window.scrollTo(0, 0); return; }
+    if(a === 'learn-done'){
+      var Lld = tkCurL(c);
+      set('talk:learn:' + c + ':' + tkId(Lld), TODAY);
+      TALK.learnOpen = false; TALK.fb = null; TALK.hint = ''; TALK.fails = {};
+      TALK.idx = tkCoreFirstTodo(c, Lld); TALK.screen = 'today';
+      stopAudio(); render(); window.scrollTo(0, 0); return;
+    }
     if(a === 'lesson'){ tkCancelRec(); stopAudio(); TALK.screen = 'lesson'; TALK.fb = null; TALK.hint = ''; render(); window.scrollTo(0, 0); return; }
     if(a === 'hint'){ var hi = TALK.screen === 'wrev' ? TALK.wrevIdx : TALK.idx; var hk = (TALK.screen === 'wrev' ? 'wrev-' : 'rev-') + hi + ':' + hi; TALK.hint = (TALK.hint === hk) ? '' : hk; render(); return; }
     if(a === 'record'){ tkDoRecord(c); return; }
@@ -20752,33 +20948,184 @@ const YEONGJAK = {
     if(RST_TMO) clearTimeout(RST_TMO);
     RST_TMO = setTimeout(function(){ el.hidden = true; try{ el.classList.remove('on'); }catch(e){} RST_TMO = 0; }, 2600);
   }
-  function resetModalShow(step){
+  /* ---------- 2026-12-28 — 「기록 지우기」 선택형 안전 삭제 ----------
+     · 한 번에 전체가 지워지던 옛 길을 없앴다.
+     · 기본: 오늘 말하기만 / 오늘 영단어만 / 과목 하나(말하기·영단어·까이유·기타) 골라 지우기.
+     · 전체 기록 지우기는 접힌 영역 안에서 '전체삭제' 네 글자를 직접 입력해야 버튼이 열린다. */
+  var RST_PICK = '';
+  var RST_KIND = {
+    'today-talk': { msg:'오늘 말하기 기록을 지웠어요', tx:'오늘 한 <b>말하기 레슨</b> 기록만 지워요.<br>영단어 · 까이유 · 한국사 · 기타 기록은 그대로 남아요.' },
+    'today-voc':  { msg:'오늘 영단어 기록을 지웠어요', tx:'오늘 한 <b>영단어 게임</b> 기록만 지워요.<br>말하기 · 까이유 · 한국사 · 기타 기록은 그대로 남아요.' },
+    'subj-talk':  { msg:'말하기 기록을 지웠어요',     tx:'<b>말하기 레슨</b> 기록을 모두 지워요 (오늘 한 것 포함).<br>영단어 · 까이유 · 기타 기록은 그대로 남아요.' },
+    'subj-voc':   { msg:'영단어 기록을 지웠어요',     tx:'<b>영단어</b> 기록을 모두 지워요.<br>말하기 · 까이유 · 기타 기록은 그대로 남아요.' },
+    'subj-ca':    { msg:'까이유 기록을 지웠어요',     tx:'<b>까이유</b> 기록과 녹음을 모두 지워요.<br>말하기 · 영단어 · 기타 기록은 그대로 남아요.' },
+    'subj-etc':   { msg:'기타 기록을 지웠어요',       tx:'한국사 · 경제 · 영작 · 국어 · 책 읽기 · 엄마 기록 등 <b>기타 기록</b>을 지워요.<br>말하기 · 영단어 · 까이유 기록은 그대로 남아요.' },
+    'all':        { msg:'전체 기록을 지웠어요',       tx:'정말로 이 기기의 학습 기록을 <b>모두</b> 지울까요?<br>눌러 본 기록, 영단어 · 말하기 · 까이유 · 기타, 녹음까지요.<br><b>되돌릴 수 없어요.</b>' }
+  };
+  function rstLsDel(fn){
+    var ks = [], i, k, n = 0;
+    try{
+      for(i = 0; i < localStorage.length; i++){ k = localStorage.key(i); if(k && fn(k)) ks.push(k); }
+      for(i = 0; i < ks.length; i++){ try{ localStorage.removeItem(ks[i]); n++; }catch(e){} }
+    }catch(e){}
+    return n;
+  }
+  function rstVocUiReset(){
+    try{ VOC_UI = { c:'', sid:'', day:'', mode:'', phase:'', step:0, dayNo:0, words:[], rev:[], i:0, q:null, selL:null, selR:null, pairs:null, pat:null, blocks:null, arc:null, bn:null, wrong:{}, msg:null, wk:null }; }catch(e){}
+  }
+  /* 오늘 말하기 기록만 — 오늘 날짜 열쇠(talk:log/rev/day …TODAY) + 오늘·지금 레슨의 녹음·단어·발표 기록 */
+  function rstTalkTodayDel(){
+    var out = 0, i;
+    for(i = 0; i < 2; i++){
+      var c = i === 0 ? 'first' : 'second';
+      var ids = {}, L0 = tkTodayLesson(c);
+      if(L0) ids[tkId(L0)] = 1;
+      var curId = get('talk:cur:' + c) || '';
+      if(curId) ids[curId] = 1;
+      out += rstLsDel(function(k){
+        if(k.indexOf('talk:log:' + c + ':' + TODAY + ':') === 0) return true;
+        if(k.indexOf('talk:rev:' + c + ':' + TODAY + ':') === 0) return true;
+        if(k === 'talk:day:' + c + ':' + TODAY) return true;
+        if(k.indexOf('talk:rec:' + c + ':') === 0 || k.indexOf('talk:word:' + c + ':') === 0 || k.indexOf('talk:wrong:' + c + ':') === 0){
+          var rest = k.slice(k.indexOf(':' + c + ':') + c.length + 2);
+          for(var id in ids){ if(rest.indexOf(id + ':') === 0 || rest === id) return true; }
+        }
+        for(var id2 in ids){
+          if(k === 'talk:present:' + c + ':' + id2 || k === 'talk:comp:' + c + ':' + id2) return true;
+        }
+        return false;
+      });
+    }
+    TALK = null; TK_SP_MEM = {}; TK_DB_P = null;
+    return out;
+  }
+  /* 오늘 영단어 기록만 — 오늘 완료(days·doneDay)와 오늘 배운 단어 상태를 되돌린다 (다른 날 기록은 그대로) */
+  function rstVocTodayDel(){
+    var raw = get(VOC_KEY), o = null, n = 0, i, j, k;
+    if(raw){ try{ o = JSON.parse(raw); }catch(e){ o = null; } }
+    if(!o || typeof o !== 'object' || !o.kids) return 0;
+    var cks = Object.keys(o.kids);
+    for(i = 0; i < cks.length; i++){
+      var kid = o.kids[cks[i]] || {}, sets = kid.sets || {}, sks = Object.keys(sets);
+      for(j = 0; j < sks.length; j++){
+        var sid = sks[j], b = sets[sid]; if(!b) continue;
+        var vset = vocSet(sid), dayNos = [], wks = [];
+        if(b.doneDay){
+          wks = Object.keys(b.doneDay);
+          for(k = 0; k < wks.length; k++){ if(b.doneDay[wks[k]] === TODAY){ dayNos.push(Number(wks[k])); delete b.doneDay[wks[k]]; n++; } }
+        }
+        if(b.days && b.days[TODAY]){
+          if(b.days[TODAY].day) dayNos.push(Number(b.days[TODAY].day));
+          delete b.days[TODAY]; n++;
+        }
+        if(b.w){
+          var deleted = {};
+          for(k = 0; k < dayNos.length; k++){
+            var chunk = vocChunkAt(vset, dayNos[k]);
+            for(var q = 0; q < chunk.length; q++){
+              if(b.w[chunk[q].w] && !deleted[chunk[q].w]){ delete b.w[chunk[q].w]; deleted[chunk[q].w] = 1; n++; }
+            }
+          }
+          var wks2 = Object.keys(b.w);
+          for(k = 0; k < wks2.length; k++){
+            var st = b.w[wks2[k]];
+            if(st && (st.seen === TODAY || st.at === TODAY) && !deleted[wks2[k]]){ delete b.w[wks2[k]]; n++; }
+          }
+        }
+        if(b.wk){
+          var wkk = Object.keys(b.wk);
+          for(k = 0; k < wkk.length; k++){
+            var wr = b.wk[wkk[k]];
+            if(wr && (wr.at === TODAY || wr.date === TODAY)){ delete b.wk[wkk[k]]; n++; }
+          }
+        }
+      }
+    }
+    if(n) set(VOC_KEY, JSON.stringify(o));
+    VOC_MEM_RAW = null; VOC_MEM_OBJ = null; rstVocUiReset();
+    return n;
+  }
+  function resetScoped(kind){
+    if(kind === 'today-talk'){
+      try{ tkCancelRec(); tkSpRecStop(); stopAudio(); }catch(e){}
+      rstTalkTodayDel();
+      try{ secSet('first', null); secSet('second', null); }catch(e){}
+      return Promise.resolve(1);
+    }
+    if(kind === 'today-voc'){ rstVocTodayDel(); return Promise.resolve(1); }
+    if(kind === 'subj-talk'){
+      try{ tkCancelRec(); tkSpRecStop(); stopAudio(); }catch(e){}
+      rstLsDel(function(k){ return k.indexOf('talk:') === 0; });
+      TALK = null; TK_SP_MEM = {}; TK_DB_P = null;
+      return resetIdbStore('talk-audio', 'sp');
+    }
+    if(kind === 'subj-voc'){
+      rstLsDel(function(k){ return k === VOC_KEY; });
+      VOC_MEM_RAW = null; VOC_MEM_OBJ = null; VOC_PH_MEM = {}; rstVocUiReset();
+      return resetIdbStore('voc-photo', 'ph');
+    }
+    if(kind === 'subj-ca'){
+      try{ stopAudio(); caStopPlayer(); }catch(e){}
+      rstLsDel(function(k){ return k.indexOf('ca:') === 0; });
+      CA_MEM = {}; CA_DONE_VIEW = {}; CA_REDO = {}; CA_PREV = {};
+      return resetIdbStore('caillou-audio', 'rec');
+    }
+    if(kind === 'subj-etc'){
+      rstLsDel(function(k){
+        if(!resetIsAppKey(k)) return false;
+        if(k === VOC_KEY) return false;
+        if(k.indexOf('talk:') === 0) return false;
+        if(k.indexOf('ca:') === 0) return false;
+        return true;
+      });
+      HIST = null; HIST_FLASH = ''; ECON_OPEN = {}; lastTapped = null;
+      KO_UI = { sel:'', wrongD:{}, wrongM:{}, wrongP:{}, wrongN:{}, wrongS:{} };
+      NWP_UI = { date:'', i:0, ok:false, bad:-1, hint:false, justDone:false };
+      NWS = { micBlocked:false, recing:false, rec:null, sayN:0, date:'' };
+      return Promise.resolve(1);
+    }
+    return Promise.resolve(0);
+  }
+  function resetModalShow(){
     var m = document.getElementById('resetModal');
     if(!m) return;
-    var ttl = document.getElementById('rstTitle'), bd = document.getElementById('rstBody');
-    var go = m.querySelector('[data-reset="go"]'), ca = m.querySelector('[data-reset="cancel"]');
-    m.setAttribute('data-step', String(step));
-    if(step === 2){
-      ttl.textContent = '정말 지울까요?';
-      bd.innerHTML = '지운 기록은 되돌릴 수 없어요.<br>이 기기의 학습 기록이 모두 사라져요.';
-      if(go) go.textContent = '네, 지울게요';
-    } else {
-      ttl.textContent = '기록 지우기';
-      bd.innerHTML = '이 기기의 학습 기록을 모두 지워요.<br>눌러 본 기록, 영단어 진도, 영작 답, 녹음까지요.<br><b>되돌릴 수 없어요.</b>';
-      if(go) go.textContent = '지우기';
-    }
-    if(go) go.disabled = false;
-    if(ca) ca.disabled = false;
+    RST_PICK = '';
+    m.setAttribute('data-step', '1');
+    var menu = document.getElementById('rstMenu'), cf = document.getElementById('rstConfirm'), acts = document.getElementById('rstActs');
+    var ai = document.getElementById('rstAllInput'), ag = document.getElementById('rstAllGo'), ad = document.getElementById('rstAll');
+    var bd0 = document.getElementById('rstBody'); if(bd0) bd0.hidden = false;
+    if(menu) menu.hidden = false;
+    if(cf) cf.hidden = true;
+    if(acts) acts.hidden = false;
+    if(ai) ai.value = '';
+    if(ag) ag.disabled = true;
+    if(ad) ad.open = false;
     m.hidden = false;
-    try{ if(ca) ca.focus(); }catch(e){}
+    try{ var c0 = m.querySelector('#rstActs [data-reset="cancel"]'); if(c0) c0.focus(); }catch(e){}
   }
   function resetModalHide(){
     var m = document.getElementById('resetModal');
     if(!m || m.hidden) return;
-    m.hidden = true; m.setAttribute('data-step', '0');
+    m.hidden = true; m.setAttribute('data-step', '0'); RST_PICK = '';
+  }
+  function resetConfirmShow(kind){
+    var meta = RST_KIND[kind]; if(!meta) return;
+    RST_PICK = kind;
+    var m = document.getElementById('resetModal'); if(!m) return;
+    m.setAttribute('data-step', '2');
+    var menu = document.getElementById('rstMenu'), cf = document.getElementById('rstConfirm'), acts = document.getElementById('rstActs');
+    var bd1 = document.getElementById('rstBody'); if(bd1) bd1.hidden = true;
+    if(menu) menu.hidden = true;
+    if(acts) acts.hidden = true;
+    if(cf) cf.hidden = false;
+    var tx = document.getElementById('rstConfirmTx'); if(tx) tx.innerHTML = meta.tx;
+    var go = document.getElementById('rstConfirmGo');
+    if(go){ go.textContent = (kind === 'all') ? '네, 모두 지울게요' : '지우기'; go.disabled = false; }
+    try{ var cb = m.querySelector('#rstConfirm [data-reset="back"]'); if(cb) cb.focus(); }catch(e){}
   }
   function resetRun(){
     if(RST_BUSY) return;
+    var kind = RST_PICK; if(!kind) return;
     RST_BUSY = true;
     var m = document.getElementById('resetModal');
     var btns = m ? m.querySelectorAll('.rst-btn') : [], i;
@@ -20787,23 +21134,43 @@ const YEONGJAK = {
       RST_BUSY = false;
       resetModalHide();
       try{ render(); window.scrollTo(0,0); }catch(e){}
-      resetToastShow('기록을 지웠어요');
+      resetToastShow((RST_KIND[kind] || {}).msg || '기록을 지웠어요');
     }
-    resetAllData().then(fin, fin);
+    var p;
+    if(kind === 'all'){
+      try{ stopAudio(); caStopPlayer(); }catch(e){}
+      try{ tkCancelRec(); tkSpRecStop(); }catch(e){}
+      p = resetAllData();
+    } else {
+      try{ stopAudio(); }catch(e){}
+      p = resetScoped(kind);
+    }
+    Promise.resolve(p).then(fin, fin);
   }
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if(t && t.id === 'rstAllInput'){
+      var g = document.getElementById('rstAllGo');
+      if(g) g.disabled = (String(t.value || '').trim() !== '전체삭제');
+    }
+  });
   document.addEventListener('click', function(ev){
     var t = ev.target;
     var rb = t && t.closest && t.closest('[data-reset]');
     if(rb){
       var act = rb.getAttribute('data-reset');
-      if(act === 'open'){ resetModalShow(1); return; }
+      if(act === 'open'){ resetModalShow(); return; }
       if(act === 'cancel'){ resetModalHide(); return; }
-      if(act === 'go'){
-        var m = document.getElementById('resetModal');
-        if(m && m.getAttribute('data-step') === '2'){ resetRun(); }
-        else { try{ stopAudio(); }catch(e){} resetModalShow(2); }
-        return;
+      if(act === 'back'){ resetModalShow(); return; }
+      if(act === 'pick'){ resetConfirmShow(rb.getAttribute('data-kind') || ''); return; }
+      if(act === 'all'){
+        var inp = document.getElementById('rstAllInput');
+        var okAll = !!(inp && String(inp.value || '').trim() === '전체삭제');
+        var gag = document.getElementById('rstAllGo');
+        if(!okAll){ if(gag) gag.disabled = true; return; }
+        resetConfirmShow('all'); return;
       }
+      if(act === 'go'){ resetRun(); return; }
     }
     if(t && t.id === 'resetModal'){ resetModalHide(); }
     if(t && t.id === 'lockConfirm'){ var lkm = document.getElementById('lockConfirm'); if(lkm) lkm.hidden = true; CONFIRM_TO = ''; }
