@@ -19205,7 +19205,7 @@ const YEONGJAK = {
   /* ---------- 녹음 + 음성인식(안 되면 목소리 크기) ---------- */
   var tkRecSession = 0, tkRecLive = null, tkRecBroken = false, tkRecogFails = 0, tkQuickNoSpeech = 0;
   var tkVoiceStream = null, tkVoiceMr = null, tkVoiceCtx = null, tkVoiceTimer = null;
-  var TK_MIC_MSG = '마이크를 쓸 수 없어요. 태블릿에 받은 「10분 루틴」 파일(10분-루틴-선우연우.html)을 크롬으로 열어서 눌러 주세요.';
+  var TK_MIC_MSG = '마이크를 쓸 수 없어요. 크롬 주소창 왼쪽 자물쇠(또는 ⓘ) → 권한 → 마이크를 「허용」으로 바꾸고 다시 눌러 주세요. 급하면 아래 소리 내어 3번 따라 읽기로 해도 돼요.';
   function tkSpeechCtor(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
   function tkCancelRec(){
     tkRecSession++;
@@ -19222,11 +19222,19 @@ const YEONGJAK = {
   function tkMicAvail(){
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   }
+  /* 2026-12-28 — 안드로이드 크롬은 음성인식을 부르면 허락 창도, 시작/오류 신호도 없이 멈출 때가 많다 */
+  function tkIsAndroid(){
+    try{ return /Android/i.test(String(navigator.userAgent || '')); }catch(e){ return false; }
+  }
+  function tkVolMsNeed(expected){
+    var wc = String(expected || '').split(/\s+/).filter(Boolean).length;
+    return Math.min(3000, Math.max(800, wc * 180));
+  }
   /* 🗣️ 마이크가 막혔을 때: 소리 내어 3번 따라 읽고 → 완료 누르기 (tkPass 로 진도 반영) */
   function tkRead3(c){
     if(!TALK) return;
     var s = TALK.screen;
-    if(s !== 'rev' && s !== 'today' && s !== 'present') return;
+    if(s !== 'rev' && s !== 'today' && s !== 'present' && s !== 'wrev') return;
     var exp = tkExpectedNow(c); if(!exp) return;
     TALK.readN = (TALK.readN || 0) + 1;
     if(TALK.readN < 3){
@@ -19240,6 +19248,7 @@ const YEONGJAK = {
     if(s === 'rev') TALK.recCtx = {kind:'rev', idx:TALK.idx, L:L};
     else if(s === 'today') TALK.recCtx = {kind:'core', idx:TALK.idx, L:L};
     else if(s === 'present') TALK.recCtx = {kind:'present', L:L};
+    else if(s === 'wrev') TALK.recCtx = {kind:'wrev', n:TALK.wrevIdx, weekKey:tkWeekKeyNow()};
     if(TALK.recCtx) tkPass({voiceOnly:true, readAloud:true, heard:'', missedWords:[]});
   }
   function tkRecord(expected, ctx, failKey){
@@ -19247,7 +19256,9 @@ const YEONGJAK = {
     if(!tkMicAvail()){ TALK.micBlocked = true; TALK.fb = {type:'bad', html:'이 화면에서는 마이크가 안 열려요. 대신 <b>소리 내어 3번 따라 읽고 완료</b>로 이어 가요.'}; render(); return; }
     stopAudio();
     TALK.recCtx = ctx; TALK.failKey = failKey; TALK.fb = null; TALK.voiceUrl = null;
-    if(tkRecBroken || !tkSpeechCtor()){ tkVoiceCheck(expected, ctx, failKey, ''); return; }
+    /* 2026-12-28 — 안드로이드 크롬은 음성인식을 불러도 마이크 허락 창을 안 띄우고 아무 신호 없이 멈춘다.
+       그래서 안드로이드에서는 처음부터 녹음 + 목소리 크기 경로(tkVoiceCheck)로 간다. */
+    if(tkRecBroken || !tkSpeechCtor() || tkIsAndroid()){ tkVoiceCheck(expected, ctx, failKey, ''); return; }
     var session = ++tkRecSession;
     TALK.listening = true; TALK.recPhase = 'readying';
     render();
@@ -19255,10 +19266,19 @@ const YEONGJAK = {
     var rec; try{ rec = new (tkSpeechCtor())(); }catch(e){ TALK.listening = false; TALK.recPhase = null; tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); return; }
     tkRecLive = rec;
     rec.lang = 'en-US'; rec.maxAlternatives = 5; rec.interimResults = true; rec.continuous = false;
+    var started = false, guard = null;
     var timeout = setTimeout(function(){ try{ rec.stop(); }catch(e){} }, 20000);
     function alive(){ return session === tkRecSession && !done; }
-    function cue(){ if(alive() && TALK && TALK.recPhase === 'readying'){ TALK.recPhase = 'speaking'; render(); } }
+    function cue(){ started = true; if(guard){ clearTimeout(guard); guard = null; } if(alive() && TALK && TALK.recPhase === 'readying'){ TALK.recPhase = 'speaking'; render(); } }
     rec.onstart = cue; rec.onaudiostart = cue;
+    /* 2026-12-28 — 5초 안에 시작 신호(onstart)가 없으면 음성인식이 멈춘 것으로 보고 녹음 + 목소리 크기 경로로 바꾼다 */
+    guard = setTimeout(function(){
+      guard = null;
+      if(done || started || session !== tkRecSession) return;
+      err = 'start-timeout';
+      try{ rec.abort(); }catch(e){}
+      try{ if(typeof rec.onend === 'function') rec.onend(); }catch(e){}
+    }, 5000);
     rec.onresult = function(ev){
       for(var i = 0; i < ev.results.length; i++) for(var j = 0; j < ev.results[i].length; j++){
         if(ev.results[i].isFinal) fin.push(ev.results[i][j].transcript); else inter.push(ev.results[i][j].transcript);
@@ -19266,13 +19286,13 @@ const YEONGJAK = {
     };
     rec.onerror = function(ev){ err = ev.error || 'error'; };
     rec.onend = function(){
-      clearTimeout(timeout); if(!alive()) return; done = true; tkRecLive = null;
+      clearTimeout(timeout); if(guard){ clearTimeout(guard); guard = null; } if(!alive()) return; done = true; tkRecLive = null;
       if(!TALK) return;
       TALK.listening = false; TALK.recPhase = null;
       var cand = fin.length ? fin : inter;
       if(cand.length){ tkRecogFails = 0; tkQuickNoSpeech = 0; var v = tkCheckSpeech(expected, cand); if(v.passed) tkPass(v); else tkFail(v, null, 'not-passed'); return; }
       var elapsed = Date.now() - startedAt;
-      var svc = ['service-not-allowed','language-not-supported','audio-capture','not-allowed'].indexOf(err) >= 0;
+      var svc = ['service-not-allowed','language-not-supported','audio-capture','not-allowed','start-timeout'].indexOf(err) >= 0;
       if(err === 'network'){ tkRecogFails++; svc = tkRecogFails >= 2; }
       if(!svc && (err === 'no-speech' || !err) && elapsed < 3000){ tkQuickNoSpeech++; if(tkQuickNoSpeech >= 2) svc = true; }
       if(svc){ tkRecBroken = true; tkVoiceCheck(expected, ctx, failKey, '이 브라우저에서는 음성인식이 안 돼요. 한 번 더 말하면 목소리 크기로 확인할게요.'); return; }
@@ -19284,51 +19304,104 @@ const YEONGJAK = {
   function tkVoiceCheck(expected, ctx, failKey, notice){
     var session = ++tkRecSession;
     TALK.listening = true; TALK.recPhase = 'readying';
-    TALK.fb = notice ? {type:'bad', html:notice} : null; TALK.voiceUrl = null;
-    render();
-    var wc = String(expected).split(/\s+/).filter(Boolean).length;
-    var needMs = Math.min(3000, Math.max(800, wc * 180));
-    var chunks = [], analyser = null, finished = false, voiceMs = 0, lastTick = 0, lastVoice = 0, t0 = 0, buf = null;
-    function cleanup(){
-      if(tkVoiceTimer){ clearInterval(tkVoiceTimer); tkVoiceTimer = null; }
-      if(tkVoiceMr && tkVoiceMr.state !== 'inactive'){ try{ tkVoiceMr.stop(); }catch(e){} }
-      tkVoiceMr = null;
+    TALK.fb = notice ? {type:'good', html:notice} : null; TALK.voiceUrl = null;
+    var wc = String(expected || '').split(/\s+/).filter(Boolean).length;
+    var needMs = tkVolMsNeed(expected);
+    var chunks = [], analyser = null, finished = false, voiceMs = 0, lastTick = 0, lastVoice = 0, t0 = 0, buf = null, mr = null;
+    function stopTracks(){
       if(tkVoiceStream){ try{ tkVoiceStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} tkVoiceStream = null; }
       if(tkVoiceCtx && tkVoiceCtx.close){ try{ var p = tkVoiceCtx.close(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
       tkVoiceCtx = null;
     }
+    function cleanup(){
+      if(tkVoiceTimer){ clearInterval(tkVoiceTimer); tkVoiceTimer = null; }
+      if(tkVoiceMr && tkVoiceMr.state !== 'inactive'){ try{ tkVoiceMr.stop(); }catch(e){} }
+      tkVoiceMr = null;
+      stopTracks();
+    }
+    function conclude(cancelled){
+      if(session !== tkRecSession || !TALK) return;
+      var url = null;
+      if(chunks.length){ try{ url = URL.createObjectURL(new Blob(chunks, {type: chunks[0].type || 'audio/webm'})); }catch(e){} }
+      TALK.voiceUrl = url;
+      if(cancelled){ render(); return; }
+      if(voiceMs >= needMs) tkPass({voiceOnly:true, heard:'', missedWords:[]});
+      else tkFail(null, null, voiceMs > 0 ? 'voice-too-quiet' : 'no-speech');
+    }
     function finish(cancelled){
       if(finished) return; finished = true;
-      cleanup();
-      if(session !== tkRecSession) return;
+      if(tkVoiceTimer){ clearInterval(tkVoiceTimer); tkVoiceTimer = null; }
       if(!TALK) return;
       TALK.listening = false; TALK.recPhase = null;
-      setTimeout(function(){
-        if(session !== tkRecSession || !TALK) return;
-        var url = null;
-        if(chunks.length){ try{ url = URL.createObjectURL(new Blob(chunks, {type: chunks[0].type || 'audio/webm'})); }catch(e){} }
-        TALK.voiceUrl = url;
-        if(cancelled){ render(); return; }
-        if(voiceMs >= needMs) tkPass({voiceOnly:true, heard:'', missedWords:[]});
-        else tkFail(null, 'voice-too-quiet');
-      }, 300);
+      var rec = mr || tkVoiceMr; tkVoiceMr = null;
+      var waited = false;
+      /* 2026-12-28 — 녹음기.stop() 다음에 바로 트랙을 끄면 마지막 조각(dataavailable)이 날아갈 수 있어
+         onstop(또는 0.9초 뒤)까지 기다렸다가 트랙을 끄고 결과를 낸다. */
+      function afterStop(){
+        if(waited) return; waited = true;
+        if(session === tkRecSession) stopTracks();
+        if(session !== tkRecSession) return;
+        setTimeout(function(){ conclude(cancelled); }, 60);
+      }
+      if(rec && rec.state !== 'inactive'){
+        try{ rec.onstop = afterStop; rec.stop(); }catch(e){ afterStop(); }
+        setTimeout(afterStop, 900);
+      } else { afterStop(); }
     }
     TALK.voiceStop = function(cancelled){ finish(cancelled); };
+    render();
     if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
-      finished = true; TALK.listening = false; TALK.recPhase = null; tkFail(null, 'mic-denied'); return;
+      finished = true; TALK.listening = false; TALK.recPhase = null; tkFail(null, null, 'mic-denied'); return;
     }
-    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}})
-      .catch(function(){ return navigator.mediaDevices.getUserMedia({audio:true}); })
+    function askMic(cons){
+      try{ return navigator.mediaDevices.getUserMedia(cons); }catch(e){ return Promise.reject(e); }
+    }
+    function micReason(e){
+      var n = (e && (e.name || e.error)) || '';
+      if(n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError') return 'mic-denied';
+      if(n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return 'no-mic';
+      if(n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return 'mic-busy';
+      return 'mic-error';
+    }
+    var soft = {audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}};
+    askMic(soft)
+      .catch(function(e){
+        var r = micReason(e); if(r === 'mic-denied' || r === 'no-mic') throw e;   /* 허락 거부면 다시 물어도 소용없다 */
+        return askMic({audio:true});
+      })
       .then(function(st){
         if(session !== tkRecSession){ try{ st.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} return; }
         tkVoiceStream = st;
-        try{ tkVoiceMr = new MediaRecorder(st); tkVoiceMr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); }; tkVoiceMr.start(); }catch(e){}
+        var mime = '';
+        try{
+          if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+            var cands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+            for(var mi = 0; mi < cands.length; mi++){ if(MediaRecorder.isTypeSupported(cands[mi])){ mime = cands[mi]; break; } }
+          }
+        }catch(e){}
+        try{
+          mr = mime ? new MediaRecorder(st, {mimeType: mime}) : new MediaRecorder(st);
+        }catch(e){ try{ mr = new MediaRecorder(st); }catch(e2){ mr = null; } }
+        if(mr){
+          try{
+            mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+            mr.start();
+            tkVoiceMr = mr;
+          }catch(e){ mr = null; tkVoiceMr = null; }
+        }
+        if(!mr){
+          finished = true; TALK.listening = false; TALK.recPhase = null;
+          stopTracks();
+          tkFail(null, null, 'mic-error');
+          return;
+        }
         try{
           var AC = window.AudioContext || window.webkitAudioContext;
           tkVoiceCtx = new AC();
+          if(tkVoiceCtx.state === 'suspended' && tkVoiceCtx.resume){ try{ var pr2 = tkVoiceCtx.resume(); if(pr2 && pr2.catch) pr2.catch(function(){}); }catch(e){} }
           var src = tkVoiceCtx.createMediaStreamSource(st);
           analyser = tkVoiceCtx.createAnalyser(); analyser.fftSize = 2048; src.connect(analyser);
-        }catch(e){}
+        }catch(e){ analyser = null; }
         if(!TALK) return;
         TALK.recPhase = 'voice'; render();
         t0 = Date.now(); lastTick = t0; lastVoice = t0;
@@ -19338,18 +19411,21 @@ const YEONGJAK = {
           var now = Date.now(), dt = now - lastTick; lastTick = now;
           var rms = 0;
           if(analyser){ analyser.getFloatTimeDomainData(buf); var s = 0, i; for(i = 0; i < buf.length; i++) s += buf[i] * buf[i]; rms = Math.sqrt(s / buf.length); }
-          if(rms >= 0.028){ voiceMs += dt; lastVoice = now; }
+          if(rms >= 0.02){ voiceMs += dt; lastVoice = now; }
           if((voiceMs >= needMs && now - lastVoice >= 1300) || now - t0 >= 20000) finish(false);
         }, 100);
       })
-      .catch(function(){
+      .catch(function(e){
         if(session !== tkRecSession) return;
         finished = true; if(TALK){ TALK.listening = false; TALK.recPhase = null; }
-        tkFail(null, 'mic-denied');
+        tkFail(null, null, micReason(e));
       });
   }
   function tkFailMsg(verdict, reason){
     if(reason === 'mic-denied' || reason === 'not-allowed' || reason === 'service-not-allowed') return TK_MIC_MSG;
+    if(reason === 'no-mic') return '이 기기에서 마이크를 찾지 못했어요. 마이크가 꽂혀 있는지 보고, 아래 「소리 내어 3번 따라 읽기」로 해도 돼요.';
+    if(reason === 'mic-busy') return '다른 앱이 마이크를 쓰고 있어요. 다른 앱을 닫고 다시 눌러 주세요.';
+    if(reason === 'mic-error') return '녹음을 시작하지 못했어요. 한 번 더 눌러 보고, 그래도 안 되면 아래 「소리 내어 3번 따라 읽기」로 해요.';
     if(reason === 'unsupported') return '이 브라우저에서는 음성인식이 안 돼요. 크롬 브라우저로 열어 주세요.';
     if(reason === 'network') return '음성인식이 인터넷에 연결되지 않았어요. 와이파이를 확인하고 다시 말해 봐요.';
     if(reason === 'audio-capture') return '마이크를 다른 앱이 쓰고 있어요. 다른 앱을 닫고 다시 말해 봐요.';
@@ -19403,12 +19479,16 @@ const YEONGJAK = {
   }
   function tkFail(verdict, url, reason){
     if(!TALK) return;
+    /* 2026-12-28 — 예전 호출 3곳이 tkFail(null, 'mic-denied') 처럼 인자를 두 개로 넘겨서
+       이유가 사라지고 'mic-denied' 가 녹음 주소로 들어갔다. 두 개로 와도 제대로 받는다. */
+    if(reason === undefined && typeof url === 'string' && url.indexOf('blob:') !== 0){ reason = url; url = null; }
     var key = TALK.failKey || '';
     TALK.fails[key] = (TALK.fails[key] || 0) + 1;
     TALK.listening = false; TALK.recPhase = null;
-    if(reason === 'mic-denied' || reason === 'not-allowed' || reason === 'service-not-allowed' || reason === 'unsupported'){
+    if(url && typeof url === 'string') TALK.voiceUrl = url;
+    if(reason === 'mic-denied' || reason === 'not-allowed' || reason === 'service-not-allowed' || reason === 'unsupported' || reason === 'no-mic' || reason === 'mic-error'){
       TALK.micBlocked = true;
-      TALK.fb = {type:'bad', html:'이 화면에서는 마이크가 안 열려요. 괜찮아요 — 대신 <b>소리 내어 3번 따라 읽고 → 완료</b>로 이어 가요.'};
+      TALK.fb = {type:'bad', html:'<b>' + tkFailMsg(verdict, reason) + '</b><br>괜찮아요 — 대신 <b>소리 내어 3번 따라 읽고 → 완료</b>로 이어 가요.'};
     } else {
       TALK.fb = {type:'bad', html: tkFailMsg(verdict, reason), heard: verdict ? verdict.heard : '', missed: verdict ? verdict.missedWords : []};
     }
@@ -19435,10 +19515,12 @@ const YEONGJAK = {
       var rn = TALK.readN || 0;
       return fb + voice +
         '<div class="tk-fallback" id="tkFallback">'
-        + '<p>이 화면에서는 마이크가 안 열려요. 괜찮아요 — 문장을 <b>소리 내어 3번 따라 읽고</b> 완료를 누르면 돼요. (녹음은 크롬에서 열어 주세요.)</p>'
+        + '<p>마이크를 못 써도 괜찮아요 — 문장을 <b>소리 내어 3번 따라 읽고</b> 완료를 누르면 돼요.</p>'
         + '<button type="button" class="tk-read3" data-talk="read3">'
         +   (rn > 0 ? '🗣️ 소리 내어 ' + rn + '번 읽었어요 — ' + (rn + 1) + '번째 읽기 (' + rn + '/3)' : '🗣️ 소리 내어 3번 따라 읽고 → 완료 누르기 (0/3)')
-        + '</button></div>' + parent;
+        + '</button>'
+        + (tkMicAvail() ? '<div class="tk-mid"><button type="button" class="tk-listen" data-talk="mic-retry">🔄 마이크 다시 켜 보기</button></div>' : '')
+        + '</div>' + parent;
     }
     var dis = (TALK.listening && TALK.recPhase !== 'voice') ? ' disabled' : '';
     return fb + voice +
@@ -20189,6 +20271,7 @@ const YEONGJAK = {
     if(a === 'hint'){ var hi = TALK.screen === 'wrev' ? TALK.wrevIdx : TALK.idx; var hk = (TALK.screen === 'wrev' ? 'wrev-' : 'rev-') + hi + ':' + hi; TALK.hint = (TALK.hint === hk) ? '' : hk; render(); return; }
     if(a === 'record'){ tkDoRecord(c); return; }
     if(a === 'read3'){ tkRead3(c); return; }
+    if(a === 'mic-retry'){ TALK.micBlocked = false; TALK.fails = {}; TALK.fb = null; TALK.readN = 0; TALK.listening = false; TALK.recPhase = null; tkRecBroken = false; tkRecogFails = 0; tkQuickNoSpeech = 0; render(); return; }
     if(a === 'sp-read3'){ tkSpRead3(c); return; }
     if(a === 'parent-ok'){ tkParentOk(c); return; }
     if(a === 'play-voice'){ if(TALK.voiceUrl){ stopAudio(); try{ var au = new Audio(TALK.voiceUrl); au.play(); }catch(e){} } return; }

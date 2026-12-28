@@ -48,6 +48,45 @@
   .vid-wr .ko{margin:0 0 12px;font-size:17px;font-weight:600;color:#5a6470}
   .vid-wr .ko:last-child{margin-bottom:0}
 
+  /* ---- 기적의 영어문장 ---- */
+  .k.yj{background:rgba(95,151,214,.18);color:#1d4a7e}
+  .yj-t{margin:2px 0 12px;font-size:clamp(22px,5.6vw,30px);font-weight:800;letter-spacing:-.3px;word-break:keep-all;line-height:1.25}
+  .yj-box{border-radius:16px;padding:12px 14px 12px;margin:0 0 12px}
+  .yj-rule{background:#eef5fd;border:1.5px solid #b7cde2}
+  .yj-rule .yj-h{font-size:14px;font-weight:800;color:#1d4a7e;margin-bottom:4px}
+  .yj-rule ul{margin:0;padding:0 0 0 18px}
+  .yj-rule li{font-size:clamp(19px,4.4vw,24px);font-weight:800;color:#14314f;line-height:1.5;word-break:keep-all}
+  .yj-desc{margin:0 0 14px}
+  .yj-desc p{margin:0 0 4px;font-size:clamp(17px,4vw,20px);font-weight:600;color:#3c4753;line-height:1.55;word-break:keep-all}
+  .yj-h2{margin:16px 2px 8px;font-size:18px;font-weight:800;color:#1e2226}
+  .yj-h2 small{margin-left:4px;font-size:13px;font-weight:600;color:#8a8074}
+  .yj-words{display:flex;flex-direction:column;gap:8px}
+  .yj-wrow{display:flex;align-items:flex-start;gap:8px}
+  .yj-wlab{flex:0 0 auto;margin-top:3px;padding:4px 9px;border-radius:999px;background:#2f5d8a;color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+  .yj-wchips{display:flex;flex-wrap:wrap;gap:6px}
+  .yj-word{appearance:none;border:1.5px solid #c3d0dd;background:#fff;border-radius:14px;padding:6px 10px 5px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;min-height:50px}
+  .yj-word b{font-size:19px;font-weight:800;color:#14314f}
+  .yj-word span{font-size:13px;font-weight:600;color:#6b7684}
+  .yj-word:active{transform:scale(.97);background:#eef5fd}
+  .yj-sents{display:flex;flex-direction:column;gap:8px}
+  .yj-sent{appearance:none;width:100%;text-align:left;border:1.5px solid #c3d0dd;background:#fff;border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.05)}
+  .yj-sent:active{transform:translateY(1px);background:#f3f8ff}
+  .yj-no{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2f5d8a;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .yj-sent-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+  .yj-ko{font-size:16px;font-weight:700;color:#44505e}
+  .yj-en{font-size:clamp(22px,5vw,27px);font-weight:800;color:#1e2226;letter-spacing:-.2px;word-break:break-word}
+  .yj-play{flex:0 0 auto;font-size:22px}
+  .yj-super{background:#e9f6ef;border:1.5px solid #a9d6bd}
+  .yj-super .yj-h{font-size:15px;font-weight:800;color:#1f6e4a;margin-bottom:4px}
+  .yj-super ol{margin:0 0 8px;padding-left:22px}
+  .yj-super li{font-size:17px;font-weight:600;color:#2c4636;line-height:1.5;word-break:keep-all}
+  .yj-answer{appearance:none;display:block;width:100%;border:0;border-radius:14px;background:#1f6e4a;color:#fff;padding:12px 14px;font:inherit;font-size:clamp(21px,4.8vw,26px);font-weight:800;letter-spacing:-.2px;cursor:pointer;text-align:left;word-break:break-word}
+  .yj-answer:active{transform:scale(.99);filter:brightness(.95)}
+  .yj-swords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .yj-sw{background:#fff;border:1px solid #a9d6bd;border-radius:10px;padding:3px 8px;font-size:14px;font-weight:600;color:#3c4753}
+  .yj-sw b{color:#1e2226;font-size:15px}
+  .yj-note{margin:10px 2px 0;min-height:20px;font-size:14px;font-weight:600;color:#8a8074}
+
   /* ---- 안내 ---- */
   .msg{margin:0 0 10px;font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.2px}
   .msg+p{margin:0;font-size:17px;color:#5a6470;word-break:keep-all}
@@ -68,9 +107,13 @@
 /* 2026-12-26 — QR 전용 재생 페이지 (종이 QR을 찍으면 그날 필요한 소리·영상 하나만 크게 뜬다)
    주소 규칙:  qr.html?t=pat&id=A8   (말하기 패턴 소리 · A1~M21 73개)
               qr.html?t=vid&id=1    (우리 원리 영상 1~5편)
+              qr.html?t=yj&id=s1a   (기적의 영어문장 설명 · s1a·s1b·s1c·s1d·s2a·s2b)
    자산은 기존 저장소 파일을 그대로 불러 쓴다: audio/PAT.js · videos/v0*.js (중복 업로드 없음) */
 var QR_PAT = {"A1":{"en":"Hello, I'm Jinu.","ko":"안녕, 나는 지누야.","tag":"be동사 현재(1인칭) · 자기소개"},"A2":{"en":"What's this? It's a ball.","ko":"이게 뭐야? 공이야.","tag":"What's / It's (be동사 의문·대답)"},"A3":{"en":"Sit down, please.","ko":"앉으세요.","tag":"명령문 + please"},"A4":{"en":"How many apples? Two.","ko":"사과가 몇 개야? 두 개.","tag":"How many + 복수명사"},"A5":{"en":"I like apples. Do you like pizza?","ko":"나는 사과를 좋아해. 피자 좋아해?","tag":"일반동사 like · Do 의문문"},"A6":{"en":"I have a pencil. Do you have a ruler?","ko":"나는 연필이 있어. 자 있어?","tag":"have 소유 · Do you have"},"A7":{"en":"What color is it? It's blue.","ko":"무슨 색이야? 파란색이야.","tag":"의문사 what + be동사"},"A8":{"en":"Wow, it's very tall.","ko":"와, 정말 크다.","tag":"It's + 형용사(묘사)"},"A9":{"en":"Can you swim? Yes, I can.","ko":"수영할 수 있어? 응.","tag":"조동사 can(능력)"},"A10":{"en":"Who is she? She's my mom.","ko":"그녀는 누구야? 우리 엄마야.","tag":"Who is · 소유격 my"},"A11":{"en":"I'm happy. Are you happy?","ko":"나는 행복해. 너는 행복해?","tag":"be동사 + 감정 형용사"},"A12":{"en":"How old are you? I'm ten years old.","ko":"몇 살이야? 열 살이야.","tag":"How old + be동사"},"A13":{"en":"How's the weather? It's sunny.","ko":"날씨 어때? 화창해.","tag":"How's + 날씨 it"},"A14":{"en":"Don't run, please.","ko":"뛰지 마세요.","tag":"부정 명령문 Don't"},"A15":{"en":"Let's play soccer.","ko":"축구하자.","tag":"Let's + 동사원형(제안)"},"A16":{"en":"This is my sister.","ko":"이쪽은 내 여동생이야.","tag":"This is + 소개"},"A17":{"en":"What time is it? It's seven.","ko":"몇 시야? 일곱 시야.","tag":"시간 묻기 · 비인칭 it"},"A18":{"en":"He is a firefighter.","ko":"그는 소방관이야.","tag":"be동사 + 직업(a/an)"},"A19":{"en":"Is this your bag? Yes, it's mine.","ko":"이거 네 가방이야? 응, 내 거야.","tag":"소유대명사 mine · Is this"},"A20":{"en":"What day is it? It's Wednesday.","ko":"무슨 요일이야? 수요일이야.","tag":"요일 · It's + 명사"},"A21":{"en":"It's on the desk.","ko":"책상 위에 있어.","tag":"전치사 on/under/in(위치)"},"A22":{"en":"What are you doing? I'm cooking.","ko":"뭐 하고 있어? 요리하고 있어.","tag":"현재진행 be + -ing"},"A23":{"en":"What do you want? I want a T-shirt.","ko":"뭐 원해? 티셔츠 원해.","tag":"want + 명사 · What do you want"},"A24":{"en":"Can I come in? Sure.","ko":"들어가도 돼? 그래.","tag":"조동사 can(허락) Can I ~"},"B1":{"en":"Where are you from? I'm from Korea.","ko":"어디 출신이야? 한국이야.","tag":"의문사 where + be동사"},"B2":{"en":"Where are you? I'm in the living room.","ko":"어디야? 거실에 있어.","tag":"장소 전치사 in + 방 이름"},"B3":{"en":"What do you do on Saturdays? I play soccer.","ko":"토요일마다 뭐 해? 축구해.","tag":"습관 현재시제 · on + 요일s"},"B4":{"en":"Can I feed the parrot? Sure, you can.","ko":"앵무새에게 먹이 줘도 돼? 그래.","tag":"허락 요청 Can I ~"},"B5":{"en":"Whose sock is this? It's mine.","ko":"이거 누구 양말이야? 내 거야.","tag":"소유격 의문사 whose"},"B6":{"en":"What's your favorite subject? Music.","ko":"가장 좋아하는 과목이 뭐야? 음악.","tag":"favorite + 명사"},"B7":{"en":"What time do you get up? I get up at seven.","ko":"몇 시에 일어나? 일곱 시에 일어나.","tag":"What time do you + at + 시각"},"B8":{"en":"What will you do this summer? I'll go to Jeju.","ko":"이번 여름에 뭐 할 거야? 제주에 갈 거야.","tag":"조동사 will(미래)"},"B9":{"en":"What are you going to do tomorrow? I'm going to exercise.","ko":"내일 뭐 할 거야? 운동할 거야.","tag":"be going to(계획)"},"B10":{"en":"How much are these shoes? They're 30 dollars.","ko":"이 신발 얼마야? 30달러야.","tag":"How much + be동사 · 복수대명사"},"B11":{"en":"What would you like? I'd like a steak, please.","ko":"뭐 드시겠어요? 스테이크로 주세요.","tag":"I'd like(주문)"},"B12":{"en":"Where is the library? It's next to the bank.","ko":"도서관이 어디야? 은행 옆이야.","tag":"장소 묻기 · next to/behind"},"B13":{"en":"What does he look like? He has short hair.","ko":"그는 어떻게 생겼어? 짧은 머리야.","tag":"What does ~ look like · have + 외모"},"B14":{"en":"He's listening to music.","ko":"그는 음악을 듣고 있어.","tag":"현재진행형(3인칭)"},"B15":{"en":"What did you do yesterday? I went to the museum.","ko":"어제 뭐 했어? 박물관에 갔어.","tag":"과거시제(불규칙 went)"},"B16":{"en":"How was your vacation? It was great.","ko":"방학 어땠어? 좋았어.","tag":"과거 be동사 was/were"},"B17":{"en":"What's wrong? I have a cold.","ko":"왜 그래? 감기에 걸렸어.","tag":"What's wrong · have + 병명"},"B18":{"en":"How often do you exercise? Three times a week.","ko":"운동 얼마나 자주 해? 일주일에 세 번.","tag":"How often + 빈도 표현"},"B19":{"en":"I'm taller than you.","ko":"나는 너보다 키가 커.","tag":"비교급 -er + than"},"B20":{"en":"Your ice cream is bigger than mine.","ko":"네 아이스크림이 내 것보다 커.","tag":"비교급 + 소유대명사"},"B21":{"en":"What do you think? I think it's fun.","ko":"어떻게 생각해? 재미있을 것 같아.","tag":"의견 묻기 · I think (that)"},"B22":{"en":"Who painted the picture?","ko":"누가 이 그림을 그렸어?","tag":"Who + 과거동사"},"B23":{"en":"We should save the Earth.","ko":"우리는 지구를 지켜야 해.","tag":"조동사 should(의무·당위)"},"B24":{"en":"You should wear a helmet.","ko":"헬멧을 써야 해.","tag":"should + 동사원형(조언)"},"B25":{"en":"When is the school festival? It's on May 5.","ko":"학교 축제가 언제야? 5월 5일이야.","tag":"When is + 날짜 · 전치사 on"},"B26":{"en":"What do you want to be? I want to be a painter.","ko":"장래 뭐가 되고 싶어? 화가가 되고 싶어.","tag":"want to be(희망)"},"B27":{"en":"How can I get to the museum? Go straight and turn left.","ko":"박물관에 어떻게 가? 곧장 가서 왼쪽으로 돌아.","tag":"길 안내 · 명령문 연결"},"B28":{"en":"Why are you happy? Because it's my birthday.","ko":"왜 행복해? 내 생일이니까.","tag":"Why 의문문 · because"},"M1":{"en":"I'm a middle school student.","ko":"나는 중학생이야.","tag":"be동사 현재(긍정)"},"M2":{"en":"I'm not good at math.","ko":"나는 수학을 잘하지 못해.","tag":"be동사 부정문"},"M3":{"en":"I have two brothers.","ko":"나는 형제가 둘 있어.","tag":"일반동사 현재(긍정)"},"M4":{"en":"She goes to school by bus.","ko":"그녀는 버스로 학교에 가.","tag":"3인칭 단수 현재 -s"},"M5":{"en":"Do you have any questions?","ko":"질문 있니?","tag":"일반동사 의문문 Do ~"},"M6":{"en":"Are you ready? Yes, I am.","ko":"준비됐니? 응.","tag":"be동사 의문문 · 대답"},"M7":{"en":"Open your books, please.","ko":"책을 펴세요.","tag":"명령문"},"M8":{"en":"Don't be late.","ko":"늦지 마.","tag":"부정 명령문 Don't + 동사원형"},"M9":{"en":"Can you help me? Sure.","ko":"나 좀 도와줄 수 있어? 그래.","tag":"조동사 can(요청)"},"M10":{"en":"I will visit my grandmother this weekend.","ko":"이번 주말에 할머니를 방문할 거야.","tag":"조동사 will(미래)"},"M11":{"en":"He is sleeping now.","ko":"그는 지금 자고 있어.","tag":"현재진행 be + -ing"},"M12":{"en":"I visited my uncle last week.","ko":"지난주에 삼촌 댁에 갔어.","tag":"과거시제(규칙 -ed)"},"M13":{"en":"There are two books on the desk.","ko":"책상 위에 책이 두 권 있어.","tag":"There is/are"},"M14":{"en":"I want to be a soccer player.","ko":"나는 축구 선수가 되고 싶어.","tag":"to부정사 명사적 용법"},"M15":{"en":"It's cold outside.","ko":"밖이 추워.","tag":"비인칭 주어 it"},"M16":{"en":"You look happy today.","ko":"오늘 행복해 보여.","tag":"감각동사 look + 형용사"},"M17":{"en":"I enjoy swimming in the pool.","ko":"나는 수영장에서 수영하는 걸 즐겨.","tag":"동명사(~ing)를 목적어로"},"M18":{"en":"I'm taller than my brother.","ko":"나는 형보다 키가 커.","tag":"비교급 -er than"},"M19":{"en":"When I get home, I do my homework.","ko":"집에 오면 숙제를 해.","tag":"접속사 when(시간)"},"M20":{"en":"He gave me a present.","ko":"그가 나에게 선물을 줬어.","tag":"수여동사(4형식)"},"M21":{"en":"I think (that) he is kind.","ko":"나는 그가 친절하다고 생각해.","tag":"접속사 that(생략 가능)"}};
 var QR_VID = [{"n":1,"title":"this / that 차이","dur":"55초","poster":"videos/01-this-that.jpg","parts":["videos/v01.js"],"wr":[["This is an apple.","이것은 사과예요."],["That is an apple.","저것은 사과예요."]]},{"n":2,"title":"he goes에 왜 s가 붙을까?","dur":"75초","poster":"videos/02-verb-s.jpg","parts":["videos/v02a.js","videos/v02b.js"],"wr":[["She goes.","그녀는 가요."],["I go.","나는 가요."]]},{"n":3,"title":"am / are / is 구분","dur":"79초","poster":"videos/03-am-are-is.jpg","parts":["videos/v03.js"],"wr":[["I am happy.","나는 행복해요."],["We are friends.","우리는 친구예요."],["She is happy.","그녀는 행복해요."]]},{"n":4,"title":"do / does 묻는 말","dur":"81초","poster":"videos/04-do-does.jpg","parts":["videos/v04.js"],"wr":[["Do you like pizza?","피자 좋아해?"],["Does she like pizza?","그녀는 피자를 좋아해?"]]},{"n":5,"title":"a / the 붙이기","dur":"86초","poster":"videos/05-a-the.jpg","parts":["videos/v05.js"],"wr":[["I have a dog.","나는 강아지 한 마리가 있어."],["The dog is cute.","그 강아지는 귀여워."]]}];
+
+/* 2026-12-28 — 기적의 영어문장 「기적의 영어문장 만들기 1」 이번 주 월~토 6섹션 설명 데이터 (yeongjak.json 에서 생성) */
+var QR_YJ = {"s1a":{"id":"s1a","day":"월","date":"12/28","title":"Step 1 · 문장 뼈대 ① 긍정·부정","page":14,"rules":["I · You · We · They → go","「안 ~한다」 → don't go"],"desc":["영어는 「누가」를 먼저 말해요. I·You·We·They면 동사는 그대로 go예요.","「안 ~한다」는 동사 안에 넣지 않고, 동사 앞에 don't를 따로 세워요."],"words":[{"l":"주어","w":[["I","나"],["You","너 · 너희들"],["We","우리"],["They","그들"]]},{"l":"동사","w":[["go","가다"],["don't go","가지 않다"]]}],"sentences":[{"ko":"나는 간다.","en":"I go"},{"ko":"나는 가지 않는다.","en":"I don't go"},{"ko":"너는[너희들은] 간다.","en":"You go"}],"super":{"lines":["나는 간다.","나는 집에 간다.","나는 버스로 집에 간다."],"answer":"I go home by bus.","words":[["I","나"],["go","가다"],["home","집에"],["by bus","버스로"]]}},"s1b":{"id":"s1b","day":"화","date":"12/29","title":"Step 1 · 문장 뼈대 ② 한 명일 때","page":16,"rules":["He · She · It → goes (동사 끝 s 도장)","「안 ~한다」 → doesn't go"],"desc":["한 명(he·she·it)이 하면 동사 끝에 s 도장을 찍어요. go → goes","doesn't 안에 s가 이미 숨어 있어요. 그래서 뒤 동사는 go 그대로예요."],"words":[{"l":"주어","w":[["He","그"],["She","그녀"],["It","그것"]]},{"l":"동사","w":[["goes","간다"],["doesn't go","가지 않는다"]]}],"sentences":[{"ko":"그는 간다.","en":"He goes"},{"ko":"그는 가지 않는다.","en":"He doesn't go"},{"ko":"그녀는 간다.","en":"She goes"}],"super":{"lines":["그는 간다.","그는 학교에 간다.","그는 걸어서 학교에 간다."],"answer":"He goes to school on foot.","words":[["He","그"],["goes","간다"],["to school","학교에"],["on foot","걸어서"]]}},"s1c":{"id":"s1c","day":"수","date":"12/30","title":"Step 1 · 문장 뼈대 ③ 과거","page":20,"rules":["지난 일 → 누가 하든 went","「안 ~했다」 → didn't go"],"desc":["이미 지난 일엔 s 도장을 안 찍어요. 누가 하든 went로 똑같아요.","did가 「지난 일」 표를 다 가져가요. 그래서 뒤 동사는 go 그대로예요."],"words":[{"l":"주어","w":[["I","나"],["You","너 · 너희들"],["We","우리"],["They","그들"],["He","그"],["She","그녀"],["It","그것"]]},{"l":"동사","w":[["went","갔다"],["didn't go","가지 않았다"]]}],"sentences":[{"ko":"나는 갔다.","en":"I went"},{"ko":"우리는 갔다.","en":"We went"},{"ko":"그는 갔다.","en":"He went"}],"super":{"lines":["나는 가지 않는다.","나는 학교에 가지 않는다.","나는 지하철로 학교에 가지 않는다."],"answer":"I don't go to school by subway.","words":[["I","나"],["don't go","가지 않다"],["to school","학교에"],["by subway","지하철로"]]}},"s1d":{"id":"s1d","day":"목","date":"12/31","title":"Step 1 · 문장 뼈대 ④ 미래","page":23,"rules":["앞으로 → 누가 하든 will go","「안 ~할 것이다」 → won't go"],"desc":["앞으로 할 일은 will이 표시해요. 누가 하든 will go로 똑같아요.","will not을 줄여서 won't라고 해요. won't go를 한 덩어리로 써요."],"words":[{"l":"주어","w":[["I","나"],["You","너 · 너희들"],["We","우리"],["They","그들"],["He","그"],["She","그녀"],["It","그것"]]},{"l":"동사","w":[["will go","갈 것이다"],["won't go","가지 않을 것이다"]]}],"sentences":[{"ko":"나는 갈 것이다.","en":"I will go"},{"ko":"우리는 갈 것이다.","en":"We will go"},{"ko":"그는 갈 것이다.","en":"He will go"}],"super":{"lines":["그녀는 가지 않는다.","그녀는 도서관에 가지 않는다.","그녀는 버스로 도서관에 가지 않는다."],"answer":"She doesn't go to the library by bus.","words":[["She","그녀"],["doesn't go","가지 않는다"],["to the library","도서관에"],["by bus","버스로"]]}},"s2a":{"id":"s2a","day":"금","date":"1/1","title":"Step 2 · 살 붙이기 ① 장소 (긍정)","page":26,"rules":["어디로? home · there · out → to 없이","to school · to bed → to를 붙여요"],"desc":["동사 뒤에 어디로 가는지 말을 붙여요. home·there·out은 to 없이 바로 붙여요.","to school·to bed처럼 to를 붙이는 말도 있어요."],"words":[{"l":"주어","w":[["She","그녀"],["He","그"],["We","우리"],["You","너 · 너희들"],["I","나"],["They","그들"]]},{"l":"동사","w":[["go","가다"],["goes","간다"],["went","갔다"],["will go","갈 것이다"]]},{"l":"어디로","w":[["home","집에"],["there","거기에"],["out","밖에 (외출)"],["to school","학교에"],["to bed","잠자리에 (자러)"],["to the zoo","동물원에"]]}],"sentences":[{"ko":"그녀는 학교에 간다(등교한다).","en":"She goes to school"},{"ko":"그는 거기에 갔다.","en":"He went there"},{"ko":"나는 집에 간다.","en":"I go home"}],"super":{"lines":["그는 간다.","그는 학교에 간다.","그는 학교에 가지만 나는 가지 않는다."],"answer":"He goes to school, but I don't go.","words":[["He","그"],["goes","간다"],["to school","학교에"],["but","하지만"],["I","나"],["don't go","가지 않다"]]}},"s2b":{"id":"s2b","day":"토","date":"1/2","title":"Step 2 · 살 붙이기 ② 장소 (부정)","page":27,"rules":["주어에 맞춰 고르기 → don't · doesn't · didn't · won't","어디로? → 맨 뒤에 붙여요 (to work · to church)"],"desc":["부정문에도 어디로 가는지가 맨 뒤에 붙어요. He didn't go to work.","주어와 시제에 맞춰 don't·doesn't·didn't·won't를 골라요. go는 그대로예요."],"words":[{"l":"주어","w":[["He","그"],["I","나"],["We","우리"],["She","그녀"],["You","너 · 너희들"],["They","그들"]]},{"l":"동사","w":[["don't go","가지 않다"],["doesn't go","가지 않는다"],["didn't go","가지 않았다"],["won't go","가지 않을 것이다"]]},{"l":"어디로","w":[["abroad","외국에"],["upstairs","위층에"],["downstairs","아래층에"],["to church","교회에"],["to work","일하러 (출근)"],["to the library","도서관에"]]}],"sentences":[{"ko":"그는 출근하지 않았다.","en":"He didn't go to work"},{"ko":"나는 교회에 다니지 않는다.","en":"I don't go to church"},{"ko":"그녀는 도서관에 가지 않는다.","en":"She doesn't go to the library"}],"super":{"lines":["너는 간다.","너는 학교에 간다.","너는 걸어서 학교에 간다."],"answer":"You go to school on foot.","words":[["You","너 · 너희들"],["go","가다"],["to school","학교에"],["on foot","걸어서"]]}}};
 
 (function(){
   var qs;
@@ -101,7 +144,8 @@ var QR_VID = [{"n":1,"title":"this / that 차이","dur":"55초","poster":"videos
       + '<p>' + esc(text) + '</p>'
       + '<p class="hint">종이에 있는 QR을 다시 찍어 주세요.<br>'
       +   '말하기 패턴 소리 · <code>qr.html?t=pat&amp;id=A8</code> (A1~M21, 73개)<br>'
-      +   '우리 원리 영상 · <code>qr.html?t=vid&amp;id=1</code> (1~5편)</p>'
+      +   '우리 원리 영상 · <code>qr.html?t=vid&amp;id=1</code> (1~5편)<br>'
+      +   '기적의 영어문장 · <code>qr.html?t=yj&amp;id=s1a</code> (s1a·s1b·s1c·s1d·s2a·s2b)</p>'
       + '</div>';
   }
 
@@ -211,6 +255,78 @@ var QR_VID = [{"n":1,"title":"this / that 차이","dur":"55초","poster":"videos
     next();
   }
 
+  /* ---------------- 기적의 영어문장 설명 ---------------- */
+  function yjSpeak(text){
+    try{
+      var syn = window.speechSynthesis;
+      if(!syn || typeof SpeechSynthesisUtterance === 'undefined') return false;
+      try{ syn.cancel(); }catch(e){}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.0;
+      try{
+        var vs = syn.getVoices ? syn.getVoices() : [];
+        for(var i = 0; i < vs.length; i++){ if(/^en[-_]US/i.test(vs[i].lang)){ u.voice = vs[i]; break; } }
+      }catch(e){}
+      syn.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+  function renderYj(id){
+    var y = QR_YJ[id], i, j;
+    kind.textContent = '기적의 영어문장';
+    document.title = '기적의 영어문장 · ' + y.title;
+    var rules = '';
+    for(i = 0; i < y.rules.length; i++) rules += '<li>' + esc(y.rules[i]) + '</li>';
+    var desc = '';
+    for(i = 0; i < y.desc.length; i++) desc += '<p>' + esc(y.desc[i]) + '</p>';
+    var words = '';
+    for(i = 0; i < y.words.length; i++){
+      var g = y.words[i], chips = '';
+      for(j = 0; j < g.w.length; j++){
+        chips += '<button type="button" class="yj-word" data-say="' + esc(g.w[j][0]) + '">'
+          + '<b lang="en">' + esc(g.w[j][0]) + '</b><span>' + esc(g.w[j][1]) + '</span></button>';
+      }
+      words += '<div class="yj-wrow"><span class="yj-wlab">' + esc(g.l) + '</span><div class="yj-wchips">' + chips + '</div></div>';
+    }
+    var sents = '';
+    for(i = 0; i < y.sentences.length; i++){
+      var sc = y.sentences[i];
+      sents += '<button type="button" class="yj-sent" data-say="' + esc(sc.en) + '">'
+        + '<span class="yj-no">' + (i + 1) + '</span>'
+        + '<span class="yj-sent-tx"><span class="yj-ko">' + esc(sc.ko) + '</span><span class="yj-en" lang="en">' + esc(sc.en) + '</span></span>'
+        + '<span class="yj-play" aria-hidden="true">🔊</span></button>';
+    }
+    var lines = '';
+    for(i = 0; i < y.super.lines.length; i++) lines += '<li>' + esc(y.super.lines[i]) + '</li>';
+    var sw = '';
+    for(i = 0; i < y.super.words.length; i++) sw += '<span class="yj-sw"><b lang="en">' + esc(y.super.words[i][0]) + '</b> ' + esc(y.super.words[i][1]) + '</span>';
+    body.innerHTML = '<section class="card yj" id="qrYj" data-id="' + esc(id) + '">'
+      + '<span class="k yj">📘 기적의 영어문장 · ' + esc(y.day) + ' ' + esc(y.date) + ' · p.' + esc(String(y.page)) + '</span>'
+      + '<h1 class="yj-t">' + esc(y.title) + '</h1>'
+      + '<div class="yj-box yj-rule"><div class="yj-h">규칙</div><ul>' + rules + '</ul></div>'
+      + '<div class="yj-desc">' + desc + '</div>'
+      + '<div class="yj-h2">🔤 낱말 상자 <small>누르면 영어로 읽어 줘요</small></div>'
+      + '<div class="yj-words">' + words + '</div>'
+      + '<div class="yj-h2">✏️ 오늘의 문장 <small>탭하면 영어 발음이 나와요</small></div>'
+      + '<div class="yj-sents">' + sents + '</div>'
+      + '<div class="yj-box yj-super"><div class="yj-h">🪜 슈퍼 문장 계단 쌓기</div>'
+      +   '<ol>' + lines + '</ol>'
+      +   '<button type="button" class="yj-answer" data-say="' + esc(y.super.answer) + '"><span lang="en">' + esc(y.super.answer) + '</span> <span aria-hidden="true">🔊</span></button>'
+      +   '<div class="yj-swords">' + sw + '</div>'
+      + '</div>'
+      + '<p class="yj-note" id="yjNote"></p>'
+      + '</section>';
+    var note = document.getElementById('yjNote');
+    var canSay = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+    if(note) note.textContent = canSay ? '문장이나 낱말을 누르면 영어 발음이 들려요.' : '이 기기에서는 소리로 읽어 주기가 안 돼요. 부모님과 함께 소리 내어 읽어 보세요.';
+    body.onclick = function(ev){
+      var b = (ev.target && ev.target.closest) ? ev.target.closest('[data-say]') : null;
+      if(!b) return;
+      var txt = b.getAttribute('data-say') || '';
+      if(!yjSpeak(txt) && note) note.textContent = '이 기기에서는 소리로 읽어 주기가 안 돼요. 부모님과 함께 소리 내어 읽어 보세요.';
+    };
+  }
+
   /* ---------------- 주소 해석 ---------------- */
   if(!T && !RAWID){ guide('어떤 걸 열까요?', 'QR 주소에 재생할 것이 빠져 있어요.'); return; }
   if(T === 'pat'){
@@ -224,6 +340,12 @@ var QR_VID = [{"n":1,"title":"this / that 차이","dur":"55초","poster":"videos
     for(var i = 0; i < QR_VID.length; i++){ if(String(QR_VID[i].n) === RAWID) v = QR_VID[i]; }
     if(!v){ guide('이 QR의 영상을 찾지 못했어요', (RAWID ? 'id=' + RAWID + ' 는 없는 영상이에요. ' : '') + '종이 QR을 다시 찍어 주세요.', true); return; }
     renderVid(v);
+    return;
+  }
+  if(T === 'yj'){
+    var yid = RAWID.toLowerCase();
+    if(!QR_YJ[yid]){ guide('이 QR의 문장을 찾지 못했어요', (RAWID ? 'id=' + RAWID + ' 는 이번 주 기적의 영어문장에 없어요. ' : '') + '종이 QR을 다시 찍어 주세요.', true); return; }
+    renderYj(yid);
     return;
   }
   guide('이 QR은 열 수 없어요', '주소의 종류(t)를 알아보지 못했어요.', true);
