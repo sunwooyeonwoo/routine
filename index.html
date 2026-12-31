@@ -3191,6 +3191,9 @@
   .dh-exgo{flex:0 0 auto;font-size:22px;line-height:1;color:var(--wood-deep);font-weight:700}
   /* 말하기 화면 — 간단 홈 */
   .tk-kid .tk-hero{border-color:var(--seal)}
+  .tk-dsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border-radius:13px;border:1.5px solid var(--wood);background:var(--wood-soft);color:var(--wood-deep);font-family:Jua,Pretendard,sans-serif;font-size:15px}
+  .tk-dsb-t{flex:1;min-width:120px}
+  .tk-dsb-go{appearance:none;border:1.5px solid var(--seal);background:var(--card);color:var(--seal);font-family:Jua,Pretendard,sans-serif;font-size:13px;border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
   .tk-row2{display:flex;gap:8px;margin-top:10px}
   .tk-row2 .tk-btn{flex:1 1 0;min-height:50px}
   .tk-more{margin-top:12px}
@@ -16695,11 +16698,16 @@ const YEONGJAK = {
   function dayTalkCardHTML(c, ds){
     var done = dayDone(c, ds, 'talk'), today = (ds === TODAY);
     var t = today ? subjTalkToday(c) : null;
+    var Lp = today ? null : tkLessonOn(c, ds);
     var pct = t ? (t.done ? 100 : t.pct) : (done ? 100 : 0);
     var sub;
     if(t) sub = t.done ? '오늘 다 했어요!' : ('녹음 ' + Math.min(t.rec, 15) + '/15 · 단어 ' + Math.min(t.wd, 10) + '/10 · 대화 ' + t.rev + '/' + t.revN);
-    else sub = done ? '이 날 했어요' : '아직 안 했어요';
-    var nm = (t && t.L) ? esc(t.L.name) : '말하기';
+    else if(done) sub = '이 날 했어요';
+    else {
+      var pr = Lp ? tkRecSum(c, Lp) : 0, pw = Lp ? tkWordsDone(c, Lp) : 0;
+      sub = '아직 안 했어요' + ((pr || pw) ? ' · 녹음 ' + Math.min(pr, 15) + '/15 · 단어 ' + Math.min(pw, 10) + '/10' : '');
+    }
+    var nm = (t && t.L) ? esc(t.L.name) : (Lp ? esc(Lp.name) : '말하기');
     var mid = '<div class="dh-talk-mid">' + DAY_MASCOT
       + '<div class="dh-talk-side"><b class="dh-talk-big">' + nm + '</b><span class="dh-talk-sub">' + esc(sub) + '</span></div></div>'
       + '<div class="dh-bar"><i style="width:' + pct + '%"></i></div>';
@@ -19025,14 +19033,35 @@ const YEONGJAK = {
     }
     return tkLessonForSerial((wIdx + 1) * 5);
   }
+  /* 2026-12-31 — 말하기 작업 날짜: TALK.ds (기본 TODAY). 지난 날 화면에서 들어오면 그 날짜. */
+  function tkDs(){ var d = (TALK && TALK.ds); return (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) ? d : TODAY; }
+  function tkInfoCur(){ return tkInfoOf(tkDs()); }
+  function tkDayLabel(ds){ var d = parseD(ds); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + DAYS[d.getDay()] + ')'; }
+  /* 그 날짜의 레슨 — 오늘이면 기존 규칙(talk:day:오늘 → 그 주차 요일 순번), 지난 날은 talk:day:<날짜> → 그 날짜 요일 순번 */
+  function tkLessonOn(c, ds){
+    ds = ds || TODAY;
+    if(ds === TODAY) return tkTodayLesson(c);
+    var dk = get('talk:day:' + c + ':' + ds);
+    if(dk){ var k = tkKeyParse(dk); if(k) return k; }
+    var d = parseD(ds), dow = d.getDay(), wIdx = tkMonIdxOf(ds);
+    if(dow >= 1 && dow <= 5) return tkLessonForSerial(wIdx * 5 + (dow - 1));
+    var mon = mondayOf(d), i, dds, L;
+    for(i = 0; i < 5; i++){
+      dds = dstr(addDays(mon, i));
+      L = tkLessonForSerial(wIdx * 5 + i);
+      if(!tkLogsOn(c, dds).length) return L;
+    }
+    return tkLessonForSerial((wIdx + 1) * 5);
+  }
   function tkCurL(c){
+    var ds = tkDs();
     var k = TALK && TALK.lesson;
     var L = k ? tkKeyParse(k) : null;
     if(L) return L;
-    var dk = get('talk:day:' + c + ':' + TODAY);
+    var dk = get('talk:day:' + c + ':' + ds);
     L = dk ? tkKeyParse(dk) : null;
     if(L) return L;
-    return tkTodayLesson(c);
+    return tkLessonOn(c, ds);
   }
   function tkWeekLessonsDone(c){
     var mon = mondayOf(NOW), n = 0, k;
@@ -19058,8 +19087,9 @@ const YEONGJAK = {
   }
 
   /* ---------- 어제 문장 대화 복습 (회전 3이면 지난주 반 + 새 내용 반) ---------- */
-  function tkRevItems(c){
-    var info = tkInfoNow(), dow = NOW.getDay(), wIdx = tkMonIdxOf(TODAY);
+  function tkRevItems(c, ds){
+    ds = ds || TODAY;
+    var info = tkInfoOf(ds), dow = parseD(ds).getDay(), wIdx = tkMonIdxOf(ds);
     var serialToday = (dow >= 1 && dow <= 5) ? (wIdx * 5 + (dow - 1)) : (wIdx * 5 + 4);
     var items = [];
     function addFrom(L, qi, tag){
@@ -19071,7 +19101,7 @@ const YEONGJAK = {
     }
     if(info.rot === 3){
       var prevW = tkLessonForSerial(serialToday - 5);
-      var curL = tkTodayLesson(c);
+      var curL = tkLessonOn(c, ds);
       if(prevW){ addFrom(prevW, 0, '지난주'); addFrom(prevW, 1, '지난주'); addFrom(curL, 0, '새 내용'); addFrom(curL, 1, '새 내용'); addFrom(curL, 2, '새 내용'); }
       else { for(var i = 0; i < 5; i++) addFrom(curL, i, '새 내용'); }
     } else {
@@ -19080,19 +19110,21 @@ const YEONGJAK = {
     }
     return items;
   }
-  function tkRevDone(c, items){
+  function tkRevDone(c, items, ds){
+    ds = ds || TODAY;
     var n = 0, i;
-    items = items || tkRevItems(c);
-    for(i = 0; i < items.length; i++) if(get('talk:rev:' + c + ':' + TODAY + ':' + i) === '1') n++;
+    items = items || tkRevItems(c, ds);
+    for(i = 0; i < items.length; i++) if(get('talk:rev:' + c + ':' + ds + ':' + i) === '1') n++;
     return n;
   }
-  function tkRevAllDone(c, items){ items = items || tkRevItems(c); return items.length === 0 || tkRevDone(c, items) >= items.length; }
+  function tkRevAllDone(c, items, ds){ ds = ds || TODAY; items = items || tkRevItems(c, ds); return items.length === 0 || tkRevDone(c, items, ds) >= items.length; }
 
   /* ---------- 오늘 문장(핵심 활동) — 회전 2는 패턴 빈칸 ---------- */
-  function tkCoreIsPat(){ return tkInfoNow().rot === 2; }
-  function tkCoreItems(c, L){
+  function tkCoreIsPat(ds){ return tkInfoOf(ds || tkDs()).rot === 2; }
+  function tkCoreItems(c, L, ds){
+    ds = ds || tkDs();
     var d = tkSetData(L.lv, L.topic, L.set), out = [], i;
-    if(tkCoreIsPat()){
+    if(tkCoreIsPat(ds)){
       var pids = TK_TOPIC_PATS[L.topic];
       for(i = 0; i < 5; i++){
         var p = TK_PATTERNS[pids[i]];
@@ -19145,7 +19177,7 @@ const YEONGJAK = {
       for(j = 0; j < ws.length; j++) pool.push({L:Lw, wi:j, en:ws[j].en, ko:ws[j].ko});
     }
     if(!pool.length) return [];
-    var seed = Math.floor(parseD(TODAY).getTime() / 86400000);
+    var seed = Math.floor(parseD(tkDs()).getTime() / 86400000);
     var start = ((seed % pool.length) + pool.length) % pool.length;
     var out = [], used = {};
     for(i = 0; i < pool.length && out.length < 3; i++){
@@ -19157,8 +19189,8 @@ const YEONGJAK = {
     return out;
   }
   function tkStartWords(c, L){
-    var q = [], seen = {}, i;
-    var due = tkWrongAll(c).filter(function(w){ return w.due <= TODAY; });
+    var q = [], seen = {}, i, ds = tkDs();
+    var due = tkWrongAll(c).filter(function(w){ return w.due <= ds; });
     for(i = 0; i < due.length; i++){
       var w = due[i], k = tkId(w.L) + ':' + w.wi;
       if(seen[k]) continue; seen[k] = 1;
@@ -19197,14 +19229,16 @@ const YEONGJAK = {
   }
 
   /* ---------- 완료 판정 ---------- */
-  function tkLessonComplete(c, L){
-    var items = tkRevItems(c);
-    return tkRevAllDone(c, items) && tkRecSum(c, L) >= 15 && tkWordsDone(c, L) >= 10;
+  function tkLessonComplete(c, L, ds){
+    ds = ds || TODAY;
+    var items = tkRevItems(c, ds);
+    return tkRevAllDone(c, items, ds) && tkRecSum(c, L) >= 15 && tkWordsDone(c, L) >= 10;
   }
-  function tkCheckDone(c, L){
-    if(!tkLessonComplete(c, L)) return false;
-    var lk = tkLogKey(c, TODAY, L);
-    if(get(lk) !== '1'){ set(lk, '1'); set(tkK('comp', c, L), TODAY); }
+  function tkCheckDone(c, L, ds){
+    ds = ds || tkDs();
+    if(!tkLessonComplete(c, L, ds)) return false;
+    var lk = tkLogKey(c, ds, L);
+    if(get(lk) !== '1'){ set(lk, '1'); set(tkK('comp', c, L), ds); }
     return true;
   }
 
@@ -19596,18 +19630,18 @@ const YEONGJAK = {
   }
   function tkPass(verdict){
     var ctx = TALK && TALK.recCtx; if(!ctx) return;
-    var c = TALK.c, L = ctx.L || tkCurL(c);
+    var c = TALK.c, L = ctx.L || tkCurL(c), ds = tkDs();
     var note = (verdict && verdict.readAloud) ? ' <span class="tk-small">(마이크 대신 소리 내어 3번 읽기로 확인했어요)</span>'
              : ((verdict && verdict.voiceOnly) ? ' <span class="tk-small">(소리 크기로 확인했어요)</span>' : '');
     var rx = TK_REACT[Math.floor(Math.random() * TK_REACT.length)];
     TALK.listening = false; TALK.recPhase = null; TALK.voiceStop = null;
     if(ctx.kind === 'rev'){
-      set('talk:rev:' + c + ':' + TODAY + ':' + ctx.idx, '1');
-      var items = tkRevItems(c), nxt = -1;
-      for(var i = 0; i < items.length; i++){ if(get('talk:rev:' + c + ':' + TODAY + ':' + i) !== '1'){ nxt = i; break; } }
+      set('talk:rev:' + c + ':' + ds + ':' + ctx.idx, '1');
+      var items = tkRevItems(c, ds), nxt = -1;
+      for(var i = 0; i < items.length; i++){ if(get('talk:rev:' + c + ':' + ds + ':' + i) !== '1'){ nxt = i; break; } }
       TALK.idx = nxt < 0 ? items.length : nxt;
       TALK.fb = {type:'good', html:'<b>' + esc(rx[0]) + '</b> ' + esc(rx[1]) + (nxt < 0 ? ' 어제 문장 복습을 다 끝냈어요!' : '') + note};
-      if(nxt < 0) tkCheckDone(c, L);
+      if(nxt < 0) tkCheckDone(c, L, ds);
     } else if(ctx.kind === 'core'){
       var cur = tkRecN(c, L, ctx.idx);
       if(cur < 3) set(tkK('rec', c, L, ctx.idx), String(cur + 1));
@@ -19615,7 +19649,7 @@ const YEONGJAK = {
       var nxt2 = -1;
       for(var k = 0; k < 5; k++){ if(tkRecN(c, L, k) < 3){ nxt2 = k; break; } }
       if(now >= 3 && nxt2 >= 0 && nxt2 !== ctx.idx) TALK.idx = nxt2;
-      if(total >= 15){ TALK.fb = {type:'good', html:'<b>녹음 15번 완성! 🎉</b> 단어 게임으로 가요.' + note}; tkCheckDone(c, L); }
+      if(total >= 15){ TALK.fb = {type:'good', html:'<b>녹음 15번 완성! 🎉</b> 단어 게임으로 가요.' + note}; tkCheckDone(c, L, ds); }
       else if(now >= 3){ TALK.fb = {type:'good', html:'<b>잘했어요! 🎉</b> 다음 문장이에요.' + note}; }
       else { TALK.fb = {type:'good', html:'<b>좋아요! 👍</b> ' + now + ' / 3번 했어요. 한 번 더 말해 봐요.' + note}; }
     } else if(ctx.kind === 'wrev'){
@@ -19842,26 +19876,29 @@ const YEONGJAK = {
 
   /* ---------- 화면: 말하기 홈(간단) — 오늘 레슨 하나 + 더 보기 ---------- */
   function tkKidHomeHTML(c){
-    var info = tkInfoNow(), L = tkTodayLesson(c);
-    var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c), rev = tkRevDone(c, revItems);
-    var done = tkLessonComplete(c, L);
+    var ds = tkDs(), isToday = (ds === TODAY);
+    var info = tkInfoCur(), L = tkLessonOn(c, ds);
+    var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c, ds), rev = tkRevDone(c, revItems, ds);
+    var done = tkLessonComplete(c, L, ds);
     var revN = revItems.length || 5;
     var got = Math.min(rec, 15) + Math.min(wd, 10) + Math.min(rev, revN), tot = 15 + 10 + revN;
     var pct = done ? 100 : Math.max(0, Math.min(99, Math.round(got / tot * 100)));
     var h = '<div class="tk-wrap tk-kid" id="tkHome">';
     h += '<div class="tk-card tk-hero" id="tkTodayCard">'
-      + '<div class="tk-k">' + (done ? '🎉 오늘 레슨 완료!' : '오늘의 말하기') + '</div>'
+      + '<div class="tk-k">' + (done ? (isToday ? '🎉 오늘 레슨 완료!' : '🎉 이 날 레슨 완료!') : (isToday ? '오늘의 말하기' : tkDayLabel(ds) + ' 말하기')) + '</div>'
       + '<div class="tk-t">' + (L.topic + 1) + '. ' + esc(L.name) + '</div>'
       + '<div class="tk-bar" style="margin-top:10px"><i style="width:' + pct + '%"></i></div>'
       + '<div class="tk-sub" style="margin-top:8px">녹음 <b>' + rec + '/15</b> · 단어 <b>' + wd + '/10</b> · 대화 <b>' + rev + '/' + revN + '</b></div>'
       + '<div class="tk-row" style="margin-top:11px"><button class="tk-btn main" data-talk="start">' + (done ? '🎉 다시 보기' : (got > 0 ? '▶ 이어서 하기' : '▶ 시작하기')) + '</button></div>'
       + '</div>';
-    h += '<div class="tk-row2">';
-    if(c === 'first') h += '<button type="button" class="tk-btn seal" data-talk="open-speech">🎤 발표</button>';
-    h += '<button type="button" class="tk-btn ghost" data-talk="open-wrev">💬 주간 대화</button></div>';
+    if(isToday){
+      h += '<div class="tk-row2">';
+      if(c === 'first') h += '<button type="button" class="tk-btn seal" data-talk="open-speech">🎤 발표</button>';
+      h += '<button type="button" class="tk-btn ghost" data-talk="open-wrev">💬 주간 대화</button></div>';
+    }
     var wr = tkWrongAll(c), chips = '', dueN = 0, i;
     for(i = 0; i < wr.length; i++){
-      if(wr[i].due <= TODAY) dueN++;
+      if(wr[i].due <= ds) dueN++;
       if(i < 12) chips += '<span>' + esc(wr[i].en) + '</span>';
     }
     h += '<details class="tk-more"><summary>더 보기 · 다른 주제 · 다시 나올 단어</summary>';
@@ -19938,11 +19975,11 @@ const YEONGJAK = {
 
   /* ---------- 화면: 레슨 메뉴 ---------- */
   function tkLessonHTML(c){
-    var L = tkCurL(c), info = tkInfoNow();
-    var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c), rev = tkRevDone(c, revItems);
-    var pr = tkPresDone(c, L), done = tkLessonComplete(c, L);
+    var ds = tkDs(), L = tkCurL(c), info = tkInfoCur();
+    var rec = tkRecSum(c, L), wd = tkWordsDone(c, L), revItems = tkRevItems(c, ds), rev = tkRevDone(c, revItems, ds);
+    var pr = tkPresDone(c, L), done = tkLessonComplete(c, L, ds);
     var lockedWords = rec < 15;
-    var learnedToday = get('talk:learn:' + c + ':' + tkId(L)) === TODAY;
+    var learnedToday = get('talk:learn:' + c + ':' + tkId(L)) === ds;
     var rot = info.rot;
     var tRev = rot === 3 ? '지난주 반 + 새 내용 반 섞어 대화' : '어제 문장 5개 대화 복습';
     var dRev = rot === 3 ? '지난주 주제 반 + 오늘 주제 반을 섞어 달콩과 대화해요' : '달콩이 영어로 물어요 · 한글 힌트 보고 영어로 녹음';
@@ -19982,9 +20019,9 @@ const YEONGJAK = {
 
   /* ---------- 화면: 어제 문장 대화 복습 ---------- */
   function tkRevHTML(c){
-    var L = tkCurL(c), items = tkRevItems(c), info = tkInfoNow();
-    var idx = TALK.idx; if(idx >= items.length || get('talk:rev:' + c + ':' + TODAY + ':' + idx) === '1'){
-      idx = -1; for(var k = 0; k < items.length; k++){ if(get('talk:rev:' + c + ':' + TODAY + ':' + k) !== '1'){ idx = k; break; } }
+    var ds = tkDs(), L = tkCurL(c), items = tkRevItems(c, ds), info = tkInfoCur();
+    var idx = TALK.idx; if(idx >= items.length || get('talk:rev:' + c + ':' + ds + ':' + idx) === '1'){
+      idx = -1; for(var k = 0; k < items.length; k++){ if(get('talk:rev:' + c + ':' + ds + ':' + k) !== '1'){ idx = k; break; } }
     }
     if(!items.length) return '<div class="tk-wrap" id="tkRev"><div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button></div><div class="tk-card"><div class="tk-t sm">어제 문장이 없어요</div><div class="tk-sub">오늘이 첫날이라 복습할 어제 문장이 없어요. 바로 오늘 문장으로 가요.</div><div class="tk-row" style="margin-top:10px"><button class="tk-btn main" data-talk="open-st" data-st="today">오늘 문장으로 →</button></div></div></div>';
     if(idx < 0){
@@ -19994,7 +20031,7 @@ const YEONGJAK = {
     }
     TALK.idx = idx;
     var it = items[idx], fk = 'rev-' + idx;
-    var doneFlags = []; for(var d = 0; d < items.length; d++) doneFlags.push(get('talk:rev:' + c + ':' + TODAY + ':' + d) === '1');
+    var doneFlags = []; for(var d = 0; d < items.length; d++) doneFlags.push(get('talk:rev:' + c + ':' + ds + ':' + d) === '1');
     var dots = '<div class="tk-prog">'; for(var j = 0; j < items.length; j++) dots += '<i class="' + (doneFlags[j] ? 'on' : (j === idx ? 'cur' : '')) + '"></i>'; dots += '</div>';
     var hintOn = TALK.hint === (fk + ':' + idx);
     var h = '<div class="tk-wrap" id="tkRev">' +
@@ -20014,7 +20051,7 @@ const YEONGJAK = {
 
   /* ---------- 화면: 오늘 문장 듣고 따라 말하기 (회전 2는 패턴 빈칸) ---------- */
   function tkTodayHTML(c){
-    var L = tkCurL(c), info = tkInfoNow();
+    var ds = tkDs(), L = tkCurL(c), info = tkInfoCur();
     var idx = TALK.idx; if(idx < 0 || idx > 4) idx = tkCoreFirstTodo(c, L);
     var recN = tkRecN(c, L, idx), fn = tkRecSum(c, L);
     if(tkCoreIsPat()){
@@ -20027,7 +20064,7 @@ const YEONGJAK = {
       }
       var curEx = p.ex[Math.min(recN, 2)];
       var fk2 = 'core-' + idx;
-      var lOpen2 = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== TODAY) : !!TALK.learnOpen;
+      var lOpen2 = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== ds) : !!TALK.learnOpen;
       var h2 = '<div class="tk-wrap" id="tkToday">' +
         '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">2회전 · 패턴 빈칸 바꾸기</span><span class="tg">녹음 ' + fn + '/15</span></div>' +
         tkDots(5, idx) +
@@ -20053,7 +20090,7 @@ const YEONGJAK = {
     for(var i = 0; i < s.words.length; i++) chips += '<span class="tk-word"><b>' + esc(s.words[i].en) + '</b> ' + esc(s.words[i].ko) + '</span>';
     var rdots = '<div class="tk-prog">'; for(var r = 0; r < 3; r++) rdots += '<i class="' + (r < recN ? 'on' : (r === recN ? 'cur' : '')) + '"></i>'; rdots += '</div>';
     var fk = 'core-' + idx;
-    var lOpen = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== TODAY) : !!TALK.learnOpen;
+    var lOpen = (TALK.learnOpen === undefined) ? (get('talk:learn:' + c + ':' + tkId(L)) !== ds) : !!TALK.learnOpen;
     var h = '<div class="tk-wrap" id="tkToday">' +
       '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">' + info.rot + '회전 · ' + TK_ROT_NAME[info.rot] + '</span><span class="tg">녹음 ' + fn + '/15</span></div>' +
       tkDots(5, idx) +
@@ -20077,7 +20114,7 @@ const YEONGJAK = {
 
   /* ---------- 화면: 단어 게임 ---------- */
   function tkWordsHTML(c){
-    var L = tkCurL(c), rec = tkRecSum(c, L), wd = tkWordsDone(c, L);
+    var ds = tkDs(), L = tkCurL(c), rec = tkRecSum(c, L), wd = tkWordsDone(c, L);
     var head = '<div class="tk-hd"><button class="tk-back" data-talk="lesson">← 레슨</button><span class="tg">🎮 단어 게임</span><span class="tg">오늘 단어 ' + wd + '/10</span></div>';
     if(rec < 15){
       return '<div class="tk-wrap" id="tkWords">' + head +
@@ -20085,9 +20122,9 @@ const YEONGJAK = {
         '<div class="tk-row" style="margin-top:10px"><button class="tk-btn main" data-talk="open-st" data-st="today">🎤 오늘 문장으로 →</button></div></div></div>';
     }
     if(!TALK.wq || !TALK.wq.length){
-      var wr = tkWrongAll(c).filter(function(w){ return w.due > TODAY; });
+      var wr = tkWrongAll(c).filter(function(w){ return w.due > ds; });
       var chips = ''; for(var i = 0; i < wr.length && i < 10; i++) chips += '<span>' + esc(wr[i].en) + '</span>';
-      var done = tkLessonComplete(c, L);
+      var done = tkLessonComplete(c, L, ds);
       return '<div class="tk-wrap" id="tkWords">' + head +
         '<div class="tk-card tk-center"><div class="tk-t sm">단어 게임 끝! 🎉</div><div class="tk-sub">오늘 단어 <b>' + wd + '/10</b>' + (wr.length ? ' · 내일 다시 나올 단어 <b>' + wr.length + '개</b>' : '') + '</div>' +
         (chips ? '<div class="tk-wr" style="justify-content:center">' + chips + '</div>' : '') +
@@ -20138,18 +20175,18 @@ const YEONGJAK = {
 
   /* ---------- 화면: 완료 ---------- */
   function tkDoneHTML(c){
-    var L = tkCurL(c), info = tkInfoNow();
+    var ds = tkDs(), L = tkCurL(c), info = tkInfoCur();
     var nm = nameOf(c);
-    var wr = tkWrongAll(c).filter(function(w){ return w.due > TODAY; });
+    var wr = tkWrongAll(c).filter(function(w){ return w.due > ds; });
     var chips = ''; for(var i = 0; i < wr.length && i < 10; i++) chips += '<span>' + esc(wr[i].en) + '</span>';
     var h = '<div class="tk-wrap" id="tkDone">' +
       '<div class="tk-hd"><button class="tk-back" data-talk="home">← 말하기 홈</button></div>' +
       '<div class="tk-card tk-center"><div style="font-size:56px;line-height:1.1">🏆</div>' +
-      '<div class="tk-t">' + esc(nm) + ', 오늘 말하기 끝!</div>' +
-      '<div class="tk-sub">' + esc(L.name) + ' · 녹음 <b>15/15</b> · 단어 게임 <b>10/10</b> · 어제 복습 <b>' + tkRevDone(c) + '/' + (tkRevItems(c).length || 5) + '</b>' + (tkPresDone(c, L) ? ' · 작은 발표 <b>1/1</b>' : '') + '</div>' +
+      '<div class="tk-t">' + esc(nm) + ', ' + (ds === TODAY ? '오늘' : tkDayLabel(ds)) + ' 말하기 끝!</div>' +
+      '<div class="tk-sub">' + esc(L.name) + ' · 녹음 <b>15/15</b> · 단어 게임 <b>10/10</b> · 어제 복습 <b>' + tkRevDone(c, null, ds) + '/' + (tkRevItems(c, ds).length || 5) + '</b>' + (tkPresDone(c, L) ? ' · 작은 발표 <b>1/1</b>' : '') + '</div>' +
       (chips ? '<div class="tk-sub" style="margin-top:8px">내일 복습에 다시 나올 단어</div><div class="tk-wr" style="justify-content:center">' + chips + '</div>' : '') +
       '<div class="tk-row" style="margin-top:12px"><button class="tk-btn main" data-talk="home">말하기 홈으로</button></div>' +
-      (c === 'first' ? '<div class="tk-row" style="margin-top:8px"><button class="tk-btn seal" data-talk="open-speech">🎤 일요일 발표</button><button class="tk-btn ghost" data-talk="open-road">🎬 발표 진도</button></div>' : '') +
+      (ds === TODAY && c === 'first' ? '<div class="tk-row" style="margin-top:8px"><button class="tk-btn seal" data-talk="open-speech">🎤 일요일 발표</button><button class="tk-btn ghost" data-talk="open-road">🎬 발표 진도</button></div>' : '') +
       '</div></div>';
     return h;
   }
@@ -20416,13 +20453,25 @@ const YEONGJAK = {
   /* ---------- 말하기 화면 조립 (모든 말하기 화면 위에 이번 주 진도표) ---------- */
   var TALK = null;
   function tkFresh(c){
-    return {c:c, screen:'home', lesson:'', idx:0, hint:'', fb:null, recPhase:null, listening:false,
+    return {c:c, ds:TODAY, screen:'home', lesson:'', idx:0, hint:'', fb:null, recPhase:null, listening:false,
       voiceUrl:null, fails:{}, recCtx:null, failKey:'', wq:[], wchoices:[], wans:0, wsel:null, wok:false,
       wrevSel:[], wrevIdx:0, spTopic:-1, spForm:'auto', spKo:false, spRec:false, spMsg:'', spView:'', _spLines:[],
       micBlocked:false, readN:0, spReadN:0};
   }
+  /* 2026-12-31 — 말하기 작업 날짜를 화면이 보고 있는 날(daySelDs)에 맞춘다.
+     오늘 화면이면 TODAY, 지난 날 화면이면 그 날짜. 날짜가 바뀌면 말하기 화면 상태를 새로 만든다. */
+  function tkSyncDs(c){
+    var want = daySelDs();
+    if(!TALK || TALK.c !== c || TALK.ds !== want){
+      if(TALK) tkCancelRec();
+      stopAudio();
+      TALK = tkFresh(c); TALK.ds = want;
+      return true;
+    }
+    return false;
+  }
   function talkHTML(c){
-    if(!TALK || TALK.c !== c){ TALK = tkFresh(c); }
+    tkSyncDs(c);
     var s = TALK.screen, body = '';
     if(s === 'lesson') body = tkLessonHTML(c);
     else if(s === 'learn') body = tkLearnHTML(c);
@@ -20435,14 +20484,20 @@ const YEONGJAK = {
     else if(s === 'speech') body = tkSpeechHTML(c);
     else if(s === 'road') body = tkRoadHTML(c);
     else body = tkKidHomeHTML(c);
+    if(TALK.ds !== TODAY){
+      return '<div class="tk-dsbar" id="tkDsBar"><span class="tk-dsb-t">📅 ' + tkDayLabel(TALK.ds) + ' 말하기 레슨</span>'
+        + '<button type="button" class="tk-dsb-go" data-daytoday="1">오늘로 →</button></div>' + body;
+    }
     return body;
   }
 
   /* ---------- 동작 ---------- */
   function tkOpenL(c, key){
     var L = tkKeyParse(key); if(!L) return;
+    var ds = tkDs();
     TALK.lesson = tkId(L); TALK.screen = 'lesson'; TALK.idx = 0; TALK.fb = null; TALK.hint = ''; TALK.fails = {}; TALK.wq = []; TALK.learnOpen = undefined;
-    set('talk:cur:' + c, tkId(L)); set('talk:day:' + c + ':' + TODAY, tkId(L));
+    if(ds === TODAY){ set('talk:cur:' + c, tkId(L)); set('talk:day:' + c + ':' + TODAY, tkId(L)); }
+    else { set('talk:day:' + c + ':' + ds, tkId(L)); }   /* 지난 날은 그 날짜에만 저장 — 오늘 talk:cur·talk:day 는 건드리지 않는다 */
   }
   function tkOpenStage(c, st){
     var L = tkCurL(c); TALK.fb = null; TALK.hint = ''; TALK.fails = {}; TALK.failKey = '';
@@ -20458,9 +20513,9 @@ const YEONGJAK = {
     stopAudio();
   }
   function tkContinue(c){
-    var L = tkCurL(c), items = tkRevItems(c);
-    if(tkLessonComplete(c, L)){ TALK.screen = 'done'; return; }
-    if(!tkRevAllDone(c, items)){ TALK.idx = 0; for(var i = 0; i < items.length; i++){ if(get('talk:rev:' + c + ':' + TODAY + ':' + i) !== '1'){ TALK.idx = i; break; } } TALK.screen = 'rev'; return; }
+    var ds = tkDs(), L = tkCurL(c), items = tkRevItems(c, ds);
+    if(tkLessonComplete(c, L, ds)){ TALK.screen = 'done'; return; }
+    if(!tkRevAllDone(c, items, ds)){ TALK.idx = 0; for(var i = 0; i < items.length; i++){ if(get('talk:rev:' + c + ':' + ds + ':' + i) !== '1'){ TALK.idx = i; break; } } TALK.screen = 'rev'; return; }
     if(tkRecSum(c, L) < 15){ TALK.idx = tkCoreFirstTodo(c, L); TALK.screen = 'today'; return; }
     if(tkWordsDone(c, L) < 10){ TALK.screen = 'words'; tkStartWords(c, L); return; }
     TALK.screen = 'done';
@@ -20470,7 +20525,7 @@ const YEONGJAK = {
   }
   function tkExpectedNow(c){
     var L = tkCurL(c), s = TALK.screen;
-    if(s === 'rev'){ var it = tkRevItems(c)[TALK.idx]; return it ? it.ansEn : ''; }
+    if(s === 'rev'){ var it = tkRevItems(c, tkDs())[TALK.idx]; return it ? it.ansEn : ''; }
     if(s === 'today'){
       if(tkCoreIsPat()){ var p = TK_PATTERNS[TK_TOPIC_PATS[L.topic][TALK.idx]]; var n = tkRecN(c, L, TALK.idx); return p.ex[Math.min(n, 2)].en; }
       return tkSetData(L.lv, L.topic, L.set).sentences[TALK.idx].en;
@@ -20511,15 +20566,17 @@ const YEONGJAK = {
     var c = TALK.c;
     if(a === 'home'){ tkCancelRec(); stopAudio(); TALK.screen = 'home'; TALK.fb = null; TALK.hint = ''; render(); window.scrollTo(0, 0); return; }
     if(a === 'start'){
-      var Lt = tkTodayLesson(c);
+      var dsS = tkDs(), Lt = tkLessonOn(c, dsS);
       TALK.lesson = tkId(Lt);
-      if(!get('talk:day:' + c + ':' + TODAY)) set('talk:day:' + c + ':' + TODAY, tkId(Lt));
-      set('talk:cur:' + c, tkId(Lt));
+      if(dsS === TODAY){
+        if(!get('talk:day:' + c + ':' + TODAY)) set('talk:day:' + c + ':' + TODAY, tkId(Lt));
+        set('talk:cur:' + c, tkId(Lt));
+      } else if(!get('talk:day:' + c + ':' + dsS)) set('talk:day:' + c + ':' + dsS, tkId(Lt));   /* 지난 날은 그 날짜에만 — 오늘 기록은 안 건드린다 */
       tkContinue(c); TALK.fb = null; render(); window.scrollTo(0, 0); return;
     }
     if(a === 'pick'){
       var tp = Number(el.getAttribute('data-topic'));
-      var Lp = tkLessonObj(tkInfoNow().lv, tp, 0);
+      var Lp = tkLessonObj(tkInfoCur().lv, tp, 0);
       tkOpenL(c, tkId(Lp)); render(); window.scrollTo(0, 0); return;
     }
     if(a === 'cont'){ tkContinue(c); TALK.fb = null; render(); window.scrollTo(0, 0); return; }
@@ -20532,7 +20589,7 @@ const YEONGJAK = {
     }
     if(a === 'learn-ok'){
       var Ll = tkCurL(c);
-      set('talk:learn:' + c + ':' + tkId(Ll), TODAY);
+      set('talk:learn:' + c + ':' + tkId(Ll), tkDs());
       TALK.learnOpen = false; TALK.fb = null; TALK.hint = '';
       stopAudio(); render();
       try{ var lmic = document.querySelector('#tkToday .tk-rec, #tkToday .tk-fallback, #tkToday [data-talk="record"]'); if(lmic && lmic.scrollIntoView) lmic.scrollIntoView({ block:'center' }); }catch(e){}
@@ -20542,7 +20599,7 @@ const YEONGJAK = {
     if(a === 'learn-open'){ TALK.screen = 'learn'; TALK.learnOpen = true; stopAudio(); render(); window.scrollTo(0, 0); return; }
     if(a === 'learn-done'){
       var Lld = tkCurL(c);
-      set('talk:learn:' + c + ':' + tkId(Lld), TODAY);
+      set('talk:learn:' + c + ':' + tkId(Lld), tkDs());
       TALK.learnOpen = false; TALK.fb = null; TALK.hint = ''; TALK.fails = {};
       TALK.idx = tkCoreFirstTodo(c, Lld); TALK.screen = 'today';
       stopAudio(); render(); window.scrollTo(0, 0); return;
@@ -20558,13 +20615,13 @@ const YEONGJAK = {
     if(a === 'play-q'){
       var Lq = tkCurL(c), qid = '', kore = TALK.screen === 'wrev';
       if(kore){ var wkq = tkWeekKeyNow(), pq = null; try{ pq = JSON.parse(get('talk:wpick:' + c + ':' + wkq) || 'null'); }catch(e){} if(pq){ var dq = tkRefParse(pq[TALK.wrevIdx]); if(dq) { if(dq.qid) playClip(dq.qid, 1.0, dq.qEn, el); else speak(dq.qEn, 0.95, el, '이 질문은 아직 녹음 파일이 없어요.'); } } return; }
-      var its = tkRevItems(c), itq = its[TALK.idx];
+      var its = tkRevItems(c, tkDs()), itq = its[TALK.idx];
       if(itq){ if(itq.qid) playClip(itq.qid, 1.0, itq.qEn, el); else speak(itq.qEn, 0.95, el, '이 질문은 아직 녹음 파일이 없어요.'); }
       return;
     }
     if(a === 'play-ans'){
       if(TALK.screen === 'wrev'){ var wk2 = tkWeekKeyNow(), pq2 = null; try{ pq2 = JSON.parse(get('talk:wpick:' + c + ':' + wk2) || 'null'); }catch(e){} if(pq2){ var d2 = tkRefParse(pq2[TALK.wrevIdx]); if(d2){ if(d2.sid) playClip(d2.sid, 1.0, d2.en, el); else speak(d2.en, 0.95, el, '이 문장은 아직 녹음 파일이 없어요.'); } } return; }
-      var ita = tkRevItems(c)[TALK.idx];
+      var ita = tkRevItems(c, tkDs())[TALK.idx];
       if(ita){ if(ita.sid) playClip(ita.sid, 1.0, ita.ansEn, el); else speak(ita.ansEn, 0.95, el, '이 문장은 아직 녹음 파일이 없어요.'); }
       return;
     }
